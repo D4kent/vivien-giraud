@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 Sitemap: https://d4kent.github.io/vivien-giraud/sitemap.xml

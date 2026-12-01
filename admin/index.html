@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modifier le site — Vivien Giraud</title>
+<link rel="icon" href="../favicon-32.png">
+<style>
+/* Espace d'édition du site de Vivien Giraud.
+   Fonctionnement : un jeton GitHub limité au dépôt du site est chiffré avec le mot de passe (PBKDF2 + AES-GCM)
+   et rangé dans admin/acces.json. Le mot de passe déchiffre le jeton dans le navigateur ; le jeton sert ensuite
+   à lire et enregistrer content/site.json et à envoyer les médias dans uploads/. Rien d'autre n'est modifiable ici. */
+:root{--bg:#0b0b0b;--card:#151515;--line:#262626;--ink:#f2f0ec;--dim:#8a8781;--rec:#ff3b2f;--ok:#4cc38a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:#262626;min-height:40px}
+button:hover{background:#333}
+button.main{background:var(--rec);color:#fff;font-weight:600}
+button.main:hover{filter:brightness(1.1)}
+button.ghost{background:none;color:var(--dim);padding:6px 10px;min-height:32px}
+button.ghost:hover{color:var(--ink);background:#1f1f1f}
+button:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=password],input[type=number],textarea{width:100%;background:#0f0f0f;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--rec);outline-offset:-1px;border-color:transparent}
+:focus-visible{outline:2px solid var(--rec);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:#0b0b0bee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+header h1{margin:0;font-size:16px;font-weight:600}
+header h1 span{color:var(--rec)}
+.status{font-size:13px;color:var(--dim)}
+.status.ok{color:var(--ok)}.status.err{color:var(--rec)}
+.login{max-width:380px;margin:12vh auto;padding:28px;background:var(--card);border-radius:14px}
+.login h2{margin:0 0 6px;font-size:20px}
+.login p{margin:0 0 18px;color:var(--dim);font-size:14px}
+.login label{display:block;margin:12px 0 6px;font-size:13px;color:var(--dim)}
+.login button{width:100%;margin-top:18px}
+.msg{margin-top:12px;font-size:14px;color:var(--rec);min-height:1.2em}
+nav.sections{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+nav.sections a{flex:none;color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:20px;background:#151515}
+nav.sections a:hover{color:var(--ink)}
+section.block{background:var(--card);border-radius:14px;padding:20px;margin:0 0 18px}
+section.block>h2{margin:0 0 16px;font-size:17px}
+.field{margin:0 0 16px}
+.field>label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+.help{font-size:12.5px;color:var(--dim);margin:0 0 6px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--rec)}
+.item{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:#111}
+.item>.head{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px}
+.item>.head .t{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.item>.head .t b{color:var(--dim);font-weight:400;margin-right:6px}
+.item>.head img,.item>.head video{width:56px;height:40px;object-fit:cover;border-radius:4px;background:#222;flex:none}
+.item>.body{padding:4px 12px 12px;display:none}
+.item.open>.body{display:block}
+.row{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.row>input,.row>textarea{flex:1}
+.media{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.media .pv{width:160px;aspect-ratio:16/10;background:#222;border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--dim);font-size:12px}
+.media .pv img,.media .pv video{width:100%;height:100%;object-fit:cover}
+.media .name{font-size:12.5px;color:var(--dim);word-break:break-all;flex:1 1 160px}
+.add{width:100%;background:none;border:1px dashed #3a3a3a;color:var(--dim)}
+.add:hover{color:var(--ink);border-color:#555;background:none}
+.savebar{position:sticky;bottom:0;padding:14px 0;background:linear-gradient(#0b0b0b00,#0b0b0b 30%)}
+.savebar .wrap{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.progress{font-size:13px;color:var(--dim)}
+.hidden{display:none!important}
+a{color:var(--rec)}
+</style>
+</head>
+<body>
+
+<!-- Connexion -->
+<div id="loginView" class="login hidden">
+  <h2>Modifier le site</h2>
+  <p>Entre le mot de passe pour accéder aux textes, vidéos et photos.</p>
+  <form id="loginForm">
+    <label for="pw">Mot de passe</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="main" type="submit">Se connecter</button>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</div>
+
+<!-- Première configuration (une seule fois) -->
+<div id="setupView" class="login hidden">
+  <h2>Première configuration</h2>
+  <p>À faire une seule fois. Colle un jeton GitHub limité au dépôt <b>vivien-giraud</b> (droit « Contents : Read and write »), puis choisis le mot de passe à donner à Vivien.</p>
+  <form id="setupForm">
+    <label for="tok">Jeton GitHub</label>
+    <input id="tok" type="password" autocomplete="off" required>
+    <label for="np">Mot de passe de l'espace d'édition</label>
+    <input id="np" type="password" autocomplete="new-password" minlength="10" required>
+    <label for="np2">Confirmer le mot de passe</label>
+    <input id="np2" type="password" autocomplete="new-password" minlength="10" required>
+    <button class="main" type="submit">Enregistrer</button>
+    <div class="msg" id="setupMsg"></div>
+  </form>
+</div>
+
+<!-- Éditeur -->
+<div id="editView" class="hidden">
+  <header><div class="wrap">
+    <h1>Vivien Giraud<span>.</span> — édition</h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="status" id="status"></span>
+      <a href="../" target="_blank" rel="noopener" style="font-size:13px">Voir le site ↗</a>
+      <button class="ghost" id="logout">Déconnexion</button>
+    </div>
+  </div></header>
+  <div class="wrap">
+    <nav class="sections" id="sections"></nav>
+    <div id="form"></div>
+  </div>
+  <div class="savebar"><div class="wrap">
+    <span class="progress" id="progress"></span>
+    <button class="main" id="save">Enregistrer les modifications</button>
+  </div></div>
+</div>
+
+<script>
+{
+const REPO = "D4kent/vivien-giraud", BRANCH = "main", CONTENT = "content/site.json", ACCESS = "admin/acces.json";
+const API = `https://api.github.com/repos/${REPO}/contents/`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Ce qui est modifiable (même structure que le CMS) ---------- */
+const S = (name, label, type, extra = {}) => ({ name, label, type, ...extra });
+const SCHEMA = [
+  { name: "accueil", label: "Accueil (bannière)", type: "object", fields: [
+    S("lieu", "Bande du haut, à gauche", "string"),
+    S("disciplines", "Bande du haut, à droite", "string"),
+    S("nom", "Nom en grand", "string", { help: "La vidéo du titre passe dans ces lettres." }),
+    S("accroche", "Phrase sous le nom", "string"),
+    S("metier", "Bande du bas, à gauche", "string"),
+    S("video_titre", "Vidéo dans les lettres du nom", "video", { help: "MP4 court (10 à 30 s), sans le son, moins de 5 Mo." }),
+    S("showreel", "Bande démo (lien YouTube)", "string"),
+    S("bouton_showreel", "Texte du bouton de la bande démo", "string"),
+    S("showreel_mp4", "Bande démo en fichier MP4 (facultatif)", "video", { help: "Remplace la version YouTube (fond de bannière et bouton). Moins de 50 Mo." }),
+    S("showreel_debut", "Bande démo de fond — début (secondes)", "number"),
+    S("showreel_fin", "Bande démo de fond — fondu au noir à (secondes)", "number"),
+  ]},
+  { name: "realisations_titre", label: "Titre au-dessus des vidéos", type: "string", section: "Vidéos" },
+  { name: "apercus_auto", label: "Lire tous les aperçus automatiquement", type: "boolean", section: "Vidéos" },
+  { name: "videos", label: "Vidéos (dans l'ordre d'affichage)", type: "list", section: "Vidéos", summary: "titre", thumb: "extrait", fields: [
+    S("titre", "Titre", "string"),
+    S("artiste", "Artiste / client", "string"),
+    S("annee", "Année", "string"),
+    S("lien", "Lien YouTube", "string", { help: "Partager → Copier le lien, sur YouTube." }),
+    S("extrait", "Extrait pour l'aperçu", "video", { help: "MP4 de 10 à 20 s, sans le son, moins de 3 Mo." }),
+    S("apercu_debut", "Aperçu YouTube — début (secondes), si pas d'extrait", "number"),
+  ]},
+  { name: "photos_titre", label: "Titre au-dessus des photos", type: "string", section: "Photos" },
+  { name: "photos", label: "Photos (grille)", type: "list", section: "Photos", summary: "legende", thumb: "image", help: "Format idéal 800 × 1000 px. Si la dernière rangée est incomplète, la dernière photo s'élargit.", fields: [
+    S("image", "Photo", "image", { folder: "photos" }),
+    S("legende", "Légende (au survol, facultatif)", "string"),
+  ]},
+  { name: "palettes_titre", label: "Titre au-dessus des palettes", type: "string", section: "Couleurs" },
+  { name: "palettes", label: "Palettes de couleurs", type: "list", section: "Couleurs", summary: "legende", thumb: "image", help: "Cartes au format 488 × 777 px.", fields: [
+    S("image", "Image (photo + nuancier)", "image", { folder: "palettes" }),
+    S("legende", "Légende (au survol, facultatif)", "string"),
+  ]},
+  { name: "bio", label: "Bio", type: "object", fields: [
+    S("devise", "Phrase en grand à gauche", "text", { help: "Un retour à la ligne ici = un retour à la ligne sur le site." }),
+    S("sous_titre", "Ligne sous la phrase", "string"),
+    S("paragraphes", "Paragraphes de la bio", "textlist", { help: "Le premier est affiché plus grand." }),
+  ]},
+  { name: "prestations_titre", label: "Titre au-dessus des prestations", type: "string", section: "Prestations" },
+  { name: "prestations", label: "Prestations", type: "stringlist", section: "Prestations" },
+  { name: "contact", label: "Contact", type: "object", fields: [
+    S("question", "Petite phrase au-dessus de l'e-mail", "string"),
+    S("email", "E-mail", "string"),
+    S("youtube", "Lien YouTube (vide = masqué)", "string"),
+    S("instagram", "Lien Instagram (vide = masqué)", "string"),
+    S("vimeo", "Lien Vimeo (vide = masqué)", "string"),
+  ]},
+  { name: "menu", label: "Menu du haut", type: "object", fields: [
+    S("realisations", "Lien vers les vidéos", "string"), S("photos", "Lien vers les photos", "string"),
+    S("couleurs", "Lien vers les palettes", "string"), S("bio", "Lien vers la bio", "string"), S("contact", "Lien vers le contact", "string"),
+  ]},
+  { name: "pied_de_page", label: "Pied de page", type: "object", fields: [S("gauche", "Texte à gauche", "string"), S("droite", "Texte à droite", "string")] },
+  { name: "seo", label: "Référencement Google", type: "object", fields: [
+    S("titre", "Titre (environ 60 caractères)", "string"), S("description", "Description (environ 155 caractères)", "text"),
+  ]},
+];
+
+/* ---------- Chiffrement du jeton avec le mot de passe ---------- */
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const keyFrom = async (pw, salt) => crypto.subtle.deriveKey(
+  { name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
+  await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]),
+  { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+const seal = async (token, pw) => {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFrom(pw, salt), new TextEncoder().encode(token));
+  return { v: 1, salt: b64(salt), iv: b64(iv), data: b64(data) };
+};
+const unseal = async (box, pw) => new TextDecoder().decode(await crypto.subtle.decrypt(
+  { name: "AES-GCM", iv: unb64(box.iv) }, await keyFrom(pw, unb64(box.salt)), unb64(box.data)));
+
+/* ---------- GitHub ---------- */
+let TOKEN = null;
+const gh = async (path, opts = {}) => {
+  const r = await fetch(API + path.split("/").map(encodeURIComponent).join("/") + (opts.method ? "" : `?ref=${BRANCH}&t=${Date.now()}`), {
+    ...opts, headers: { Accept: "application/vnd.github+json", ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}), ...(opts.headers || {}) } });
+  if (!r.ok && r.status !== 404) throw new Error(`GitHub ${r.status} : ${(await r.json().catch(() => ({}))).message || r.statusText}`);
+  return r.status === 404 ? null : r.json();
+};
+const putFile = (path, base64, message, sha) => gh(path, { method: "PUT", body: JSON.stringify({ message, content: base64, branch: BRANCH, ...(sha ? { sha } : {}) }) });
+const textToB64 = t => { const b = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const b64ToText = s => new TextDecoder().decode(unb64(s.replace(/\n/g, "")));
+const fileToB64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(f); });
+
+/* ---------- Démarrage ---------- */
+let DATA = null, SHA = null, dirty = false;
+const status = (t, cls = "") => { const s = $("status"); s.textContent = t; s.className = "status " + cls; };
+const show = v => ["loginView", "setupView", "editView"].forEach(x => $(x).classList.toggle("hidden", x !== v));
+let BOX = null;
+(async () => {
+  try { const r = await fetch(`../${ACCESS}?t=${Date.now()}`, { cache: "no-store" }); BOX = r.ok ? await r.json() : null; } catch {}
+  const saved = sessionStorage.getItem("vg-token");
+  if (saved) { TOKEN = saved; return openEditor(); }
+  show(BOX ? "loginView" : "setupView");
+  (BOX ? $("pw") : $("tok")).focus();
+})();
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginMsg").textContent = "Vérification…";
+  try { TOKEN = await unseal(BOX, $("pw").value); } catch { $("loginMsg").textContent = "Mot de passe incorrect."; return; }
+  sessionStorage.setItem("vg-token", TOKEN); openEditor();
+});
+$("setupForm").addEventListener("submit", async e => {
+  e.preventDefault(); const m = $("setupMsg");
+  if ($("np").value !== $("np2").value) return m.textContent = "Les deux mots de passe ne correspondent pas.";
+  m.textContent = "Vérification du jeton…"; TOKEN = $("tok").value.trim();
+  try {
+    if (!(await gh(CONTENT))) throw new Error("Le jeton n'a pas accès au dépôt.");
+    const old = await gh(ACCESS);
+    await putFile(ACCESS, textToB64(JSON.stringify(await seal(TOKEN, $("np").value))), "Espace d'édition : accès configuré", old?.sha);
+    m.style.color = "var(--ok)"; m.textContent = "C'est enregistré. Le mot de passe fonctionnera d'ici une minute.";
+    sessionStorage.setItem("vg-token", TOKEN); setTimeout(openEditor, 800);
+  } catch (err) { TOKEN = null; m.textContent = err.message; }
+});
+$("logout").addEventListener("click", () => {
+  if (dirty && !confirmLeave()) return;
+  sessionStorage.removeItem("vg-token"); location.reload();
+});
+const confirmLeave = () => window.confirm("Des modifications ne sont pas enregistrées. Quitter quand même ?");
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+async function openEditor() {
+  show("editView"); status("Chargement…");
+  try {
+    const f = await gh(CONTENT); if (!f) throw new Error("Fichier de contenu introuvable.");
+    SHA = f.sha; DATA = JSON.parse(b64ToText(f.content));
+    render(); status("À jour", "ok");
+  } catch (err) {
+    status(err.message, "err");
+    if (/401|403/.test(err.message)) { sessionStorage.removeItem("vg-token"); setTimeout(() => location.reload(), 2500); }
+  }
+}
+
+/* ---------- Formulaire ---------- */
+const mediaUrl = p => p ? "../" + String(p).replace(/^\//, "").split("/").map(encodeURIComponent).join("/") : "";
+const touch = () => { dirty = true; status("Modifications non enregistrées"); };
+
+function render() {
+  const groups = [];
+  for (const f of SCHEMA) {
+    const title = f.section || f.label;
+    let g = groups.find(x => x.title === title); if (!g) groups.push(g = { title, fields: [] });
+    g.fields.push(f);
+  }
+  $("sections").innerHTML = groups.map((g, i) => `<a href="#g${i}">${esc(g.title)}</a>`).join("");
+  const form = $("form"); form.innerHTML = "";
+  groups.forEach((g, i) => {
+    const sec = document.createElement("section"); sec.className = "block"; sec.id = "g" + i;
+    sec.innerHTML = `<h2>${esc(g.title)}</h2>`;
+    for (const f of g.fields) {
+      if (f.type === "object") { DATA[f.name] ??= {}; f.fields.forEach(sf => sec.appendChild(field(sf, DATA[f.name]))); }
+      else sec.appendChild(field(f, DATA));
+    }
+    form.appendChild(sec);
+  });
+}
+
+function field(f, obj) {
+  const box = document.createElement("div"); box.className = "field";
+  const id = "f" + Math.random().toString(36).slice(2);
+  const head = f.type === "boolean" ? "" : `<label for="${id}">${esc(f.label)}</label>${f.help ? `<p class="help">${esc(f.help)}</p>` : ""}`;
+  box.innerHTML = head;
+  const set = v => { obj[f.name] = v; touch(); };
+  switch (f.type) {
+    case "string": case "number": {
+      const i = document.createElement("input"); i.type = f.type === "number" ? "number" : "text"; i.id = id;
+      i.value = obj[f.name] ?? ""; i.addEventListener("input", () => set(f.type === "number" ? (i.value === "" ? "" : +i.value) : i.value));
+      box.appendChild(i); break;
+    }
+    case "text": {
+      const t = document.createElement("textarea"); t.id = id; t.value = obj[f.name] ?? "";
+      t.addEventListener("input", () => set(t.value)); box.appendChild(t); break;
+    }
+    case "boolean": {
+      box.innerHTML = `<label class="check"><input type="checkbox" id="${id}" ${obj[f.name] !== false ? "checked" : ""}> ${esc(f.label)}</label>`;
+      box.querySelector("input").addEventListener("change", e => set(e.target.checked)); break;
+    }
+    case "image": case "video": box.appendChild(mediaInput(f, obj)); break;
+    case "stringlist": case "textlist": box.appendChild(simpleList(f, obj)); break;
+    case "list": box.appendChild(objList(f, obj)); break;
+  }
+  return box;
+}
+
+function mediaInput(f, obj) {
+  const wrap = document.createElement("div"); wrap.className = "media";
+  const draw = () => {
+    const p = obj[f.name], url = mediaUrl(p);
+    wrap.innerHTML = `<div class="pv">${p ? (f.type === "video" ? `<video src="${esc(url)}" muted loop playsinline autoplay preload="metadata"></video>` : `<img src="${esc(url)}" alt="">`) : "Aucun fichier"}</div>
+      <div class="name">${esc(p ? p.split("/").pop() : "")}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="btn"><button type="button">${p ? "Remplacer" : "Envoyer un fichier"}</button></label>
+        ${p ? '<button type="button" class="ghost" data-x>Retirer</button>' : ""}
+      </div>`;
+    const input = document.createElement("input"); input.type = "file"; input.accept = f.type === "video" ? "video/mp4" : "image/jpeg,image/png,image/webp"; input.hidden = true;
+    wrap.appendChild(input);
+    wrap.querySelector("label button").addEventListener("click", () => input.click());
+    wrap.querySelector("[data-x]")?.addEventListener("click", () => { obj[f.name] = ""; touch(); draw(); });
+    input.addEventListener("change", async () => {
+      const file = input.files[0]; if (!file) return;
+      const max = f.type === "video" ? 60 : 8;
+      if (file.size > max * 1e6) return alert(`Fichier trop lourd (${(file.size / 1e6).toFixed(1)} Mo). Maximum conseillé : ${max} Mo.`);
+      wrap.querySelector(".name").textContent = `Envoi de ${file.name}…`;
+      try { obj[f.name] = await upload(file, f.folder); touch(); draw(); }
+      catch (err) { wrap.querySelector(".name").textContent = "Échec : " + err.message; }
+    });
+  };
+  draw(); return wrap;
+}
+
+/* envoi d'un média : nom nettoyé, jamais d'écrasement d'un fichier existant */
+async function upload(file, folder) {
+  const ext = (file.name.match(/\.[a-z0-9]+$/i) || [""])[0].toLowerCase();
+  const base = file.name.replace(/\.[^.]+$/, "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "fichier";
+  const dir = "uploads/" + (folder ? folder + "/" : "");
+  let name = base + ext, n = 2;
+  while (await gh(dir + name)) name = `${base}-${n++}${ext}`;
+  $("progress").textContent = `Envoi de ${file.name}…`;
+  await putFile(dir + name, await fileToB64(file), `Média ajouté : ${name}`);
+  $("progress").textContent = `${file.name} envoyé. Pense à enregistrer.`;
+  return "/" + dir + name;
+}
+
+function simpleList(f, obj) {
+  obj[f.name] ??= [];
+  const wrap = document.createElement("div");
+  const draw = () => {
+    const arr = obj[f.name]; wrap.innerHTML = "";
+    arr.forEach((v, i) => {
+      const row = document.createElement("div"); row.className = "row";
+      const inp = document.createElement(f.type === "textlist" ? "textarea" : "input"); if (inp.tagName === "INPUT") inp.type = "text";
+      inp.value = v; inp.addEventListener("input", () => { arr[i] = inp.value; touch(); });
+      row.appendChild(inp); row.appendChild(tools(arr, i, draw)); wrap.appendChild(row);
+    });
+    const add = document.createElement("button"); add.type = "button"; add.className = "add"; add.textContent = "+ Ajouter";
+    add.addEventListener("click", () => { arr.push(""); touch(); draw(); wrap.querySelector(".row:last-of-type input, .row:last-of-type textarea")?.focus(); });
+    wrap.appendChild(add);
+  };
+  draw(); return wrap;
+}
+
+function objList(f, obj) {
+  obj[f.name] ??= [];
+  const wrap = document.createElement("div");
+  const draw = (openIdx = -1) => {
+    const arr = obj[f.name]; wrap.innerHTML = "";
+    arr.forEach((it, i) => {
+      const item = document.createElement("div"); item.className = "item" + (i === openIdx ? " open" : "");
+      const th = it[f.thumb] ? (/\.mp4$/i.test(it[f.thumb]) ? `<video src="${esc(mediaUrl(it[f.thumb]))}#t=1" muted preload="metadata"></video>` : `<img src="${esc(mediaUrl(it[f.thumb]))}" alt="" loading="lazy">`) : "";
+      item.innerHTML = `<div class="head">${th}<span class="t"><b>${i + 1}.</b>${esc(it[f.summary] || (it[f.thumb] ? it[f.thumb].split("/").pop() : "(sans titre)"))}</span></div><div class="body"></div>`;
+      item.querySelector(".head").appendChild(tools(arr, i, draw, true));
+      item.querySelector(".t").addEventListener("click", () => item.classList.toggle("open"));
+      const body = item.querySelector(".body");
+      f.fields.forEach(sf => body.appendChild(field(sf, it)));
+      body.addEventListener("input", () => { item.querySelector(".t").innerHTML = `<b>${i + 1}.</b>${esc(it[f.summary] || (it[f.thumb] ? it[f.thumb].split("/").pop() : "(sans titre)"))}`; });
+      wrap.appendChild(item);
+    });
+    const add = document.createElement("button"); add.type = "button"; add.className = "add"; add.textContent = "+ Ajouter";
+    add.addEventListener("click", () => { arr.push(Object.fromEntries(f.fields.map(x => [x.name, x.type === "number" ? "" : ""]))); touch(); draw(arr.length - 1); });
+    wrap.appendChild(add);
+  };
+  draw(); return wrap;
+}
+
+/* monter / descendre / supprimer */
+function tools(arr, i, redraw, keepOpen) {
+  const t = document.createElement("div"); t.style.cssText = "display:flex;gap:2px;flex:none";
+  t.innerHTML = `<button type="button" class="ghost" title="Monter" ${i === 0 ? "disabled" : ""}>↑</button><button type="button" class="ghost" title="Descendre" ${i === arr.length - 1 ? "disabled" : ""}>↓</button><button type="button" class="ghost" title="Supprimer">✕</button>`;
+  const [up, down, del] = t.querySelectorAll("button");
+  up.addEventListener("click", () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; touch(); redraw(); });
+  down.addEventListener("click", () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; touch(); redraw(); });
+  del.addEventListener("click", () => { if (confirm("Supprimer cet élément ?")) { arr.splice(i, 1); touch(); redraw(); } });
+  return t;
+}
+
+/* ---------- Enregistrer ---------- */
+$("save").addEventListener("click", async () => {
+  const b = $("save"); b.disabled = true; status("Enregistrement…");
+  try {
+    const latest = await gh(CONTENT);
+    if (latest && latest.sha !== SHA && !confirm("Le contenu a été modifié ailleurs depuis l'ouverture de cette page. Enregistrer quand même par-dessus ?")) throw new Error("Enregistrement annulé.");
+    const r = await putFile(CONTENT, textToB64(JSON.stringify(DATA, null, 2) + "\n"), "Contenu modifié depuis l'espace d'édition", latest?.sha);
+    SHA = r.content.sha; dirty = false;
+    status("Enregistré ✓ — en ligne d'ici 1 à 2 minutes", "ok"); $("progress").textContent = "";
+  } catch (err) { status(err.message, "err"); }
+  b.disabled = false;
+});
+}
+</script>
+</body>
+</html>
