@@ -694,12 +694,20 @@ $("reelBtn").addEventListener("click", () => {
     track.innerHTML = reels.map((r, i) => `<button class="reel-card" data-r="${i}" aria-label="${esc(r.titre || "Reel " + (i + 1))}">
       <video src="${esc(media(r.video))}#t=0.1" muted loop playsinline preload="metadata"></video>
       ${r.titre ? `<span class="lg">${esc(r.titre)}</span>` : ""}</button>`).join("");
-    /* lecture automatique, sans le son, des reels visibles ; pause des autres */
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target.querySelector("video");
-      e.isIntersecting && !LIGHT ? v.play().catch(() => {}) : v.pause();
-    }), { root: null, threshold: 0.4 });
-    track.querySelectorAll(".reel-card").forEach(c => io.observe(c));
+    /* option du CMS : lecture automatique (reels visibles en boucle, sans le son) ou lecture au survol */
+    if (C.reels_auto !== false && !LIGHT) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        const v = e.target.querySelector("video");
+        e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+      }), { threshold: 0.4 });
+      track.querySelectorAll(".reel-card").forEach(c => io.observe(c));
+    } else if (matchMedia("(hover: hover)").matches) {
+      track.addEventListener("mouseover", e => { const v = e.target.closest(".reel-card")?.querySelector("video"); if (v && v.paused) v.play().catch(() => {}); });
+      track.addEventListener("mouseout", e => {
+        const c = e.target.closest(".reel-card"); if (!c || c.contains(e.relatedTarget)) return;
+        const v = c.querySelector("video"); v.pause(); v.currentTime = 0.1;
+      });
+    }
     /* flèches : une carte à la fois, désactivées aux extrémités */
     const step = d => track.scrollBy({ left: d * track.querySelector(".reel-card").offsetWidth, behavior: "smooth" });
     const ends = () => { $("rPrev").disabled = track.scrollLeft < 4; $("rNext").disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };

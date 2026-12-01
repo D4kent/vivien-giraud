@@ -103,6 +103,12 @@ content:
         label: 'Titre au-dessus des reels Instagram'
         type: string
 
+      - name: reels_auto
+        label: 'Lire tous les reels automatiquement'
+        description: 'Activé : les reels visibles tournent en boucle, sans le son. Désactivé : ils se lancent au survol de la souris.'
+        type: boolean
+        default: true
+
       - name: reels
         label: 'Reels Instagram (carrousel)'
         description: 'Vidéos au format 4:3 (paysage) en MP4, 1440 × 1080 px maximum, moins de 15 Mo. Une vidéo d''un autre format est recadrée au centre. La section est masquée tant que la liste est vide.'

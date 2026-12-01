@@ -155,6 +155,7 @@ const SCHEMA = [
     S("apercu_debut", "Aperçu YouTube — début (secondes), si pas d'extrait", "number"),
   ]},
   { name: "reels_titre", label: "Titre au-dessus des reels", type: "string", section: "Reels Instagram" },
+  { name: "reels_auto", label: "Lire tous les reels automatiquement", type: "boolean", section: "Reels Instagram" },
   { name: "reels", label: "Reels (carrousel)", type: "list", section: "Reels Instagram", summary: "titre", thumb: "video", help: "Vidéos au format 4:3 (paysage) en MP4, 1440 × 1080 px maximum, moins de 15 Mo. Un autre format est recadré au centre. La section est masquée tant qu'il n'y a aucun reel.", fields: [
     S("video", "Vidéo (MP4 en 4:3)", "video", { folder: "reels" }),
     S("titre", "Titre (au survol, facultatif)", "string"),
