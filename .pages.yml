@@ -105,7 +105,7 @@ content:
 
       - name: reels
         label: 'Reels Instagram (carrousel)'
-        description: 'Vidéos au format 3:4 (portrait) en MP4, 1080 × 1440 px maximum, moins de 15 Mo. Une vidéo d''un autre format est recadrée au centre. La section est masquée tant que la liste est vide.'
+        description: 'Vidéos au format 4:3 (paysage) en MP4, 1440 × 1080 px maximum, moins de 15 Mo. Une vidéo d''un autre format est recadrée au centre. La section est masquée tant que la liste est vide.'
         type: object
         list:
           collapsible:
@@ -113,7 +113,7 @@ content:
             summary: '{index}. {titre}'
         fields:
           - name: video
-            label: 'Vidéo (MP4 en 3:4)'
+            label: 'Vidéo (MP4 en 4:3)'
             type: file
             required: true
           - name: titre
