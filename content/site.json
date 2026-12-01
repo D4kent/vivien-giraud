@@ -97,7 +97,7 @@
   },
   "photos": [
     {
-      "image": "/uploads/photos/brume-pylone-vert.jpg",
+      "image": "/uploads/photos/pylone-brume.jpg",
       "legende": ""
     },
     {
@@ -105,27 +105,7 @@
       "legende": ""
     },
     {
-      "image": "/uploads/photos/pylone-brume.jpg",
-      "legende": ""
-    },
-    {
-      "image": "/uploads/photos/immeuble-grillage.jpg",
-      "legende": ""
-    },
-    {
-      "image": "/uploads/photos/facades-verre.jpg",
-      "legende": ""
-    },
-    {
-      "image": "/uploads/photos/brasserie-pastis.jpg",
-      "legende": ""
-    },
-    {
-      "image": "/uploads/photos/reve-bleu.jpg",
-      "legende": ""
-    },
-    {
-      "image": "/uploads/photos/silhouette-parking.jpg",
+      "image": "/uploads/photos/brume-pylone-vert.jpg",
       "legende": ""
     },
     {
@@ -133,15 +113,27 @@
       "legende": ""
     },
     {
-      "image": "/uploads/photos/ciel-nuages.jpg",
+      "image": "/uploads/photos/silhouette-parking.jpg",
       "legende": ""
     },
     {
-      "image": "/uploads/photos/rue-coucher-soleil.jpg",
+      "image": "/uploads/photos/reve-bleu.jpg",
       "legende": ""
     },
     {
-      "image": "/uploads/photos/triptyque-champs.jpg",
+      "image": "/uploads/photos/facades-verre.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/immeuble-grillage.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/etoile-mercedes.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/brasserie-pastis.jpg",
       "legende": ""
     },
     {
@@ -149,7 +141,15 @@
       "legende": ""
     },
     {
-      "image": "/uploads/photos/etoile-mercedes.jpg",
+      "image": "/uploads/photos/triptyque-champs.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/rue-coucher-soleil.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/ciel-nuages.jpg",
       "legende": ""
     }
   ],
