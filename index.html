@@ -48,7 +48,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c
 main{position:relative;z-index:2}
 .hero{position:relative;overflow:hidden;min-height:min(78svh,780px);display:flex}
 .screen{position:absolute;inset:0;overflow:hidden;background:#000}
-.screen iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.8s ease}
+.screen iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.2s ease}
 .screen iframe.on{opacity:1}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0004 35%,#0006 60%,#000e)}
 .scope{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
@@ -242,7 +242,7 @@ const players = new Map();
 window.addEventListener("message", e => {
   const fn = players.get(e.source); if (!fn) return;
   let d; try { d = JSON.parse(e.data); } catch { return; }
-  if (d?.info && "playerState" in d.info) fn(d.info.playerState);
+  if (d?.info) fn(d.info); // état (playerState) et position (currentTime) envoyés par YouTube
 });
 const ytFrame = (src, onState) => {
   const f = document.createElement("iframe");
@@ -257,10 +257,20 @@ const ytFrame = (src, onState) => {
 const screen = $("screen");
 if (canEmbed) {
   let shown = false;
-  /* démarre à 2 s et reboucle à 2 s */
-  const f = ytFrame(embed(REEL, `${QUIET}&start=2`), st => {
-    if (st === 1 && !shown) { shown = true; setTimeout(() => f.classList.add("on"), 900); }
-    if (st === 0) { f.cmd("seekTo", [2, true]); f.cmd("playVideo"); }
+  /* démarre à 2 s ; à 55 s : fondu au noir, retour à 2 s, fondu d'entrée — en boucle */
+  const START = 2, END = 55;
+  let looping = false;
+  const restart = () => {
+    if (looping) return; looping = true;
+    f.classList.remove("on"); // fondu au noir
+    setTimeout(() => {
+      f.cmd("seekTo", [START, true]); f.cmd("playVideo");
+      setTimeout(() => { f.classList.add("on"); looping = false; }, 700); // fondu d'entrée
+    }, 1300);
+  };
+  const f = ytFrame(embed(REEL, `${QUIET}&start=${START}`), info => {
+    if (info.playerState === 1 && !shown) { shown = true; setTimeout(() => f.classList.add("on"), 900); }
+    if (info.currentTime >= END || info.playerState === 0) restart();
   });
   screen.appendChild(f);
   /* « couverture » : remplit la bannière, agrandie pour cacher le titre et le logo YouTube */
@@ -341,7 +351,7 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
   const box = document.createElement("div"); box.className = "preview"; box.setAttribute("aria-hidden", "true");
   list.parentElement.appendChild(box);
   let f = null, timer = 0, reveal = 0, current = null, wanted = null;
-  const onState = st => {
+  const onState = ({ playerState: st }) => {
     if (st === 1 && wanted && !box.classList.contains("on")) reveal = setTimeout(() => wanted && box.classList.add("on"), 900); // le bandeau titre YouTube a disparu
     if (st === 0 && wanted) f.cmd("seekTo", [20, true]); // en boucle
   };
