@@ -257,8 +257,10 @@ const ytFrame = (src, onState) => {
 const screen = $("screen");
 if (canEmbed) {
   let shown = false;
-  const f = ytFrame(embed(REEL, `${QUIET}&loop=1&playlist=${REEL}`), st => {
+  /* démarre à 2 s et reboucle à 2 s */
+  const f = ytFrame(embed(REEL, `${QUIET}&start=2`), st => {
     if (st === 1 && !shown) { shown = true; setTimeout(() => f.classList.add("on"), 900); }
+    if (st === 0) { f.cmd("seekTo", [2, true]); f.cmd("playVideo"); }
   });
   screen.appendChild(f);
   /* « couverture » : remplit la bannière, agrandie pour cacher le titre et le logo YouTube */
