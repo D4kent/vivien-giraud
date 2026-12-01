@@ -62,6 +62,8 @@ main{position:relative;z-index:2}
 .thumb{display:block;aspect-ratio:16/9;background-size:cover;background-position:center;overflow:hidden;position:relative}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .item button:hover .thumb img,.item button:focus-visible .thumb img{transform:scale(1.03)}
+.thumb iframe{position:absolute;top:50%;left:50%;width:120%;height:120%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.thumb iframe.on{opacity:1}
 .cap1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .t{font-size:clamp(16px,1.5vw,18px);font-weight:400;line-height:1.3;letter-spacing:-.005em}
 .t em{font-style:normal;color:var(--dim)}
@@ -215,6 +217,34 @@ if (canEmbed) {
 
 /* projets */
 list.innerHTML = PROJECTS.map((p,i) => `<li class="item"><button data-i="${i}" aria-label="${esc(p.title)}"><span class="thumb" style='background-image:${grad(p.hue)}'>${p.id ? `<img src="${img(p.id)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">` : ""}</span><span class="cap1"><span class="t">${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}</span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
+
+/* aperçu au survol : la vidéo démarre en muet dans la vignette, s'arrête quand on sort */
+if (canEmbed && matchMedia("(hover: hover)").matches) {
+  let timer = null, current = null;
+  const stop = () => { clearTimeout(timer); current?.querySelector("iframe")?.remove(); current = null; };
+  list.addEventListener("mouseover", e => {
+    const b = e.target.closest("button[data-i]"); if (!b || b === current) return;
+    stop(); current = b;
+    const p = PROJECTS[b.dataset.i]; if (!p.id) return;
+    /* petit délai pour ne pas lancer de vidéo quand la souris ne fait que passer */
+    timer = setTimeout(() => {
+      const f = document.createElement("iframe");
+      f.tabIndex = -1; f.title = ""; f.allow = "autoplay; encrypted-media";
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.id)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&start=20&loop=1&playlist=${encodeURIComponent(p.id)}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      f.addEventListener("load", () => f.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*"));
+      b.querySelector(".thumb").appendChild(f);
+    }, 350);
+  });
+  list.addEventListener("mouseleave", stop);
+  list.addEventListener("click", stop);
+  /* la vidéo n'apparaît qu'une fois lancée : pas d'écran noir ni de boutons YouTube */
+  window.addEventListener("message", e => {
+    if (!/youtube/.test(e.origin)) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    if (d?.info?.playerState !== 1) return;
+    for (const f of list.querySelectorAll(".thumb iframe")) if (f.contentWindow === e.source) f.classList.add("on");
+  });
+}
 
 /* lecteur */
 const player = document.getElementById("player"), frame = document.getElementById("frame");
