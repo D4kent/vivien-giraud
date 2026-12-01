@@ -350,6 +350,7 @@ const LIGHT = navigator.connection?.saveData || matchMedia("(prefers-reduced-mot
 const A = C.accueil || FALLBACK.accueil;
 const REEL = ytId(A.showreel) || FALLBACK.accueil.showreel;
 const REEL_MP4 = A.showreel_mp4 ? media(A.showreel_mp4) : ""; // bande démo en fichier MP4 (prioritaire sur YouTube)
+const FOND_MP4 = A.showreel_fond ? media(A.showreel_fond) : REEL_MP4; // version légère pour le fond de l'accueil
 const PROJECTS = (C.videos || []).map(v => ({ title: v.titre || "", artist: v.artiste || "", year: v.annee || "", id: ytId(v.lien), start: +v.apercu_debut || 20, clip: media(v.extrait) })).filter(p => p.id);
 
 const $ = id => document.getElementById(id);
@@ -409,11 +410,11 @@ const ytFrame = (src, onState) => {
    Fond noir au départ ; la vidéo apparaît en fondu une fois lancée (le temps que le titre YouTube disparaisse). */
 const screen = $("screen");
 const START = +A.showreel_debut || 0, END = +A.showreel_fin || Infinity;
-if (REEL_MP4) {
+if (FOND_MP4) {
   /* bande démo en MP4 : démarre tout de suite, sans aucun élément YouTube */
   const v = document.createElement("video");
   Object.assign(v, { muted: true, playsInline: true, autoplay: true, preload: "auto" });
-  v.src = `${REEL_MP4}#t=${START}`;
+  v.src = `${FOND_MP4}#t=${START}`;
   v.setAttribute("aria-hidden", "true");
   screen.appendChild(v);
   let looping = false;

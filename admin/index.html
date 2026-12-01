@@ -143,6 +143,7 @@ const SCHEMA = [
     S("showreel", "Bande démo (lien YouTube)", "string"),
     S("bouton_showreel", "Texte du bouton de la bande démo", "string"),
     S("showreel_mp4", "Bande démo en fichier MP4 (facultatif)", "video", { help: "Remplace la version YouTube (fond de bannière et bouton). Moins de 50 Mo." }),
+    S("showreel_fond", "Bande démo légère pour le fond (facultatif)", "video", { help: "Version allégée (sans son, ~3 Mo) jouée en fond de bannière. Si vide, le MP4 ci-dessus est utilisé." }),
     S("showreel_debut", "Bande démo de fond — début (secondes)", "number"),
     S("showreel_fin", "Bande démo de fond — fondu au noir à (secondes)", "number"),
   ]},

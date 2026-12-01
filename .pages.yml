@@ -62,6 +62,10 @@ content:
             label: 'Bande démo en fichier MP4 (facultatif)'
             description: 'Si un MP4 est mis ici, il remplace la bande démo YouTube : en fond de bannière (sans le son) et dans le bouton. Idéalement 1920 px de large, moins de 50 Mo.'
             type: file
+          - name: showreel_fond
+            label: 'Bande démo légère pour le fond (facultatif)'
+            description: 'Version allégée (720p, sans son, environ 3 Mo) jouée en fond de bannière pour un chargement rapide. Si vide, le MP4 ci-dessus est utilisé.'
+            type: file
           - name: showreel_debut
             label: 'Bande démo de fond — début (secondes)'
             type: number
