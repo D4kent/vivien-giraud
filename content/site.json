@@ -15,7 +15,7 @@
     "showreel": "https://www.youtube.com/watch?v=sp44OPKsthw",
     "bouton_showreel": "Voir le showreel",
     "showreel_mp4": "/uploads/Bande demo.mp4",
-    "showreel_fond": "/uploads/bande-demo-fond.mp4",
+    "showreel_fond": "",
     "showreel_debut": 2,
     "showreel_fin": 55
   },
