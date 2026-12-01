@@ -408,6 +408,9 @@ if (C !== FALLBACK) {
   });
 }
 
+/* liens du menu vers une section vide (donc retirée) : masqués, après le rendu de toutes les sections */
+queueMicrotask(() => document.querySelectorAll('.bar nav a[href^="#"]').forEach(l => { if (!document.querySelector(l.getAttribute("href"))) l.remove(); }));
+
 /* Un seul écouteur pour tous les messages des lecteurs YouTube : chaque lecteur s'inscrit avec sa fonction */
 const players = new Map();
 window.addEventListener("message", e => {

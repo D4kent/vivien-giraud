@@ -172,20 +172,7 @@
     }
   ],
   "palettes_titre": "Couleurs — palettes et étalonnage",
-  "palettes": [
-    {
-      "image": "/uploads/palettes/camion-boucherie-pluie.jpg"
-    },
-    {
-      "image": "/uploads/palettes/riviere-brume.jpg"
-    },
-    {
-      "image": "/uploads/palettes/marche-tissus.jpg"
-    },
-    {
-      "image": "/uploads/palettes/gare-nuit.jpg"
-    }
-  ],
+  "palettes": [],
   "bio": {
     "devise": "Un artiste\npour les artistes",
     "sous_titre": "Réalisateur, vidéaste et photographe à Bordeaux",
