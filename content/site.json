@@ -75,9 +75,6 @@
   "photos_titre": "Photographie — reportages, portraits, regards",
   "photos": [
     {
-      "image": "/uploads/photos/enfant-rire.jpg"
-    },
-    {
       "image": "/uploads/photos/brume-pylone-vert.jpg"
     },
     {
@@ -100,6 +97,9 @@
     },
     {
       "image": "/uploads/photos/champ-brume-arbre.jpg"
+    },
+    {
+      "image": "/uploads/photos/enfant-rire.jpg"
     },
     {
       "image": "/uploads/photos/cycliste-manif.jpg"
