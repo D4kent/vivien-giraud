@@ -45,6 +45,10 @@ content:
           - name: bouton_showreel
             label: 'Texte du bouton de la bande démo'
             type: string
+          - name: showreel_mp4
+            label: 'Bande démo en fichier MP4 (facultatif)'
+            description: 'Si un MP4 est mis ici, il remplace la bande démo YouTube : en fond de bannière (sans le son) et dans le bouton. Idéalement 1920 px de large, moins de 50 Mo.'
+            type: file
           - name: showreel_debut
             label: 'Bande démo de fond — début (secondes)'
             type: number

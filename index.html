@@ -50,6 +50,9 @@ main{position:relative;z-index:2}
 .screen{position:absolute;inset:0;overflow:hidden;background:#000}
 .screen iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.2s ease}
 .screen iframe.on{opacity:1}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.screen video.on{opacity:1}
+.frame video{position:absolute;inset:0;width:100%;height:100%;background:#000}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0004 35%,#0006 60%,#000e)}
 .scope{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
 .band{background:#000;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 max(var(--gut),calc((100% - 1240px)/2 + var(--gut)))}
@@ -290,6 +293,7 @@ const get = path => path.split(".").reduce((o, k) => o?.[k], C);
 const media = p => String(p || "").replace(/^\//, ""); // « /uploads/x.mp4 » → « uploads/x.mp4 » (le site est dans un sous-dossier)
 const A = C.accueil || FALLBACK.accueil;
 const REEL = ytId(A.showreel) || FALLBACK.accueil.showreel;
+const REEL_MP4 = A.showreel_mp4 ? media(A.showreel_mp4) : ""; // bande démo en fichier MP4 (prioritaire sur YouTube)
 const PROJECTS = (C.videos || []).map(v => ({ title: v.titre || "", artist: v.artiste || "", year: v.annee || "", id: ytId(v.lien), start: +v.apercu_debut || 20, clip: media(v.extrait) })).filter(p => p.id);
 
 const $ = id => document.getElementById(id);
@@ -334,10 +338,30 @@ const ytFrame = (src, onState) => {
 /* ---------- 1. Bande démo en fond de l'accueil ----------
    Fond noir au départ ; la vidéo apparaît en fondu une fois lancée (le temps que le titre YouTube disparaisse). */
 const screen = $("screen");
-if (canEmbed) {
+const START = +A.showreel_debut || 0, END = +A.showreel_fin || Infinity;
+if (REEL_MP4) {
+  /* bande démo en MP4 : démarre tout de suite, sans aucun élément YouTube */
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, playsInline: true, autoplay: true, preload: "auto" });
+  v.src = `${REEL_MP4}#t=${START}`;
+  v.setAttribute("aria-hidden", "true");
+  screen.appendChild(v);
+  let looping = false;
+  v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+  const restart = () => {
+    if (looping) return; looping = true;
+    v.classList.remove("on"); // fondu au noir
+    setTimeout(() => { v.currentTime = START; v.play().catch(() => {}); setTimeout(() => { v.classList.add("on"); looping = false; }, 300); }, 1300);
+  };
+  v.addEventListener("timeupdate", () => { if (v.currentTime >= END) restart(); });
+  v.addEventListener("ended", restart);
+  let seen = true;
+  const sync = () => seen && !document.hidden ? v.play().catch(() => {}) : v.pause();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(screen);
+  document.addEventListener("visibilitychange", sync);
+} else if (canEmbed) {
   let shown = false;
-  /* démarre à 2 s ; à 55 s : fondu au noir, retour à 2 s, fondu d'entrée — en boucle */
-  const START = +A.showreel_debut || 0, END = +A.showreel_fin || Infinity;
+  /* démarre au début choisi ; à la fin choisie : fondu au noir, retour au début, fondu d'entrée — en boucle */
   let looping = false;
   const restart = () => {
     if (looping) return; looping = true;
@@ -518,7 +542,13 @@ list.addEventListener("click", e => {
   const b = e.target.closest("button[data-i]"); if (!b) return;
   const p = PROJECTS[b.dataset.i]; open(label(p), p.year, p.id);
 });
-$("reelBtn").addEventListener("click", () => open("Bande démo <em>— showreel</em>", "2024", REEL));
+$("reelBtn").addEventListener("click", () => {
+  if (!REEL_MP4) return open("Bande démo <em>— showreel</em>", "2024", REEL);
+  lastFocus = document.activeElement;
+  $("capT").innerHTML = "Bande démo <em>— showreel</em>"; $("capY").textContent = "";
+  frame.innerHTML = `<video src="${esc(REEL_MP4)}" controls autoplay playsinline></video>`;
+  player.classList.add("open"); $("close").focus();
+});
 /* ---------- 6. Photos : grille ---------- */
 {
   const list = (C.photos || []).filter(p => p.image);
