@@ -161,11 +161,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
    id  = identifiant YouTube de la vidéo (ce qu'il y a après "v=" dans le lien)
 */
 const CHANNEL = "https://www.youtube.com/@viviengiraud";
-const REEL = "UUoAVSPjzIt4caRrD82BpAmQ"; // playlist des dernières vidéos de la chaîne
+const REEL = "sp44OPKsthw"; // bande démo / showreel 2024
 const PROJECTS = [
   {artist:"Alexis Alary", title:"Portrait d’un artiste peintre", year:"2026", id:"zY1sAE1mE64", hue:28},
   {artist:"VINAK", title:"Le catch en France : immersion au cœur du ring", year:"", id:"keSYsuJwR_M", hue:210},
-  {artist:"Artiste", title:"Titre de la vidéo", year:"2025", id:"", hue:42},
+  {artist:"Luxie", title:"Un château dans le ciel", year:"", id:"7Zqw4WvOe-g", hue:42},
   {artist:"Artiste", title:"Titre de la vidéo", year:"2025", id:"", hue:280},
   {artist:"Artiste", title:"Titre de la vidéo", year:"2025", id:"", hue:160},
   {artist:"Artiste", title:"Titre de la vidéo", year:"2024", id:"", hue:330},
@@ -216,8 +216,9 @@ list.addEventListener("click", e => {
     p.id ? `https://www.youtube.com/watch?v=${id}` : CHANNEL, bgOf(p));
 });
 document.getElementById("reelBtn").addEventListener("click", () =>
-  open("Showreel <em>— dernières réalisations</em>", "YouTube",
-    `https://www.youtube-nocookie.com/embed/videoseries?list=${REEL}&autoplay=1&rel=0`, CHANNEL + "/videos", grad(20)));
+  open("Bande démo <em>— showreel</em>", "2024",
+    `https://www.youtube-nocookie.com/embed/${REEL}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${REEL}`,
+    `url("https://i.ytimg.com/vi/${REEL}/maxresdefault.jpg"),${grad(20)}`));
 
 /* timecode */
 const tc = document.getElementById("tc"), t0 = performance.now();
