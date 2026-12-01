@@ -468,6 +468,8 @@ if (AUTO) {
     const t = b.querySelector(".thumb"), v = document.createElement("video");
     Object.assign(v, { src: p.clip, muted: true, loop: true, playsInline: true, preload: "metadata" });
     v.className = "auto"; v.setAttribute("aria-hidden", "true");
+    /* chaque aperçu démarre à un moment différent de sa boucle : les changements de plan ne tombent jamais ensemble */
+    v.addEventListener("loadedmetadata", () => { v.currentTime = (b.dataset.i * 3.7 + 1.3) % Math.max(v.duration - 1, 1); }, { once: true });
     v.addEventListener("playing", () => { t.classList.add("dim"); setTimeout(() => v.classList.add("on"), 80); }, { once: true });
     t.appendChild(v); io.observe(b);
   });
