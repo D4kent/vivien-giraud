@@ -23,7 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap"></noscript>
 <style>
 /* Site de Vivien Giraud — noir, sobre, cinéma.
    Accueil « cinémascope » : deux bandes noires, la bande démo au milieu, le nom rempli par une vidéo. */
@@ -75,6 +76,7 @@ main{position:relative;z-index:2}
 .title h1 .txt{position:relative;display:inline-block}
 .title h1 .dot{display:inline-block;width:.15em;height:.15em;margin-left:.015em;border-radius:50%;background:var(--rec);vertical-align:baseline}
 .title h1 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.title h1 canvas.dotcv{inset:auto;border-radius:50%}
 /* tant que la vidéo n'est pas prête, le nom reste invisible (pas de flash de l'ancien titre) ;
    « plain » = repli en blanc si la vidéo ne peut pas se lancer */
 .title h1:not(.plain) .txt{color:transparent}
@@ -83,28 +85,6 @@ main{position:relative;z-index:2}
 /* le point rouge est cliquable : il s'agrandit jusqu'à couvrir l'écran et teinte tout le site en rouge */
 .title h1 .dot{cursor:pointer;position:relative;z-index:2}
 .redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;clip-path:circle(0 at 50% 50%)}
-/* parasitage façon vieille télé / VHS : neige légère, lignes de balayage, barre qui roule,
-   couleurs qui se dédoublent et luminosité qui pulse, puis tout se calme */
-.static{position:fixed;inset:-10%;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;
-  background:repeating-linear-gradient(#0000 0 1px,#0005 1px var(--gline,3px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:auto,var(--gnoise,220px) var(--gnoise,220px)}
-.static::after{content:"";position:absolute;left:0;right:0;top:-30%;height:18%;
-  height:var(--gbar,18%);background:linear-gradient(#fff0,#ffffff2e 45%,#ffffff55 50%,#ffffff2e 55%,#fff0);filter:blur(var(--gblur,2px))}
-html.glitch .static{animation:snow .07s steps(2) infinite,staticfade var(--gdur,.95s) cubic-bezier(.2,.6,.3,1) forwards}
-html.glitch .static::after{animation:roll var(--groll,.95s) linear var(--gdir,normal) forwards}
-html.glitch main,html.glitch header,html.glitch footer{animation:wobble var(--gdur,.95s) steps(24) forwards}
-@keyframes snow{0%{background-position:0 0,0 0}50%{background-position:0 1px,-37px 61px}100%{background-position:0 2px,53px -29px}}
-@keyframes staticfade{0%{opacity:var(--gsnow,.75)}25%{opacity:calc(var(--gsnow,.75) * .73)}60%{opacity:calc(var(--gsnow,.75) * .4)}100%{opacity:0}}
-@keyframes roll{from{transform:translateY(0)}to{transform:translateY(780%)}}
-@keyframes wobble{
-  0%{filter:drop-shadow(calc(4px * var(--gs,1)) 0 0 #ff000080) drop-shadow(calc(-4px * var(--gs,1)) 0 0 #00ffff80) brightness(calc(1 + (1.35 - 1) * var(--gb,1))) contrast(1.3)}
-  8%{filter:drop-shadow(calc(-3px * var(--gs,1)) 0 0 #ff000080) drop-shadow(calc(3px * var(--gs,1)) 0 0 #00ffff80) brightness(calc(1 + (.8 - 1) * var(--gb,1)))}
-  16%{filter:drop-shadow(calc(3px * var(--gs,1)) 0 0 #ff000070) drop-shadow(calc(-3px * var(--gs,1)) 0 0 #00ffff70) brightness(calc(1 + (1.2 - 1) * var(--gb,1)))}
-  24%{filter:drop-shadow(calc(-2px * var(--gs,1)) 0 0 #ff000070) drop-shadow(calc(2px * var(--gs,1)) 0 0 #00ffff70) brightness(calc(1 + (.9 - 1) * var(--gb,1))) contrast(1.2)}
-  34%{filter:drop-shadow(calc(2px * var(--gs,1)) 0 0 #ff000060) drop-shadow(calc(-2px * var(--gs,1)) 0 0 #00ffff60) brightness(calc(1 + (1.1 - 1) * var(--gb,1)))}
-  46%{filter:drop-shadow(calc(-1px * var(--gs,1)) 0 0 #ff000050) drop-shadow(calc(1px * var(--gs,1)) 0 0 #00ffff50)}
-  60%{filter:drop-shadow(calc(1px * var(--gs,1)) 0 0 #ff000040) drop-shadow(calc(-1px * var(--gs,1)) 0 0 #00ffff40) brightness(calc(1 + (1.05 - 1) * var(--gb,1)))}
-  75%{filter:none}
-  100%{filter:none}}
 /* noir et blanc : appliqué à tout sauf au nom, pour que le point reste rouge (les lettres sont déjà en noir et blanc) */
 html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){filter:grayscale(1) contrast(1.55) brightness(1.05)}
 /* séquence automatique : passages en douceur vers et depuis le noir et blanc */
@@ -234,7 +214,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="redwash" id="redwash" aria-hidden="true"></div>
-<div class="static" aria-hidden="true"></div>
 
 <header><div class="wrap bar">
   <a class="brand" href="#top">Vivien Giraud</a>
@@ -257,7 +236,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <h1 id="vt"><span class="txt">Vivien Giraud<span class="dot" role="button" tabindex="0" aria-label="Filtre rouge" aria-pressed="false"></span></span></h1>
         <p class="tag" data-c="accueil.accroche">Des films qui racontent. Des images qui restent.</p>
         <video id="vtv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.15 0 0 0 0  1.15 0 0 0 0  1.15 0 0 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".85"/><feFuncG type="gamma" exponent=".85"/><feFuncB type="gamma" exponent=".85"/></feComponentTransfer></filter></svg>
       </div>
       <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z" fill="currentColor"/></svg></span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div>
     </div>
@@ -485,7 +463,12 @@ if (REEL_MP4) {
   const h1 = $("vt"), span = h1.querySelector(".txt"), dot = h1.querySelector(".dot"), v = $("vtv");
   v.src = media(A.video_titre || FALLBACK.accueil.video_titre);
   
+  /* deux canevas : les lettres (passées en noir et blanc par un filtre CSS, calculé par la carte graphique)
+     et le point (en couleur). Bien plus léger que de filtrer chaque image en JavaScript. */
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  const cd = document.createElement("canvas"), dctx = cd.getContext("2d"); cd.className = "dotcv";
+  const BW = "hue-rotate(60deg) grayscale(1) brightness(1.9) contrast(1.15)"; // rouge → gris clair lisible
+  cv.style.filter = BW;
   /* néon usé, façon film d'horreur : toutes les 3 à 10 s, la couleur rouge d'origine « grésille » dans les lettres.
      Chaque épisode mélange au hasard des motifs de vieux tube : hoquets (2 à 5 éclats irréguliers),
      bourdonnement (crépitement très rapide et faible), agonie (s'allume, tient, puis lâche en tremblant).
@@ -508,15 +491,24 @@ if (REEL_MP4) {
   };
   if (!LIGHT) setTimeout(strobe, R(3000, 10000));
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
-  const plain = () => { h1.classList.add("plain"); cv.remove(); }; // repli : texte blanc et point rouge
+  const plain = () => { h1.classList.add("plain"); cv.remove(); cd.remove(); }; // repli : texte blanc et point rouge
+  /* le nom s'ajuste à la largeur disponible, quelle que soit sa longueur (réglable dans l'espace d'édition) */
+  const fit = () => {
+    h1.style.fontSize = "";
+    const avail = h1.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(h1.parentElement).paddingLeft), need = span.scrollWidth;
+    if (need > avail) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * avail / need * .98 + "px";
+  };
   const size = () => {
+    fit();
     const r = span.getBoundingClientRect(), d = dot.getBoundingClientRect(), cs = getComputedStyle(h1);
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = r.width; H = r.height;
     base = d.bottom - r.top; // le bas du point = la ligne de base du texte
     D = { x: d.left - r.left + d.width / 2, y: d.top - r.top + d.height / 2, r: d.width / 2 };
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cd.width = Math.round(d.width * 2); cd.height = Math.round(d.height * 2);
+    Object.assign(cd.style, { left: d.left - r.left + "px", top: d.top - r.top + "px", width: d.width + "px", height: d.height + "px" });
     font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     ls = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
   };
@@ -528,19 +520,17 @@ if (REEL_MP4) {
     ctx.font = font; if ("letterSpacing" in ctx) ctx.letterSpacing = ls;
     ctx.fillStyle = "#fff"; ctx.fillText(span.firstChild.textContent.toUpperCase(), 0, base);
     ctx.globalCompositeOperation = "source-in";
-    /* stroboscope : par moments, les lettres clignotent très vite entre le noir et blanc et la couleur d'origine (rouge) */
+    ctx.drawImage(v, x, y, vw, vh); // la vidéo dans les lettres (en couleur ; le filtre CSS la passe en noir et blanc)
+    /* néon : pendant un éclat, le filtre s'efface plus ou moins pour laisser revenir le rouge d'origine */
     const now = performance.now(), lit = now < strobeUntil ? flashes.find(([a, b]) => now >= a && now < b) : null;
-    ctx.filter = "url(#nb)"; ctx.drawImage(v, x, y, vw, vh);
-    if (lit) { // la couleur d'origine par-dessus, plus ou moins fort selon l'éclat
-      ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = lit[2];
-      ctx.filter = "saturate(1.4) brightness(1.15)"; ctx.drawImage(v, x, y, vw, vh); ctx.globalAlpha = 1;
-    }
-    ctx.filter = "none";
-    /* le point : la même vidéo, en couleur */
-    ctx.globalCompositeOperation = "source-over";
-    ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip();
-    ctx.drawImage(v, x, y, vw, vh); // la vidéo en couleur, y compris en mode noir et blanc (le titre n'est pas filtré)
-    ctx.restore();
+    const f = lit ? `hue-rotate(${(60 * (1 - lit[2])).toFixed(0)}deg) grayscale(${(1 - lit[2]).toFixed(2)}) saturate(${(1 + .4 * lit[2]).toFixed(2)}) brightness(${(1.9 - .75 * lit[2]).toFixed(2)})` : BW;
+    if (cv.style.filter !== f) cv.style.filter = f;
+    /* le point : la même vidéo, en couleur, sur son propre petit canevas */
+    const s = cd.width / (2 * D.r);
+    dctx.setTransform(s, 0, 0, s, -(D.x - D.r) * s, -(D.y - D.r) * s);
+    dctx.clearRect(D.x - D.r, D.y - D.r, 2 * D.r, 2 * D.r);
+    dctx.save(); dctx.beginPath(); dctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); dctx.clip();
+    dctx.drawImage(v, x, y, vw, vh); dctx.restore();
   };
   /* dessin ~25 fois par seconde, seulement quand le titre est visible et que la vidéo avance
      (plus fiable que d'attendre chaque image de la vidéo, qui se bloque parfois au moment de la boucle) */
@@ -556,10 +546,10 @@ if (REEL_MP4) {
   const start = async () => {
     if (started) return; started = true;
     try { await document.fonts.load("400 100px Anton"); } catch {}
-    size(); span.appendChild(cv); draw(); // la première image est dessinée avant d'apparaître
+    size(); span.appendChild(cv); span.appendChild(cd); draw(); // la première image est dessinée avant d'apparaître
     try { await v.play(); } catch { return plain(); }
     requestAnimationFrame(tick);
-    new ResizeObserver(() => { size(); draw(); }).observe(span);
+    let rw = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== rw) { rw = w; size(); draw(); } }).observe(h1.parentElement);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? v.play().catch(() => {}) : v.pause(); }).observe(h1);
   };
   v.addEventListener("error", plain);
@@ -591,7 +581,7 @@ if (REEL_MP4) {
     ["pointerdown", "keydown", "touchend"].forEach(ev => addEventListener(ev, first, true));
     /* on essaie aussi de lancer tout de suite : ça marche quand le navigateur l'autorise
        (visiteur habitué du site, réglage du navigateur…) ; sinon, départ au premier geste */
-    if (wanted) { a.volume = 0; a.play().then(() => { ["pointerdown", "keydown", "touchend"].forEach(ev => removeEventListener(ev, first, true)); fade(VOL, 2000); ui(); }).catch(() => {}); }
+    if (wanted) addEventListener("load", () => setTimeout(() => { if (!a.paused) return; a.volume = 0; a.play().then(() => { ["pointerdown", "keydown", "touchend"].forEach(ev => removeEventListener(ev, first, true)); fade(VOL, 2000); ui(); }).catch(() => {}); }, 800), { once: true });
     btn.addEventListener("click", () => {
       wanted = a.paused; try { localStorage.setItem("vg-son", wanted ? "on" : "off"); } catch {}
       wanted ? play() : stop();
@@ -610,7 +600,7 @@ if (REEL_MP4) {
    + une séquence automatique à l'ouverture (voir plus bas). */
 {
   const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
-  let step = 0, busy = false;
+  let step = 0;
   /* en noir et blanc, toutes les vidéos ralentissent de 30 % (YouTube n'accepte que des paliers de 0,25 : 0,75) */
   const RATE = 0.7;
   const slow = on => {
@@ -620,15 +610,7 @@ if (REEL_MP4) {
   /* les vidéos qui démarrent pendant le mode (aperçus, lecteur…) prennent aussi la bonne vitesse */
   document.addEventListener("play", e => { if (e.target.tagName === "VIDEO") e.target.playbackRate = root.classList.contains("bw") ? RATE : 1; }, true);
   document.addEventListener("ratechange", e => { const want = root.classList.contains("bw") ? RATE : 1; if (e.target.tagName === "VIDEO" && e.target.playbackRate !== want) e.target.playbackRate = want; }, true);
-  /* chaque parasitage est une légère variante : durée, neige, barre, dédoublement et luminosité tirés au hasard */
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const vary = () => Object.entries({
-    "--gdur": rnd(.8, 1.15).toFixed(2) + "s", "--groll": rnd(.6, 1.2).toFixed(2) + "s", "--gdir": Math.random() < .3 ? "reverse" : "normal",
-    "--gsnow": rnd(.55, .85).toFixed(2), "--gnoise": Math.round(rnd(160, 300)) + "px", "--gline": rnd(2.5, 4).toFixed(1) + "px",
-    "--gbar": Math.round(rnd(10, 26)) + "%", "--gblur": rnd(1, 3.5).toFixed(1) + "px", "--gs": rnd(.6, 1.5).toFixed(2), "--gb": rnd(.6, 1.4).toFixed(2),
-  }).forEach(([k, v]) => root.style.setProperty(k, v));
-  const glitch = then => { busy = true; vary(); root.classList.add("glitch"); setTimeout(then, 330); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 980); };
-  /* cercle rouge accroché au point : son centre suit le point quand la page défile (il ne reste pas collé à l'écran) */
+    /* cercle rouge accroché au point : son centre suit le point quand la page défile (il ne reste pas collé à l'écran) */
   let p = 0, target = 0, from = 0, t0 = 0, raf = 0;
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   const paint = () => {
@@ -646,7 +628,6 @@ if (REEL_MP4) {
   /* noir et blanc : fondu doux, sans parasitage */
   const bw = on => { root.classList.add("soft"); root.classList.toggle("bw", on); slow(on); setTimeout(() => root.classList.remove("soft"), 1300); };
   const next = () => {
-    if (busy) return;
     if (step === 0) { washTo(1); step = 1; }
     else if (step === 1) { washTo(0); step = 2; }   // le rouge se referme dans le point
     else if (step === 2) { bw(true); step = 3; }
@@ -687,7 +668,7 @@ if (REEL_MP4) {
 
 /* ---------- 3. Grille des réalisations ---------- */
 const list = $("list");
-list.innerHTML = PROJECTS.map((p, i) => `<li><button data-i="${i}" aria-label="${esc(p.title)}">
+list.innerHTML = PROJECTS.map((p, i) => `<li><button data-i="${i}">
   <span class="thumb"><img src="${thumb(p.id)}" alt="${esc(p.title)}${p.artist ? " — " + esc(p.artist) : ""} — vidéo de Vivien Giraud, vidéaste à Bordeaux" loading="lazy" decoding="async"></span>
   <span class="cap1"><span class="t">${label(p)}</span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
 /* miniature haute définition absente → version standard ; sinon on retire l'image */
