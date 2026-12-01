@@ -120,6 +120,10 @@ content:
             default: auto
             options:
               values: [auto, baroque-or, rococo-argent, bronze, noyer, laiton, ovale-or, ovale-ebene, ovale-stuc]
+          - name: passe_partout
+            label: Passe-partout crème autour de la photo (cadres rectangulaires)
+            type: boolean
+            default: true
 
       - name: bio
         label: Bio
