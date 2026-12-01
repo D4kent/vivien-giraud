@@ -590,8 +590,9 @@ if (REEL_MP4) {
 
 /* ---------- 2 bis. Le point rouge ----------
    1er clic : un cercle rouge part du point et couvre l'écran (tout le site teinté de rouge).
-   2e clic : parasitage de l'écran, puis tout passe en noir et blanc contrasté.
-   3e clic (ou Échap) : nouveau parasitage, retour à la normale.
+   2e clic : le rouge se referme dans le point.
+   3e clic : parasitage, puis tout passe en noir et blanc contrasté (vidéos ralenties).
+   4e clic (ou Échap) : nouveau parasitage, retour à la normale.
    + une séquence automatique à l'ouverture (voir plus bas). */
 {
   const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
@@ -621,11 +622,13 @@ if (REEL_MP4) {
       wash.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
       wash.classList.add("on"); step = 1;
     } else if (step === 1) {
-      glitch(() => { root.classList.add("bw"); slow(true); wash.style.transition = "none"; wash.classList.remove("on"); requestAnimationFrame(() => wash.style.transition = ""); }); step = 2;
+      wash.classList.remove("on"); step = 2; // le rouge se referme dans le point
+    } else if (step === 2) {
+      glitch(() => { root.classList.add("bw"); slow(true); }); step = 3;
     } else {
       glitch(() => { root.classList.remove("bw"); slow(false); }); step = 0;
     }
-    dot.setAttribute("aria-pressed", step > 0);
+    dot.setAttribute("aria-pressed", step === 1 || step === 3);
   };
   /* séquence automatique, une seule fois à l'ouverture :
      1 s → le rouge envahit l'écran ; 2 s → le rouge se rétracte dans le point et tout passe en noir et blanc (ralenti) ;
@@ -639,10 +642,10 @@ if (REEL_MP4) {
       if (step !== 1) return;
       root.classList.add("soft", "bw"); slow(true);
       wash.classList.remove("on"); // la transition du cercle le fait se rétracter vers le point
-      step = 2; dot.setAttribute("aria-pressed", true);
+      step = 3; dot.setAttribute("aria-pressed", true);
     });
     at(5, () => {
-      if (step !== 2) return;
+      if (step !== 3) return;
       root.classList.add("slowfade"); // retour à la couleur très lent
       root.classList.remove("bw"); slow(false); step = 0; dot.setAttribute("aria-pressed", false);
       setTimeout(() => root.classList.remove("soft", "slowfade"), 5200);
@@ -653,7 +656,9 @@ if (REEL_MP4) {
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || !step || player.classList.contains("open")) return;
     stopAuto();
-    if (step === 1) { wash.classList.remove("on"); step = 0; dot.setAttribute("aria-pressed", false); } else next();
+    if (step === 1) { wash.classList.remove("on"); step = 0; dot.setAttribute("aria-pressed", false); }
+    else if (step === 2) step = 0;
+    else next();
   });
 }
 
