@@ -73,22 +73,27 @@ main{position:relative;z-index:2}
 .title h1 .dot{cursor:pointer;position:relative;z-index:2}
 .redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;
   clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
-/* parasitage : neige d'écran, lignes de balayage, image qui saute et se dédouble */
-.static{position:fixed;inset:-20%;z-index:45;pointer-events:none;opacity:0;
-  background:repeating-linear-gradient(#0000 0 2px,#0006 2px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.95' numOctaves='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
-html.glitch .static{animation:snow .09s steps(3) infinite,flash .75s ease-out forwards}
-html.glitch main,html.glitch header,html.glitch footer{animation:jolt .75s steps(9) forwards}
-@keyframes snow{0%{transform:translate(0,0)}33%{transform:translate(-6%,4%)}66%{transform:translate(5%,-7%)}100%{transform:translate(-3%,2%)}}
-@keyframes flash{0%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
-@keyframes jolt{
-  0%{transform:none;filter:none}
-  12%{transform:translate(-14px,3px) skewX(6deg);filter:contrast(2.2) saturate(3) hue-rotate(40deg);clip-path:inset(8% 0 52% 0)}
-  24%{transform:translate(18px,-4px);filter:contrast(3) brightness(1.6);clip-path:inset(40% 0 20% 0)}
-  36%{transform:translate(-6px,0) scaleY(1.04);filter:invert(1) contrast(2);clip-path:none}
-  48%{transform:translate(10px,2px) skewX(-8deg);filter:hue-rotate(-60deg) saturate(4);clip-path:inset(0 0 70% 0)}
-  60%{transform:translate(-20px,-2px);filter:contrast(2.5) brightness(.6);clip-path:inset(62% 0 4% 0)}
-  72%{transform:translate(4px,1px);filter:invert(1) saturate(3);clip-path:none}
-  86%{transform:translate(-3px,0);filter:contrast(1.6)}
+/* parasitage façon vieille télé / VHS : neige légère, lignes de balayage, barre qui roule,
+   image qui tremble horizontalement et couleurs qui se dédoublent, puis tout se calme */
+.static{position:fixed;inset:-10%;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:repeating-linear-gradient(#0000 0 1px,#0005 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:auto,220px 220px}
+.static::after{content:"";position:absolute;left:0;right:0;top:-30%;height:18%;
+  background:linear-gradient(#fff0,#ffffff2e 45%,#ffffff55 50%,#ffffff2e 55%,#fff0);filter:blur(2px)}
+html.glitch .static{animation:snow .07s steps(2) infinite,staticfade .95s cubic-bezier(.2,.6,.3,1) forwards}
+html.glitch .static::after{animation:roll .95s linear forwards}
+html.glitch main,html.glitch header,html.glitch footer{animation:wobble .95s steps(24) forwards}
+@keyframes snow{0%{background-position:0 0,0 0}50%{background-position:0 1px,-37px 61px}100%{background-position:0 2px,53px -29px}}
+@keyframes staticfade{0%{opacity:.75}25%{opacity:.55}60%{opacity:.3}100%{opacity:0}}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(780%)}}
+@keyframes wobble{
+  0%{transform:translateX(-5px);filter:drop-shadow(4px 0 0 #ff000080) drop-shadow(-4px 0 0 #00ffff80) brightness(1.35) contrast(1.3)}
+  8%{transform:translate(4px,1px) skewX(1.5deg);filter:drop-shadow(-3px 0 0 #ff000080) drop-shadow(3px 0 0 #00ffff80) brightness(.8)}
+  16%{transform:translate(-3px,-2px);filter:drop-shadow(3px 0 0 #ff000070) drop-shadow(-3px 0 0 #00ffff70) brightness(1.2)}
+  24%{transform:translate(6px,0) skewX(-1deg);filter:drop-shadow(-2px 0 0 #ff000070) drop-shadow(2px 0 0 #00ffff70) brightness(.9) contrast(1.2)}
+  34%{transform:translate(-2px,1px);filter:drop-shadow(2px 0 0 #ff000060) drop-shadow(-2px 0 0 #00ffff60) brightness(1.1)}
+  46%{transform:translate(3px,0);filter:drop-shadow(-1px 0 0 #ff000050) drop-shadow(1px 0 0 #00ffff50)}
+  60%{transform:translate(-1px,0);filter:drop-shadow(1px 0 0 #ff000040) drop-shadow(-1px 0 0 #00ffff40) brightness(1.05)}
+  75%{transform:translate(1px,0);filter:none}
   100%{transform:none;filter:none}}
 html.bw{filter:grayscale(1) contrast(1.55) brightness(1.05)}
 .redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
@@ -496,7 +501,7 @@ if (REEL_MP4) {
   /* les vidéos qui démarrent pendant le mode (aperçus, lecteur…) prennent aussi la bonne vitesse */
   document.addEventListener("play", e => { if (e.target.tagName === "VIDEO") e.target.playbackRate = root.classList.contains("bw") ? RATE : 1; }, true);
   document.addEventListener("ratechange", e => { const want = root.classList.contains("bw") ? RATE : 1; if (e.target.tagName === "VIDEO" && e.target.playbackRate !== want) e.target.playbackRate = want; }, true);
-  const glitch = then => { busy = true; root.classList.add("glitch"); setTimeout(then, 380); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 760); };
+  const glitch = then => { busy = true; root.classList.add("glitch"); setTimeout(then, 330); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 980); };
   const next = () => {
     if (busy) return;
     if (step === 0) {
