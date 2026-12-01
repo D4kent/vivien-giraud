@@ -8,57 +8,57 @@ media:
 
 content:
   - name: site
-    label: Contenu du site
+    label: 'Contenu du site'
     type: file
     path: content/site.json
     fields:
 
       - name: accueil
-        label: Accueil (bannière)
+        label: 'Accueil (bannière)'
         type: object
         fields:
           - name: lieu
-            label: Bande du haut, à gauche
+            label: 'Bande du haut, à gauche'
             type: string
           - name: disciplines
-            label: Bande du haut, à droite
+            label: 'Bande du haut, à droite'
             type: string
           - name: nom
-            label: Nom en grand
-            description: La vidéo du titre passe dans ces lettres.
+            label: 'Nom en grand'
+            description: 'La vidéo du titre passe dans ces lettres.'
             type: string
             required: true
           - name: accroche
-            label: Phrase sous le nom
+            label: 'Phrase sous le nom'
             type: string
           - name: metier
-            label: Bande du bas, à gauche
+            label: 'Bande du bas, à gauche'
             type: string
           - name: video_titre
-            label: Vidéo dans les lettres du nom
-            description: Fichier MP4 court (10 à 30 s), sans le son, idéalement moins de 5 Mo.
+            label: 'Vidéo dans les lettres du nom'
+            description: 'Fichier MP4 court (10 à 30 s), sans le son, idéalement moins de 5 Mo.'
             type: file
           - name: showreel
-            label: Bande démo (lien YouTube)
-            description: Tourne en fond de la bannière et s'ouvre avec le bouton « Voir le showreel ».
+            label: 'Bande démo (lien YouTube)'
+            description: 'Tourne en fond de la bannière et s''ouvre avec le bouton « Voir le showreel ».'
             type: string
           - name: bouton_showreel
-            label: Texte du bouton de la bande démo
+            label: 'Texte du bouton de la bande démo'
             type: string
           - name: showreel_debut
-            label: Bande démo de fond — début (secondes)
+            label: 'Bande démo de fond — début (secondes)'
             type: number
           - name: showreel_fin
-            label: Bande démo de fond — fondu au noir à (secondes)
+            label: 'Bande démo de fond — fondu au noir à (secondes)'
             type: number
 
       - name: realisations_titre
-        label: Titre au-dessus des vidéos
+        label: 'Titre au-dessus des vidéos'
         type: string
 
       - name: videos
-        label: Vidéos (dans l'ordre d'affichage)
-        description: Glisse les vidéos pour changer l'ordre.
+        label: 'Vidéos (dans l''ordre d''affichage)'
+        description: 'Glisse les vidéos pour changer l''ordre.'
         type: object
         list:
           collapsible:
@@ -66,36 +66,36 @@ content:
             summary: '{index}. {titre}'
         fields:
           - name: titre
-            label: Titre
+            label: 'Titre'
             type: string
             required: true
           - name: artiste
-            label: Artiste / client (en gris après le titre)
+            label: 'Artiste / client (en gris après le titre)'
             type: string
           - name: annee
-            label: Année
+            label: 'Année'
             type: string
           - name: lien
-            label: Lien YouTube
-            description: Copie le lien depuis YouTube (Partager → Copier le lien).
+            label: 'Lien YouTube'
+            description: 'Copie le lien depuis YouTube (Partager → Copier le lien).'
             type: string
             required: true
           - name: apercu_debut
-            label: Aperçu au survol — début (secondes)
+            label: 'Aperçu au survol — début (secondes)'
             type: number
             default: 20
           - name: extrait
-            label: Extrait vidéo pour l'aperçu au survol (facultatif)
-            description: MP4 de 5 à 10 s, sans le son, moins de 3 Mo. S'il y en a un, il remplace l'aperçu YouTube et démarre instantanément.
+            label: 'Extrait vidéo pour l''aperçu au survol (facultatif)'
+            description: 'MP4 de 5 à 10 s, sans le son, moins de 3 Mo. S''il y en a un, il remplace l''aperçu YouTube et démarre instantanément.'
             type: file
 
       - name: photos_titre
-        label: Titre au-dessus des photos
+        label: 'Titre au-dessus des photos'
         type: string
 
       - name: photos
-        label: Photos (grille)
-        description: Grille de 3 colonnes, photos collées. Format idéal 800 × 1000 px (4:5). Si la dernière rangée est incomplète, la dernière photo s'élargit : sur 2 cases (format idéal 1600 × 1000 px) ou sur toute la largeur (2400 × 1000 px). Glisse pour changer l'ordre.
+        label: 'Photos (grille)'
+        description: 'Grille de 3 colonnes, photos collées. Format idéal 800 × 1000 px (4:5). Si la dernière rangée est incomplète, la dernière photo s''élargit : sur 2 cases (format idéal 1600 × 1000 px) ou sur toute la largeur (2400 × 1000 px). Glisse pour changer l''ordre.'
         type: object
         list:
           collapsible:
@@ -103,21 +103,21 @@ content:
             summary: '{index}. {legende}'
         fields:
           - name: image
-            label: Photo
-            description: JPG de 800 × 1000 px, moins de 300 Ko idéalement.
+            label: 'Photo'
+            description: 'JPG de 800 × 1000 px, moins de 300 Ko idéalement.'
             type: image
             required: true
           - name: legende
-            label: Légende (s'affiche au survol, facultatif)
+            label: 'Légende (s''affiche au survol, facultatif)'
             type: string
 
       - name: palettes_titre
-        label: Titre au-dessus des palettes
+        label: 'Titre au-dessus des palettes'
         type: string
 
       - name: palettes
-        label: Palettes de couleurs (photo + nuancier)
-        description: Cartes au même format (488 × 777 px), en mosaïque de 3 colonnes. Glisse pour changer l'ordre.
+        label: 'Palettes de couleurs (photo + nuancier)'
+        description: 'Cartes au même format (488 × 777 px), en mosaïque de 3 colonnes. Glisse pour changer l''ordre.'
         type: object
         list:
           collapsible:
@@ -125,98 +125,98 @@ content:
             summary: '{index}. {legende}'
         fields:
           - name: image
-            label: Image (photo avec son nuancier)
+            label: 'Image (photo avec son nuancier)'
             type: image
             required: true
           - name: legende
-            label: Légende (au survol, facultatif)
+            label: 'Légende (au survol, facultatif)'
             type: string
 
       - name: bio
-        label: Bio
+        label: 'Bio'
         type: object
         fields:
           - name: devise
-            label: Phrase en grand à gauche
-            description: Un retour à la ligne ici = un retour à la ligne sur le site.
+            label: 'Phrase en grand à gauche'
+            description: 'Un retour à la ligne ici = un retour à la ligne sur le site.'
             type: text
           - name: sous_titre
-            label: Ligne grise sous la phrase
+            label: 'Ligne grise sous la phrase'
             type: string
           - name: paragraphes
-            label: Paragraphes de la bio
-            description: Le premier paragraphe est affiché plus grand.
+            label: 'Paragraphes de la bio'
+            description: 'Le premier paragraphe est affiché plus grand.'
             type: text
             list: true
 
       - name: prestations_titre
-        label: Titre au-dessus des prestations
+        label: 'Titre au-dessus des prestations'
         type: string
 
       - name: prestations
-        label: Prestations
+        label: 'Prestations'
         type: string
         list: true
 
       - name: contact
-        label: Contact
+        label: 'Contact'
         type: object
         fields:
           - name: question
-            label: Petite phrase au-dessus de l'e-mail
+            label: 'Petite phrase au-dessus de l''e-mail'
             type: string
           - name: email
-            label: E-mail
+            label: 'E-mail'
             type: string
           - name: youtube
-            label: Lien YouTube (laisser vide pour masquer)
+            label: 'Lien YouTube (laisser vide pour masquer)'
             type: string
           - name: instagram
-            label: Lien Instagram (laisser vide pour masquer)
+            label: 'Lien Instagram (laisser vide pour masquer)'
             type: string
           - name: vimeo
-            label: Lien Vimeo (laisser vide pour masquer)
+            label: 'Lien Vimeo (laisser vide pour masquer)'
             type: string
 
       - name: menu
-        label: Menu du haut
+        label: 'Menu du haut'
         type: object
         fields:
           - name: realisations
-            label: Lien vers les vidéos
+            label: 'Lien vers les vidéos'
             type: string
           - name: photos
-            label: Lien vers les photos
+            label: 'Lien vers les photos'
             type: string
           - name: couleurs
-            label: Lien vers les palettes
+            label: 'Lien vers les palettes'
             type: string
           - name: bio
-            label: Lien vers la bio
+            label: 'Lien vers la bio'
             type: string
           - name: contact
-            label: Lien vers le contact
+            label: 'Lien vers le contact'
             type: string
 
       - name: pied_de_page
-        label: Pied de page
+        label: 'Pied de page'
         type: object
         fields:
           - name: gauche
-            label: Texte à gauche
+            label: 'Texte à gauche'
             type: string
           - name: droite
-            label: Texte à droite
+            label: 'Texte à droite'
             type: string
 
       - name: seo
-        label: Référencement Google
-        description: Titre de l'onglet et description affichée dans les résultats Google.
+        label: 'Référencement Google'
+        description: 'Titre de l''onglet et description affichée dans les résultats Google.'
         type: object
         fields:
           - name: titre
-            label: Titre (environ 60 caractères)
+            label: 'Titre (environ 60 caractères)'
             type: string
           - name: description
-            label: Description (environ 155 caractères)
+            label: 'Description (environ 155 caractères)'
             type: text
