@@ -166,7 +166,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 @media(max-width:700px){
   .band{justify-content:center;text-align:center}.band.top{padding-top:60px}.band p{font-size:11px}
   .infos .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}
-  .bar{font-size:13px}.bar nav{gap:14px}
+  /* menu mobile : tout sur une ligne, fond noir plein pour que le contenu ne passe pas derrière */
+  header{background:#000}
+  .bar{height:52px;gap:clamp(10px,3vw,16px);font-size:clamp(11px,3.15vw,13px);padding-inline:14px}
+  .brand{white-space:nowrap;flex:none}
+  .bar nav{flex-wrap:nowrap;gap:clamp(8px,2.6vw,14px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .bar nav a{flex:none}
+  .bar nav::-webkit-scrollbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
