@@ -74,7 +74,7 @@ main{position:relative;z-index:2}
 .redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;
   clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
 /* parasitage façon vieille télé / VHS : neige légère, lignes de balayage, barre qui roule,
-   image qui tremble horizontalement et couleurs qui se dédoublent, puis tout se calme */
+   couleurs qui se dédoublent et luminosité qui pulse, puis tout se calme */
 .static{position:fixed;inset:-10%;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;
   background:repeating-linear-gradient(#0000 0 1px,#0005 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:auto,220px 220px}
 .static::after{content:"";position:absolute;left:0;right:0;top:-30%;height:18%;
@@ -86,15 +86,15 @@ html.glitch main,html.glitch header,html.glitch footer{animation:wobble .95s ste
 @keyframes staticfade{0%{opacity:.75}25%{opacity:.55}60%{opacity:.3}100%{opacity:0}}
 @keyframes roll{from{transform:translateY(0)}to{transform:translateY(780%)}}
 @keyframes wobble{
-  0%{transform:translateX(-5px);filter:drop-shadow(4px 0 0 #ff000080) drop-shadow(-4px 0 0 #00ffff80) brightness(1.35) contrast(1.3)}
-  8%{transform:translate(4px,1px) skewX(1.5deg);filter:drop-shadow(-3px 0 0 #ff000080) drop-shadow(3px 0 0 #00ffff80) brightness(.8)}
-  16%{transform:translate(-3px,-2px);filter:drop-shadow(3px 0 0 #ff000070) drop-shadow(-3px 0 0 #00ffff70) brightness(1.2)}
-  24%{transform:translate(6px,0) skewX(-1deg);filter:drop-shadow(-2px 0 0 #ff000070) drop-shadow(2px 0 0 #00ffff70) brightness(.9) contrast(1.2)}
-  34%{transform:translate(-2px,1px);filter:drop-shadow(2px 0 0 #ff000060) drop-shadow(-2px 0 0 #00ffff60) brightness(1.1)}
-  46%{transform:translate(3px,0);filter:drop-shadow(-1px 0 0 #ff000050) drop-shadow(1px 0 0 #00ffff50)}
-  60%{transform:translate(-1px,0);filter:drop-shadow(1px 0 0 #ff000040) drop-shadow(-1px 0 0 #00ffff40) brightness(1.05)}
-  75%{transform:translate(1px,0);filter:none}
-  100%{transform:none;filter:none}}
+  0%{filter:drop-shadow(4px 0 0 #ff000080) drop-shadow(-4px 0 0 #00ffff80) brightness(1.35) contrast(1.3)}
+  8%{filter:drop-shadow(-3px 0 0 #ff000080) drop-shadow(3px 0 0 #00ffff80) brightness(.8)}
+  16%{filter:drop-shadow(3px 0 0 #ff000070) drop-shadow(-3px 0 0 #00ffff70) brightness(1.2)}
+  24%{filter:drop-shadow(-2px 0 0 #ff000070) drop-shadow(2px 0 0 #00ffff70) brightness(.9) contrast(1.2)}
+  34%{filter:drop-shadow(2px 0 0 #ff000060) drop-shadow(-2px 0 0 #00ffff60) brightness(1.1)}
+  46%{filter:drop-shadow(-1px 0 0 #ff000050) drop-shadow(1px 0 0 #00ffff50)}
+  60%{filter:drop-shadow(1px 0 0 #ff000040) drop-shadow(-1px 0 0 #00ffff40) brightness(1.05)}
+  75%{filter:none}
+  100%{filter:none}}
 html.bw{filter:grayscale(1) contrast(1.55) brightness(1.05)}
 .redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
