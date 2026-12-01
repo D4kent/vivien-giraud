@@ -166,8 +166,8 @@ const PROJECTS = [
   {artist:"Alexis Alary", title:"Portrait d’un artiste peintre", year:"2026", id:"zY1sAE1mE64", hue:28},
   {artist:"VINAK", title:"Le catch en France : immersion au cœur du ring", year:"", id:"keSYsuJwR_M", hue:210},
   {artist:"Luxie", title:"Un château dans le ciel", year:"", id:"7Zqw4WvOe-g", hue:42},
-  {artist:"Artiste", title:"Titre de la vidéo", year:"2025", id:"", hue:280},
-  {artist:"Artiste", title:"Titre de la vidéo", year:"2025", id:"", hue:160},
+  {artist:"", title:"Générations", year:"", id:"HwG_DMDkD_Y", hue:280},
+  {artist:"", title:"Nocturne — coulisses", year:"", id:"w__3eZmc9zs", hue:160},
   {artist:"Artiste", title:"Titre de la vidéo", year:"2024", id:"", hue:330},
   {artist:"Artiste", title:"Titre de la vidéo", year:"2024", id:"", hue:190}
 ];
@@ -187,7 +187,7 @@ const layers = [...screen.querySelectorAll(".layer")];
 const show = i => layers.forEach(l => l.classList.toggle("on", l.dataset.i === String(i)));
 
 /* projets */
-list.innerHTML = PROJECTS.map((p,i) => `<li class="item"><button data-i="${i}" aria-label="${esc(p.artist)} — ${esc(p.title)}"><span class="thumb"><i style='background-image:${bgOf(p)}'></i></span><span class="cap1"><span class="t">${esc(p.title)} <em>— ${esc(p.artist)}</em></span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
+list.innerHTML = PROJECTS.map((p,i) => `<li class="item"><button data-i="${i}" aria-label="${esc(p.title)}"><span class="thumb"><i style='background-image:${bgOf(p)}'></i></span><span class="cap1"><span class="t">${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}</span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
 
 /* lecteur */
 const player = document.getElementById("player"), frame = document.getElementById("frame");
@@ -211,7 +211,7 @@ list.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const p = PROJECTS[b.dataset.i];
   const id = encodeURIComponent(p.id);
-  open(`${esc(p.title)} <em>— ${esc(p.artist)}</em>`, p.year,
+  open(`${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}`, p.year,
     p.id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : "",
     p.id ? `https://www.youtube.com/watch?v=${id}` : CHANNEL, bgOf(p));
 });
