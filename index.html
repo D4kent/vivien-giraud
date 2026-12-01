@@ -95,7 +95,8 @@ html.glitch main,html.glitch header,html.glitch footer{animation:wobble .95s ste
   60%{filter:drop-shadow(1px 0 0 #ff000040) drop-shadow(-1px 0 0 #00ffff40) brightness(1.05)}
   75%{filter:none}
   100%{filter:none}}
-html.bw{filter:grayscale(1) contrast(1.55) brightness(1.05)}
+/* noir et blanc : appliqué à tout sauf au nom, pour que le point reste rouge (les lettres sont déjà en noir et blanc) */
+html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){filter:grayscale(1) contrast(1.55) brightness(1.05)}
 .redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
@@ -486,7 +487,10 @@ if (REEL_MP4) {
     ctx.filter = "url(#nb)"; ctx.drawImage(v, x, y, vw, vh); ctx.filter = "none";
     /* le point : la même vidéo, en couleur */
     ctx.globalCompositeOperation = "source-over";
-    ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(v, x, y, vw, vh); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip();
+    if (document.documentElement.classList.contains("bw")) { ctx.fillStyle = "#ff3b2f"; ctx.fill(); } // en noir et blanc : point rouge plein, bien visible
+    else ctx.drawImage(v, x, y, vw, vh);
+    ctx.restore();
   };
   /* dessin ~25 fois par seconde, seulement quand le titre est visible et que la vidéo avance
      (plus fiable que d'attendre chaque image de la vidéo, qui se bloque parfois au moment de la boucle) */
