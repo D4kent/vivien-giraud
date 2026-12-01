@@ -205,6 +205,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   /* son : petit bouton rond en bas à droite, pour ne pas surcharger le menu */
   .sound{position:fixed;right:14px;bottom:14px;z-index:30;width:42px;height:42px;justify-content:center;border-radius:50%;background:#000c;border:1px solid #ffffff33;opacity:1}
   .sound span{display:none}
+  /* zones de toucher plus grandes (doigt) */
+  .bar nav a{padding-block:14px}
+  .title h1 .dot::after{content:"";position:absolute;inset:-16px;border-radius:50%}
   .bar nav::-webkit-scrollbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -564,6 +567,10 @@ if (FOND_MP4) {
    le choix du visiteur est mémorisé. */
 {
   const M = C.musique, btn = $("sound");
+  /* sur mobile, le bouton rond sort du menu : sinon le filtre noir et blanc du menu le ramène en haut, sur « Contact » */
+  { const mq = matchMedia("(max-width:700px)"), nav = btn.parentElement;
+    const place = () => mq.matches ? document.body.append(btn) : nav.append(btn);
+    place(); mq.addEventListener("change", place); }
   if (M?.fichier) {
     const a = new Audio(media(M.fichier)); a.loop = true; a.preload = "auto";
     const VOL = Math.min(Math.max((+M.volume || 60) / 100, 0), 1);
