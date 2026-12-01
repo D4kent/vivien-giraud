@@ -152,5 +152,32 @@
       "image": "/uploads/photos/etoile-mercedes.jpg",
       "legende": ""
     }
+  ],
+  "palettes_titre": "Couleurs — palettes et étalonnage",
+  "palettes": [
+    {
+      "image": "/uploads/palettes/camion-boucherie-pluie.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/palettes/riviere-brume.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/palettes/marche-tissus.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/palettes/gare-nuit.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/palettes/pont-de-pierre-tram.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/palettes/grues-lune.jpg",
+      "legende": ""
+    }
   ]
 }

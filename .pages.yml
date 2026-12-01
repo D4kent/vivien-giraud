@@ -108,6 +108,27 @@ content:
             label: Légende (s'affiche au survol, facultatif)
             type: string
 
+      - name: palettes_titre
+        label: Titre au-dessus des palettes
+        type: string
+
+      - name: palettes
+        label: Palettes de couleurs (photo + nuancier)
+        description: Images au même format (488 × 777 px), affichées en mosaïque centrée.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {legende}'
+        fields:
+          - name: image
+            label: Image (photo avec son nuancier)
+            type: image
+            required: true
+          - name: legende
+            label: Légende (au survol, facultatif)
+            type: string
+
       - name: bio
         label: Bio
         type: object
