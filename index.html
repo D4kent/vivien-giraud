@@ -223,7 +223,9 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
   let timer = null, current = null;
   const stop = () => { clearTimeout(timer); current?.querySelector("iframe")?.remove(); current = null; };
   list.addEventListener("mouseover", e => {
-    const b = e.target.closest("button[data-i]"); if (!b || b === current) return;
+    const b = e.target.closest("button[data-i]");
+    if (!b) { stop(); return; }
+    if (b === current) return;
     stop(); current = b;
     const p = PROJECTS[b.dataset.i]; if (!p.id) return;
     /* petit délai pour ne pas lancer de vidéo quand la souris ne fait que passer */
