@@ -94,8 +94,8 @@ main{position:relative;z-index:2}
 .photos{background:#000;padding:clamp(40px,6vw,80px) 0 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px}
 /* dernière rangée incomplète : la ou les dernières photos s'élargissent pour qu'il n'y ait pas de trou */
-.grid button:last-child:nth-child(3n+2){grid-column:span 2;aspect-ratio:auto}
-.grid button:last-child:nth-child(3n+1){grid-column:span 3;aspect-ratio:auto;height:min(60vw,640px)}
+.grid button.span2{grid-column:span 2;aspect-ratio:8/5}
+.grid button.span3{grid-column:span 3;aspect-ratio:12/5}
 .grid button{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;cursor:zoom-in}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
 .grid button:hover img,.grid button:focus-visible img{transform:scale(1.04)}
@@ -480,9 +480,11 @@ $("reelBtn").addEventListener("click", () => open("Bande démo <em>— showreel<
 {
   const list = (C.photos || []).filter(p => p.image);
   const wall = $("wall");
-  wall.innerHTML = list.map(p => {
+  const rest = list.length % 3; // photos sur la dernière rangée
+  wall.innerHTML = list.map((p, i) => {
+    const span = i === list.length - 1 && rest ? ` class="span${4 - rest}"` : "";
     const src = /^https?:/.test(p.image) ? p.image : media(p.image);
-    return `<button data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
+    return `<button${span} data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
       <img src="${esc(src)}" alt="${esc(p.legende || "Photographie de Vivien Giraud")}" loading="lazy" decoding="async">
       ${p.legende ? `<span class="lg">${esc(p.legende)}</span>` : ""}</button>`;
   }).join("");
