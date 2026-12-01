@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://d4kent.github.io/vivien-giraud/sitemap.xml
