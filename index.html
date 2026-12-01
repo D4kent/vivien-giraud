@@ -86,29 +86,30 @@ main{position:relative;z-index:2}
 /* parasitage façon vieille télé / VHS : neige légère, lignes de balayage, barre qui roule,
    couleurs qui se dédoublent et luminosité qui pulse, puis tout se calme */
 .static{position:fixed;inset:-10%;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;
-  background:repeating-linear-gradient(#0000 0 1px,#0005 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:auto,220px 220px}
+  background:repeating-linear-gradient(#0000 0 1px,#0005 1px var(--gline,3px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:auto,var(--gnoise,220px) var(--gnoise,220px)}
 .static::after{content:"";position:absolute;left:0;right:0;top:-30%;height:18%;
-  background:linear-gradient(#fff0,#ffffff2e 45%,#ffffff55 50%,#ffffff2e 55%,#fff0);filter:blur(2px)}
-html.glitch .static{animation:snow .07s steps(2) infinite,staticfade .95s cubic-bezier(.2,.6,.3,1) forwards}
-html.glitch .static::after{animation:roll .95s linear forwards}
-html.glitch main,html.glitch header,html.glitch footer{animation:wobble .95s steps(24) forwards}
+  height:var(--gbar,18%);background:linear-gradient(#fff0,#ffffff2e 45%,#ffffff55 50%,#ffffff2e 55%,#fff0);filter:blur(var(--gblur,2px))}
+html.glitch .static{animation:snow .07s steps(2) infinite,staticfade var(--gdur,.95s) cubic-bezier(.2,.6,.3,1) forwards}
+html.glitch .static::after{animation:roll var(--groll,.95s) linear var(--gdir,normal) forwards}
+html.glitch main,html.glitch header,html.glitch footer{animation:wobble var(--gdur,.95s) steps(24) forwards}
 @keyframes snow{0%{background-position:0 0,0 0}50%{background-position:0 1px,-37px 61px}100%{background-position:0 2px,53px -29px}}
-@keyframes staticfade{0%{opacity:.75}25%{opacity:.55}60%{opacity:.3}100%{opacity:0}}
+@keyframes staticfade{0%{opacity:var(--gsnow,.75)}25%{opacity:calc(var(--gsnow,.75) * .73)}60%{opacity:calc(var(--gsnow,.75) * .4)}100%{opacity:0}}
 @keyframes roll{from{transform:translateY(0)}to{transform:translateY(780%)}}
 @keyframes wobble{
-  0%{filter:drop-shadow(4px 0 0 #ff000080) drop-shadow(-4px 0 0 #00ffff80) brightness(1.35) contrast(1.3)}
-  8%{filter:drop-shadow(-3px 0 0 #ff000080) drop-shadow(3px 0 0 #00ffff80) brightness(.8)}
-  16%{filter:drop-shadow(3px 0 0 #ff000070) drop-shadow(-3px 0 0 #00ffff70) brightness(1.2)}
-  24%{filter:drop-shadow(-2px 0 0 #ff000070) drop-shadow(2px 0 0 #00ffff70) brightness(.9) contrast(1.2)}
-  34%{filter:drop-shadow(2px 0 0 #ff000060) drop-shadow(-2px 0 0 #00ffff60) brightness(1.1)}
-  46%{filter:drop-shadow(-1px 0 0 #ff000050) drop-shadow(1px 0 0 #00ffff50)}
-  60%{filter:drop-shadow(1px 0 0 #ff000040) drop-shadow(-1px 0 0 #00ffff40) brightness(1.05)}
+  0%{filter:drop-shadow(calc(4px * var(--gs,1)) 0 0 #ff000080) drop-shadow(calc(-4px * var(--gs,1)) 0 0 #00ffff80) brightness(calc(1 + (1.35 - 1) * var(--gb,1))) contrast(1.3)}
+  8%{filter:drop-shadow(calc(-3px * var(--gs,1)) 0 0 #ff000080) drop-shadow(calc(3px * var(--gs,1)) 0 0 #00ffff80) brightness(calc(1 + (.8 - 1) * var(--gb,1)))}
+  16%{filter:drop-shadow(calc(3px * var(--gs,1)) 0 0 #ff000070) drop-shadow(calc(-3px * var(--gs,1)) 0 0 #00ffff70) brightness(calc(1 + (1.2 - 1) * var(--gb,1)))}
+  24%{filter:drop-shadow(calc(-2px * var(--gs,1)) 0 0 #ff000070) drop-shadow(calc(2px * var(--gs,1)) 0 0 #00ffff70) brightness(calc(1 + (.9 - 1) * var(--gb,1))) contrast(1.2)}
+  34%{filter:drop-shadow(calc(2px * var(--gs,1)) 0 0 #ff000060) drop-shadow(calc(-2px * var(--gs,1)) 0 0 #00ffff60) brightness(calc(1 + (1.1 - 1) * var(--gb,1)))}
+  46%{filter:drop-shadow(calc(-1px * var(--gs,1)) 0 0 #ff000050) drop-shadow(calc(1px * var(--gs,1)) 0 0 #00ffff50)}
+  60%{filter:drop-shadow(calc(1px * var(--gs,1)) 0 0 #ff000040) drop-shadow(calc(-1px * var(--gs,1)) 0 0 #00ffff40) brightness(calc(1 + (1.05 - 1) * var(--gb,1)))}
   75%{filter:none}
   100%{filter:none}}
 /* noir et blanc : appliqué à tout sauf au nom, pour que le point reste rouge (les lettres sont déjà en noir et blanc) */
 html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){filter:grayscale(1) contrast(1.55) brightness(1.05)}
 /* séquence automatique : passages en douceur vers et depuis le noir et blanc */
 html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 1.2s ease}
+html.slowfade :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 5s ease-in-out}
 .redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
@@ -482,6 +483,10 @@ if (REEL_MP4) {
   v.src = media(A.video_titre || FALLBACK.accueil.video_titre);
   
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  /* déclenchement aléatoire du stroboscope : toutes les 7 à 18 s, pendant 0,4 à 0,9 s */
+  let strobeUntil = 0;
+  const strobe = () => { strobeUntil = performance.now() + 400 + Math.random() * 500; setTimeout(strobe, 7000 + Math.random() * 11000); };
+  if (!LIGHT) setTimeout(strobe, 6000 + Math.random() * 6000);
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
   const plain = () => { h1.classList.add("plain"); cv.remove(); }; // repli : texte blanc et point rouge
   const size = () => {
@@ -503,7 +508,9 @@ if (REEL_MP4) {
     ctx.font = font; if ("letterSpacing" in ctx) ctx.letterSpacing = ls;
     ctx.fillStyle = "#fff"; ctx.fillText(span.firstChild.textContent.toUpperCase(), 0, base);
     ctx.globalCompositeOperation = "source-in";
-    ctx.filter = "url(#nb)"; ctx.drawImage(v, x, y, vw, vh); ctx.filter = "none";
+    /* stroboscope : par moments, les lettres clignotent très vite entre le noir et blanc et la couleur d'origine (rouge) */
+    const flash = performance.now() < strobeUntil && Math.floor(performance.now() / 45) % 2 === 0;
+    ctx.filter = flash ? "saturate(1.4) brightness(1.15)" : "url(#nb)"; ctx.drawImage(v, x, y, vw, vh); ctx.filter = "none";
     /* le point : la même vidéo, en couleur */
     ctx.globalCompositeOperation = "source-over";
     ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip();
@@ -515,7 +522,8 @@ if (REEL_MP4) {
      (plus fiable que d'attendre chaque image de la vidéo, qui se bloque parfois au moment de la boucle) */
   let last = 0, lastT = -1;
   const tick = now => {
-    if (visible && now - last > 38 && v.currentTime !== lastT) { last = now; lastT = v.currentTime; draw(); }
+    const strobing = now < strobeUntil;
+    if (visible && (strobing ? now - last > 20 : now - last > 38 && v.currentTime !== lastT)) { last = now; lastT = v.currentTime; draw(); }
     requestAnimationFrame(tick);
   };
   /* boucle garantie : si la vidéo s'arrête à la fin, on la relance du début */
@@ -547,7 +555,7 @@ if (REEL_MP4) {
     let wanted = true; try { wanted = localStorage.getItem("vg-son") !== "off"; } catch {}
     btn.classList.add("show");
     const ui = () => { const on = !a.paused; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Couper le son" : "Activer le son"); };
-    const fade = (to, ms, done) => { const from = a.volume, t0 = performance.now(); const f = t => { const k = Math.min((t - t0) / ms, 1); a.volume = from + (to - from) * k; k < 1 ? requestAnimationFrame(f) : done?.(); }; requestAnimationFrame(f); };
+    const fade = (to, ms, done) => { const from = a.volume, t0 = performance.now(); const f = t => { const k = Math.min((t - t0) / ms, 1); a.volume = Math.min(1, Math.max(0, from + (to - from) * k)); k < 1 ? requestAnimationFrame(f) : done?.(); }; requestAnimationFrame(f); };
     const play = () => { a.volume = 0; a.play().then(() => { fade(VOL, 2000); ui(); }).catch(() => {}); };
     const stop = () => fade(0, 500, () => { a.pause(); ui(); });
     const first = e => {
@@ -586,7 +594,14 @@ if (REEL_MP4) {
   /* les vidéos qui démarrent pendant le mode (aperçus, lecteur…) prennent aussi la bonne vitesse */
   document.addEventListener("play", e => { if (e.target.tagName === "VIDEO") e.target.playbackRate = root.classList.contains("bw") ? RATE : 1; }, true);
   document.addEventListener("ratechange", e => { const want = root.classList.contains("bw") ? RATE : 1; if (e.target.tagName === "VIDEO" && e.target.playbackRate !== want) e.target.playbackRate = want; }, true);
-  const glitch = then => { busy = true; root.classList.add("glitch"); setTimeout(then, 330); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 980); };
+  /* chaque parasitage est une légère variante : durée, neige, barre, dédoublement et luminosité tirés au hasard */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const vary = () => Object.entries({
+    "--gdur": rnd(.8, 1.15).toFixed(2) + "s", "--groll": rnd(.6, 1.2).toFixed(2) + "s", "--gdir": Math.random() < .3 ? "reverse" : "normal",
+    "--gsnow": rnd(.55, .85).toFixed(2), "--gnoise": Math.round(rnd(160, 300)) + "px", "--gline": rnd(2.5, 4).toFixed(1) + "px",
+    "--gbar": Math.round(rnd(10, 26)) + "%", "--gblur": rnd(1, 3.5).toFixed(1) + "px", "--gs": rnd(.6, 1.5).toFixed(2), "--gb": rnd(.6, 1.4).toFixed(2),
+  }).forEach(([k, v]) => root.style.setProperty(k, v));
+  const glitch = then => { busy = true; vary(); root.classList.add("glitch"); setTimeout(then, 330); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 980); };
   const next = () => {
     if (busy) return;
     if (step === 0) {
@@ -603,7 +618,7 @@ if (REEL_MP4) {
   };
   /* séquence automatique, une seule fois à l'ouverture :
      1 s → le rouge envahit l'écran ; 2 s → le rouge se rétracte dans le point et tout passe en noir et blanc (ralenti) ;
-     3 s → retour en douceur à la normale. Un clic de l'utilisateur sur le point arrête la séquence. */
+     5 s (3 s plus tard) → retour très lent à la couleur. Un clic de l'utilisateur sur le point arrête la séquence. */
   const timers = [];
   const stopAuto = () => { timers.forEach(clearTimeout); timers.length = 0; };
   if (!LIGHT) {
@@ -615,10 +630,11 @@ if (REEL_MP4) {
       wash.classList.remove("on"); // la transition du cercle le fait se rétracter vers le point
       step = 2; dot.setAttribute("aria-pressed", true);
     });
-    at(3, () => {
+    at(5, () => {
       if (step !== 2) return;
+      root.classList.add("slowfade"); // retour à la couleur très lent
       root.classList.remove("bw"); slow(false); step = 0; dot.setAttribute("aria-pressed", false);
-      setTimeout(() => root.classList.remove("soft"), 1300);
+      setTimeout(() => root.classList.remove("soft", "slowfade"), 5200);
     });
   }
   dot.addEventListener("click", () => { stopAuto(); root.classList.remove("soft"); next(); });
