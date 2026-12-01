@@ -78,16 +78,17 @@ main{position:relative;z-index:2}
 .works .wrap{position:relative}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
 .list button{display:block;width:100%;text-align:left;cursor:default}
-.thumb{display:block;aspect-ratio:16/9;overflow:hidden;position:relative;background:#141414}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent;transition:transform .5s ease}
-.list button:hover img,.list button:focus-visible img{transform:scale(1.03)}
+.thumb{display:block;aspect-ratio:16/9;overflow:hidden;position:relative;background:#000}
+/* aperçu : pas de zoom ; la miniature passe au noir très vite, puis la vidéo apparaît du noir */
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent;transition:opacity .15s ease}
+.thumb.dim img{opacity:0}
 .cap1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .t{font-size:clamp(16px,1.5vw,18px);line-height:1.3}
 .t em{font-style:normal;color:var(--dim)}
 .y{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s ease}
 .thumb video.on{opacity:1}
-.preview{position:absolute;z-index:1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.preview{position:absolute;z-index:1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .15s ease}
 .preview.on{opacity:1}
 .preview iframe{position:absolute;top:50%;left:50%;width:150%;height:150%;transform:translate(-50%,-50%);border:0}
 
@@ -433,19 +434,27 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
   list.parentElement.appendChild(box);
   let f = null, timer = 0, reveal = 0, current = null, wanted = null;
   const onState = ({ playerState: st }) => {
-    if (st === 1 && wanted && !box.classList.contains("on")) reveal = setTimeout(() => wanted && box.classList.add("on"), 900); // le bandeau titre YouTube a disparu
+    if (st === 1 && wanted && !box.classList.contains("on")) reveal = setTimeout(() => { // le bandeau titre YouTube a disparu
+      if (!wanted) return;
+      current?.querySelector(".thumb").classList.add("dim");           // miniature → noir
+      reveal = setTimeout(() => wanted && box.classList.add("on"), 150); // noir → vidéo
+    }, 900);
     if (st === 0 && wanted) f.cmd("seekTo", [startAt, true]); // en boucle
   };
   const hide = () => {
     clearTimeout(timer); clearTimeout(reveal); box.classList.remove("on"); f?.cmd("pauseVideo");
     current?.querySelector(".thumb video")?.remove(); // extrait MP4 : on le décharge
+    current?.querySelector(".thumb").classList.remove("dim");
     current = wanted = null;
   };
   /* extrait MP4 hébergé avec le site : démarre tout de suite, sans aucun élément YouTube */
   const clip = (b, src) => {
     const v = document.createElement("video");
     Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: "auto" });
-    v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+    v.addEventListener("playing", () => {
+      const t = b.querySelector(".thumb"); t.classList.add("dim");             // miniature → noir
+      reveal = setTimeout(() => { if (v.isConnected) v.classList.add("on"); }, 150); // noir → vidéo
+    }, { once: true });
     b.querySelector(".thumb").appendChild(v); v.play().catch(() => {});
   };
   let startAt = 20;
