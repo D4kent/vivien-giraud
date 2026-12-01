@@ -341,7 +341,7 @@ const FALLBACK = {
 };
 let C = FALLBACK;
 try {
-  const r = await fetch("content/site.json", { cache: "no-cache" });
+  const r = await fetch(`content/site.json?v=${Date.now()}`, { cache: "no-store" }); // jamais de version en cache : les modifications apparaissent dès que GitHub a publié
   if (r.ok) C = await r.json();
 } catch {}
 
