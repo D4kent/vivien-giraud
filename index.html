@@ -138,8 +138,9 @@ main{position:relative;z-index:2}
 .mail{display:inline-block;margin:10px 0 18px;font:300 clamp(20px,2.2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .2s}
 .mail:hover{color:#fff}
 .links{display:flex;gap:28px;flex-wrap:wrap;font-size:15px}
-.links a{min-height:44px;display:inline-flex;align-items:center;color:var(--dim);transition:color .2s}
-.links a:hover{color:var(--ink)}
+.links a{min-height:44px;display:inline-flex;align-items:center;color:var(--rec);transition:color .2s}
+.links a:hover{color:#fff}
+.side .links{margin-top:10px}
 footer{position:relative;z-index:2;background:#000}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px;color:var(--dim);font-size:13px}
 
@@ -221,6 +222,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <p class="devise" data-c="bio.devise">Un artiste
 pour les artistes</p>
       <p class="role" data-c="bio.sous_titre">Réalisateur, vidéaste et photographe à Bordeaux</p>
+      <div class="links">
+        <a data-l="contact.youtube" href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
+        <a data-l="contact.instagram" href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a data-l="contact.vimeo" href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
+      </div>
     </div>
     <div>
       <div class="bio-text" id="bioText">
@@ -244,11 +250,6 @@ pour les artistes</p>
       <div class="contact" id="contact">
         <h2 data-c="contact.question">Un projet ?</h2>
         <a class="mail" id="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
-        <div class="links">
-          <a data-l="contact.youtube" href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
-          <a data-l="contact.instagram" href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
-          <a data-l="contact.vimeo" href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
-        </div>
       </div>
     </div>
   </div></section>
