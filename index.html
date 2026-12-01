@@ -97,6 +97,8 @@ html.glitch main,html.glitch header,html.glitch footer{animation:wobble .95s ste
   100%{filter:none}}
 /* noir et blanc : appliqué à tout sauf au nom, pour que le point reste rouge (les lettres sont déjà en noir et blanc) */
 html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){filter:grayscale(1) contrast(1.55) brightness(1.05)}
+/* séquence automatique : passages en douceur vers et depuis le noir et blanc */
+html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 1.2s ease}
 .redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
@@ -351,6 +353,7 @@ const get = path => path.split(".").reduce((o, k) => o?.[k], C);
 /* « /uploads/Mon fichier #1.mp4 » → « uploads/Mon%20fichier%20%231.mp4 » : chemin relatif (le site est dans un sous-dossier)
    et caractères spéciaux encodés (espaces, accents, # qui couperait l'adresse) */
 const media = p => String(p || "").replace(/^\//, "").split("/").map(encodeURIComponent).join("/");
+const LIGHT = navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches; // économie de données / mouvements réduits
 const A = C.accueil || FALLBACK.accueil;
 const REEL = ytId(A.showreel) || FALLBACK.accueil.showreel;
 const REEL_MP4 = A.showreel_mp4 ? media(A.showreel_mp4) : ""; // bande démo en fichier MP4 (prioritaire sur YouTube)
@@ -521,7 +524,8 @@ if (REEL_MP4) {
 /* ---------- 2 bis. Le point rouge ----------
    1er clic : un cercle rouge part du point et couvre l'écran (tout le site teinté de rouge).
    2e clic : parasitage de l'écran, puis tout passe en noir et blanc contrasté.
-   3e clic (ou Échap) : nouveau parasitage, retour à la normale. */
+   3e clic (ou Échap) : nouveau parasitage, retour à la normale.
+   + une séquence automatique à l'ouverture (voir plus bas). */
 {
   const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
   let step = 0, busy = false;
@@ -549,10 +553,31 @@ if (REEL_MP4) {
     }
     dot.setAttribute("aria-pressed", step > 0);
   };
-  dot.addEventListener("click", next);
-  dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
+  /* séquence automatique, une seule fois à l'ouverture :
+     5 s → le rouge envahit l'écran ; 10 s → le rouge se rétracte dans le point et tout passe en noir et blanc (ralenti) ;
+     15 s → retour en douceur à la normale. Un clic de l'utilisateur sur le point arrête la séquence. */
+  const timers = [];
+  const stopAuto = () => { timers.forEach(clearTimeout); timers.length = 0; };
+  if (!LIGHT) {
+    const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
+    at(5, () => { if (step === 0) next(); });
+    at(10, () => {
+      if (step !== 1) return;
+      root.classList.add("soft", "bw"); slow(true);
+      wash.classList.remove("on"); // la transition du cercle le fait se rétracter vers le point
+      step = 2; dot.setAttribute("aria-pressed", true);
+    });
+    at(15, () => {
+      if (step !== 2) return;
+      root.classList.remove("bw"); slow(false); step = 0; dot.setAttribute("aria-pressed", false);
+      setTimeout(() => root.classList.remove("soft"), 1300);
+    });
+  }
+  dot.addEventListener("click", () => { stopAuto(); root.classList.remove("soft"); next(); });
+  dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stopAuto(); next(); } });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || !step || player.classList.contains("open")) return;
+    stopAuto();
     if (step === 1) { wash.classList.remove("on"); step = 0; dot.setAttribute("aria-pressed", false); } else next();
   });
 }
@@ -571,7 +596,6 @@ list.addEventListener("error", e => {
 /* ---------- 3 bis. Lecture automatique de tous les aperçus (option du CMS) ----------
    Chaque vignette qui a un extrait MP4 le joue en boucle, sans le son, dès qu'elle est à l'écran ;
    elle se met en pause quand elle sort de l'écran pour ménager l'ordinateur. */
-const LIGHT = navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches; // économie de données / mouvements réduits
 const AUTO = C.apercus_auto !== false && !LIGHT;
 if (AUTO) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
