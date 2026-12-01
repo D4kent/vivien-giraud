@@ -11,6 +11,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobre, cinéma, le travail parle — peu de mots, beaucoup de noir.
@@ -62,8 +64,10 @@ main{position:relative;z-index:2}
 .thumb{display:block;aspect-ratio:16/9;background-size:cover;background-position:center;overflow:hidden;position:relative}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .item button:hover .thumb img,.item button:focus-visible .thumb img{transform:scale(1.03)}
-.thumb iframe{position:absolute;top:50%;left:50%;width:150%;height:150%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .4s ease}
-.thumb iframe.on{opacity:1}
+.works .wrap{position:relative}
+.preview{position:absolute;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:1}
+.preview.on{opacity:1}
+.preview iframe{position:absolute;top:50%;left:50%;width:150%;height:150%;transform:translate(-50%,-50%);border:0}
 .cap1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .t{font-size:clamp(16px,1.5vw,18px);font-weight:400;line-height:1.3;letter-spacing:-.005em}
 .t em{font-style:normal;color:var(--dim)}
@@ -187,7 +191,7 @@ const list = document.getElementById("list");
 
 /* écran de fond : la bande démo en boucle, muette, sans boutons */
 screen.innerHTML = `<div class="layer on" style="background-image:${grad(20)}"></div>`;
-if (canEmbed) {
+const startBg = () => {
   const f = document.createElement("iframe");
   f.title = ""; f.tabIndex = -1; f.allow = "autoplay; encrypted-media";
   f.src = `https://www.youtube-nocookie.com/embed/${REEL}?autoplay=1&mute=1&loop=1&playlist=${REEL}&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
@@ -202,10 +206,9 @@ if (canEmbed) {
   /* on n'affiche la vidéo qu'une fois qu'elle joue vraiment */
   f.addEventListener("load", () => f.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*"));
   window.addEventListener("message", (e) => {
-    if (!/youtube/.test(e.origin)) return;
+    if (e.source !== f.contentWindow) return;
     let d; try { d = JSON.parse(e.data); } catch { return; }
-    const st = d?.info?.playerState;
-    if (st === 1) f.classList.add("on");
+    if (d?.info?.playerState === 1) f.classList.add("on");
   });
   /* pause dès que la bannière sort de l'écran ou que l'onglet est caché : le PC respire */
   const cmd = c => f.contentWindow?.postMessage(JSON.stringify({ event: "command", func: c, args: [] }), "*");
@@ -213,39 +216,58 @@ if (canEmbed) {
   const io = new IntersectionObserver(([e]) => { vu = e.isIntersecting; cmd(vu && !document.hidden ? "playVideo" : "pauseVideo"); });
   io.observe(screen);
   document.addEventListener("visibilitychange", () => cmd(vu && !document.hidden ? "playVideo" : "pauseVideo"));
+};
+/* la vidéo de fond n'est chargée qu'une fois la page affichée : le site apparaît tout de suite */
+if (canEmbed) {
+  if (document.readyState === "complete") setTimeout(startBg, 600);
+  else window.addEventListener("load", () => setTimeout(startBg, 600));
 }
 
 /* projets */
 list.innerHTML = PROJECTS.map((p,i) => `<li class="item"><button data-i="${i}" aria-label="${esc(p.title)}"><span class="thumb" style='background-image:${grad(p.hue)}'>${p.id ? `<img src="${img(p.id)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">` : ""}</span><span class="cap1"><span class="t">${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}</span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
 
-/* aperçu au survol : la vidéo démarre en muet dans la vignette, s'arrête quand on sort */
+/* aperçu au survol : UN seul lecteur YouTube, chargé une fois, posé sur la vignette survolée
+   et à qui on demande de changer de vidéo (bien plus léger que d'en créer un nouveau à chaque survol) */
 if (canEmbed && matchMedia("(hover: hover)").matches) {
-  let timer = null, current = null;
-  const stop = () => { clearTimeout(timer); current?.querySelector("iframe")?.remove(); current = null; };
+  const box = document.createElement("div"); box.className = "preview"; box.setAttribute("aria-hidden", "true");
+  list.parentElement.appendChild(box);
+  let f = null, ready = false, timer = null, reveal = null, current = null, wanted = null;
+  const cmd = (func, args = []) => f?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  const hide = () => { clearTimeout(timer); clearTimeout(reveal); box.classList.remove("on"); cmd("pauseVideo"); current = wanted = null; };
+  const place = b => {
+    const t = b.querySelector(".thumb").getBoundingClientRect(), w = list.parentElement.getBoundingClientRect();
+    Object.assign(box.style, { left: t.left - w.left + "px", top: t.top - w.top + "px", width: t.width + "px", height: t.height + "px" });
+  };
+  const play = id => {
+    wanted = id;
+    if (!f) {
+      f = document.createElement("iframe"); f.tabIndex = -1; f.title = ""; f.allow = "autoplay; encrypted-media";
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&start=20&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      f.addEventListener("load", () => { ready = true; f.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*"); });
+      box.appendChild(f);
+    } else if (ready) {
+      cmd("mute"); cmd("loadVideoById", [{ videoId: id, startSeconds: 20 }]);
+    }
+  };
   list.addEventListener("mouseover", e => {
     const b = e.target.closest("button[data-i]");
-    if (!b) { stop(); return; }
+    if (!b) { hide(); return; }
     if (b === current) return;
-    stop(); current = b;
+    hide(); current = b;
     const p = PROJECTS[b.dataset.i]; if (!p.id) return;
-    /* une demi-seconde pour ne pas lancer de vidéo quand la souris ne fait que passer */
-    timer = setTimeout(() => {
-      const f = document.createElement("iframe");
-      f.tabIndex = -1; f.title = ""; f.allow = "autoplay; encrypted-media";
-      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.id)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&start=20&loop=1&playlist=${encodeURIComponent(p.id)}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-      f.addEventListener("load", () => f.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*"));
-      b.querySelector(".thumb").appendChild(f);
-    }, 500);
+    timer = setTimeout(() => { place(b); play(p.id); }, 500);
   });
-  list.addEventListener("mouseleave", stop);
-  list.addEventListener("click", stop);
-  /* la vidéo n'apparaît qu'une fois lancée : pas d'écran noir ni de boutons YouTube */
+  list.addEventListener("mouseleave", hide);
+  list.addEventListener("click", hide);
+  window.addEventListener("scroll", () => current && hide(), { passive: true });
   window.addEventListener("message", e => {
-    if (!/youtube/.test(e.origin)) return;
+    if (!f || e.source !== f.contentWindow) return;
     let d; try { d = JSON.parse(e.data); } catch { return; }
-    if (d?.info?.playerState !== 1) return;
-    /* on laisse le bandeau titre de YouTube disparaître avant de montrer l'image */
-    for (const f of list.querySelectorAll(".thumb iframe")) if (f.contentWindow === e.source && !f.dataset.t) f.dataset.t = setTimeout(() => f.classList.add("on"), 900);
+    const st = d?.info?.playerState;
+    if (st === 1 && wanted && !box.classList.contains("on")) {
+      clearTimeout(reveal); reveal = setTimeout(() => wanted && box.classList.add("on"), 900); // le temps que le bandeau titre disparaisse
+    }
+    if (st === 0 && wanted) cmd("seekTo", [20, true]); // en boucle
   });
 }
 
