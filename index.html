@@ -483,9 +483,20 @@ if (REEL_MP4) {
   v.src = media(A.video_titre || FALLBACK.accueil.video_titre);
   
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-  /* déclenchement aléatoire du stroboscope : toutes les 7 à 18 s, pendant 0,4 à 0,9 s */
-  let strobeUntil = 0;
-  const strobe = () => { strobeUntil = performance.now() + 400 + Math.random() * 500; setTimeout(strobe, 7000 + Math.random() * 11000); };
+  /* stroboscope aléatoire, toutes les 7 à 18 s. Chaque salve a son propre tempo (rapide, moyen ou lent)
+     et un rythme irrégulier : flashs et noirs de durées toutes différentes, avec parfois un flash qui s'attarde. */
+  let strobeUntil = 0, flashes = [];
+  const R = (a, b) => a + Math.random() * (b - a);
+  const strobe = () => {
+    const [lo, hi] = [[18, 55], [35, 110], [70, 200]][Math.floor(Math.random() * 3)];
+    let t = performance.now(); const end = t + R(350, 1200); flashes = [];
+    while (t < end) {
+      const on = Math.random() < .15 ? R(hi, hi * 2.5) : R(lo, hi); // de temps en temps, un flash plus long
+      flashes.push([t, t + on]); t += on + R(lo, hi * 1.3);
+    }
+    strobeUntil = t;
+    setTimeout(strobe, R(7000, 18000));
+  };
   if (!LIGHT) setTimeout(strobe, 6000 + Math.random() * 6000);
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
   const plain = () => { h1.classList.add("plain"); cv.remove(); }; // repli : texte blanc et point rouge
@@ -509,7 +520,7 @@ if (REEL_MP4) {
     ctx.fillStyle = "#fff"; ctx.fillText(span.firstChild.textContent.toUpperCase(), 0, base);
     ctx.globalCompositeOperation = "source-in";
     /* stroboscope : par moments, les lettres clignotent très vite entre le noir et blanc et la couleur d'origine (rouge) */
-    const flash = performance.now() < strobeUntil && Math.floor(performance.now() / 45) % 2 === 0;
+    const now = performance.now(), flash = now < strobeUntil && flashes.some(([a, b]) => now >= a && now < b);
     ctx.filter = flash ? "saturate(1.4) brightness(1.15)" : "url(#nb)"; ctx.drawImage(v, x, y, vw, vh); ctx.filter = "none";
     /* le point : la même vidéo, en couleur */
     ctx.globalCompositeOperation = "source-over";
