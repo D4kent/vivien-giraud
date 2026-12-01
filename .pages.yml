@@ -81,6 +81,10 @@ content:
             label: Aperçu au survol — début (secondes)
             type: number
             default: 20
+          - name: extrait
+            label: Extrait vidéo pour l'aperçu au survol (facultatif)
+            description: MP4 de 5 à 10 s, sans le son, moins de 3 Mo. S'il y en a un, il remplace l'aperçu YouTube et démarre instantanément.
+            type: file
 
       - name: bio
         label: Bio
