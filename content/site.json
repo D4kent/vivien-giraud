@@ -73,7 +73,6 @@
     }
   ],
   "reels_titre": "Instagram — reels",
-  "reels_auto": true,
   "reels": [
     {
       "video": "/uploads/reels/video-by-vivien-giraud.mp4",
@@ -86,12 +85,12 @@
       "lien": ""
     },
     {
-      "video": "/uploads/reels/video-by-vivien-giraud-2.mp4",
+      "video": "/uploads/reels/video-by-vivien-giraud-3.mp4",
       "titre": "",
       "lien": ""
     },
     {
-      "video": "/uploads/reels/video-by-vivien-giraud-3.mp4",
+      "video": "/uploads/reels/video-by-vivien-giraud-4.mp4",
       "titre": "",
       "lien": ""
     }
