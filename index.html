@@ -302,9 +302,6 @@ if (canEmbed) {
     ctx.filter = "brightness(1.35) contrast(1.1)";
     ctx.drawImage(v, (W - vw) / 2, (H - vh) / 2, vw, vh);
     ctx.filter = "none";
-    /* un liseré très léger pour garder la forme des lettres dans les passages sombres */
-    ctx.globalCompositeOperation = "source-over";
-    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.strokeText(span.textContent.toUpperCase(), 0, y);
   };
   const loop = () => {
     if (on && !v.paused) draw();
