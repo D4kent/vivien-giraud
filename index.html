@@ -55,16 +55,18 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 main{position:relative;z-index:2}
-.hero{position:relative;overflow:hidden;min-height:min(68svh,680px)}
+/* accueil cinémascope : deux bandes noires, l'image au milieu */
+.hero{position:relative;overflow:hidden;min-height:min(78svh,780px);display:flex}
+.scope{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.band{background:#000;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 max(max(5vw,16px),calc((100% - 1240px)/2 + max(5vw,16px)))}
+.band p{margin:0;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.band.top{min-height:116px;padding-top:64px;padding-bottom:14px}
+.band.bottom{min-height:88px;padding-block:14px}
+.title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px max(5vw,16px)}
+.hero h1{margin:0;font:400 clamp(38px,7.5vw,112px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-wrap:balance}
 .hero h1 .dot{display:inline-block;width:.13em;height:.13em;margin-left:.05em;border-radius:50%;background:var(--rec);vertical-align:baseline}
-.hero .wrap{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:88px;padding-bottom:clamp(40px,6vh,64px)}
-.hero .reel{margin-top:8px}
-.hero h1{margin:0;font:400 clamp(34px,6vw,84px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-wrap:balance}
-.eyebrow{margin:0 0 14px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.disciplines{margin:14px 0 0;font-size:clamp(13px,1.2vw,15px);font-weight:500;letter-spacing:.08em;text-transform:uppercase;word-spacing:.5em}
-.hero h1 i{display:block}
-.meta p{margin:24px 0 0;color:var(--ink);font-size:15px;line-height:1.6}.meta p span{color:var(--dim)}
-.reel{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:15px;padding:12px 0;min-height:44px}
+.tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
+.reel{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:14px;padding:4px 0;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
 .reel:hover .tri{background:var(--ink);color:#000}
 
@@ -122,6 +124,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .close:hover{color:var(--ink)}
 
 @media(max-width:700px){
+  .band.top{padding-top:60px}.band{justify-content:center;text-align:center}.band p{font-size:11px}
   .infos .wrap{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
   .bar{font-size:13px}.bar nav{gap:14px}
@@ -144,15 +147,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <main id="top">
   <section class="hero">
     <div class="screen" id="screen" aria-hidden="true"></div>
-    <div class="wrap">
-    <p class="eyebrow">Bordeaux — France</p>
-    <h1>Vivien Giraud<span class="dot" aria-hidden="true"></span></h1>
-    <p class="disciplines">Film. Photography. Visual direction.</p>
-    <div class="meta">
-      <p>Réalisateur, vidéaste et photographe indépendant.<br><span>Des images qui racontent. Des films qui restent.</span></p>
+    <div class="scope">
+      <div class="band top"><p class="eyebrow">Bordeaux — France</p><p class="disciplines">Film. Photography. Visual direction.</p></div>
+      <div class="title">
+        <h1>Vivien Giraud<span class="dot" aria-hidden="true"></span></h1>
+        <p class="tag">Des images qui racontent. Des films qui restent.</p>
+      </div>
+      <div class="band bottom"><p class="role">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
     </div>
-    <div><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
-  </div>
   </section>
 
   <section class="works bg" id="works">
