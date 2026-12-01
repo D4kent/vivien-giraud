@@ -32,15 +32,18 @@ header{position:fixed;inset:0 0 auto;z-index:20;mix-blend-mode:difference}
 .brand{font-weight:600;opacity:1!important;letter-spacing:.01em}
 
 /* écran */
-.screen{position:fixed;inset:0;z-index:0;background:#000;overflow:hidden}
+.screen{position:absolute;inset:0;z-index:0;background:#000;overflow:hidden}
+.screen iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.6s ease}
+.screen iframe.on{opacity:.6}
 .screen .layer{position:absolute;inset:-4%;opacity:0;transition:opacity .6s ease,transform 6s ease;transform:scale(1.04);background-size:cover;background-position:center}
 .screen .layer.on{opacity:.55;transform:scale(1)}
-.screen::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,#000 95%),linear-gradient(#0008,#0000 30%,#0000 70%,#000c)}
+.screen::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#000a 100%),linear-gradient(#0009,#0000 30%,#0000 55%,#000e)}
 .grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
 @keyframes grain{to{transform:translate(8%,-6%)}}
 
 main{position:relative;z-index:2}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,6vh,72px)}
+.hero{position:relative;overflow:hidden;min-height:min(68svh,680px)}
+.hero .wrap{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:clamp(28px,5vh,56px)}
 .hero h1{margin:0;font:300 clamp(36px,6vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;text-wrap:balance}
 .hero h1 i{display:block}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin-top:28px;color:var(--dim);font-size:15px}
@@ -52,7 +55,7 @@ main{position:relative;z-index:2}
 .reel:hover .tri{background:var(--ink);color:#000}
 
 /* liste des projets */
-.works{padding:clamp(64px,10vw,140px) 0}
+.works{padding:clamp(32px,4vw,56px) 0 clamp(64px,10vw,140px)}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
 .item button{display:block;width:100%;text-align:left;padding:0}
 .thumb{display:block;aspect-ratio:16/9;background-size:cover;background-position:center;overflow:hidden;position:relative}
@@ -98,7 +101,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 </style>
 </head>
 <body>
-<div class="screen" id="screen" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <header><div class="wrap bar">
@@ -111,13 +113,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 </div></header>
 
 <main id="top">
-  <section class="hero wrap">
+  <section class="hero">
+    <div class="screen" id="screen" aria-hidden="true"></div>
+    <div class="wrap">
     <h1>Vivien<br>Giraud</h1>
     <div class="meta">
       <span>Réalisateur</span>
       <span class="rec" id="tc">00:00:00:00</span>
     </div>
     <div><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
+  </div>
   </section>
 
   <section class="works bg" id="works">
@@ -176,10 +181,30 @@ const bgOf = p => p.id ? `url("https://i.ytimg.com/vi/${encodeURIComponent(p.id)
 const screen = document.getElementById("screen");
 const list = document.getElementById("list");
 
-/* écran de fond : lumière douce */
-screen.insertAdjacentHTML("beforeend", PROJECTS.map((p,i) => `<div class="layer" data-i="${i}" style='background-image:${bgOf(p)}'></div>`).join("") + `<div class="layer on" data-i="idle" style="background-image:${grad(20)}"></div>`);
-const layers = [...screen.querySelectorAll(".layer")];
-const show = i => layers.forEach(l => l.classList.toggle("on", l.dataset.i === String(i)));
+/* écran de fond : la bande démo en boucle, muette, sans boutons */
+screen.innerHTML = `<div class="layer on" style="background-image:${grad(20)}"></div>`;
+if (canEmbed) {
+  const f = document.createElement("iframe");
+  f.title = ""; f.tabIndex = -1; f.allow = "autoplay; encrypted-media";
+  f.src = `https://www.youtube-nocookie.com/embed/${REEL}?autoplay=1&mute=1&loop=1&playlist=${REEL}&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  screen.appendChild(f);
+  /* taille « couverture » : la vidéo 16/9 remplit la bannière, agrandie pour cacher le titre et le logo YouTube */
+  const fit = () => {
+    const W = screen.clientWidth, H = screen.clientHeight, k = 1.35;
+    const w = Math.max(W, H * 16 / 9) * k;
+    f.style.width = w + "px"; f.style.height = (w * 9 / 16) + "px";
+  };
+  const ro = new ResizeObserver(fit); ro.observe(screen); fit();
+  /* on n'affiche la vidéo qu'une fois qu'elle joue vraiment */
+  f.addEventListener("load", () => f.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*"));
+  window.addEventListener("message", (e) => {
+    if (!/youtube/.test(e.origin)) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    const st = d?.info?.playerState;
+    if (st === 1) f.classList.add("on");
+    else if (st === 2) f.classList.remove("on");
+  });
+}
 
 /* projets */
 list.innerHTML = PROJECTS.map((p,i) => `<li class="item"><button data-i="${i}" aria-label="${esc(p.title)}"><span class="thumb"><i style='background-image:${bgOf(p)}'></i></span><span class="cap1"><span class="t">${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}</span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
