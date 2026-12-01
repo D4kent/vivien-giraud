@@ -13,22 +13,21 @@
     "showreel_fin": 55
   },
   "realisations_titre": "Réalisations — films documentaires, vidéos de marque, aftermovies",
-  "apercus_auto": true,
+  "apercus_auto": false,
   "videos": [
     {
-      "titre": "Portrait d’un artiste peintre",
-      "artiste": "Alexis Alary",
-      "annee": "2026",
-      "lien": "https://www.youtube.com/watch?v=zY1sAE1mE64",
+      "titre": "Boredom",
+      "lien": "https://www.youtube.com/watch?v=v3Clx44CX_c",
       "apercu_debut": 20,
-      "extrait": "/uploads/alexis-alary apercu.mp4"
+      "extrait": "/uploads/boredom apercu.mp4"
     },
     {
-      "titre": "Le catch en France : immersion au cœur du ring",
-      "artiste": "VINAK",
-      "lien": "https://www.youtube.com/watch?v=keSYsuJwR_M",
+      "titre": "Finale de la Coupe du monde 2018",
+      "artiste": "Bordeaux",
+      "annee": "2018",
+      "lien": "https://www.youtube.com/watch?v=Noxp0nvXIDk",
       "apercu_debut": 20,
-      "extrait": "/uploads/catch-vinak apercu.mp4"
+      "extrait": "/uploads/coupe-du-monde-2018 apercu.mp4"
     },
     {
       "titre": "Un château dans le ciel",
@@ -38,10 +37,11 @@
       "extrait": "/uploads/luxie apercu.mp4"
     },
     {
-      "titre": "Boredom",
-      "lien": "https://www.youtube.com/watch?v=v3Clx44CX_c",
+      "titre": "Le catch en France : immersion au cœur du ring",
+      "artiste": "VINAK",
+      "lien": "https://www.youtube.com/watch?v=keSYsuJwR_M",
       "apercu_debut": 20,
-      "extrait": "/uploads/boredom apercu.mp4"
+      "extrait": "/uploads/catch-vinak apercu.mp4"
     },
     {
       "titre": "Générations",
@@ -50,12 +50,12 @@
       "extrait": "/uploads/generations apercu.mp4"
     },
     {
-      "titre": "Finale de la Coupe du monde 2018",
-      "artiste": "Bordeaux",
-      "annee": "2018",
-      "lien": "https://www.youtube.com/watch?v=Noxp0nvXIDk",
+      "titre": "Portrait d’un artiste peintre",
+      "artiste": "Alexis Alary",
+      "annee": "2026",
+      "lien": "https://www.youtube.com/watch?v=zY1sAE1mE64",
       "apercu_debut": 20,
-      "extrait": "/uploads/coupe-du-monde-2018 apercu.mp4"
+      "extrait": "/uploads/alexis-alary apercu.mp4"
     },
     {
       "titre": "Nocturne — coulisses",
