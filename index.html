@@ -93,6 +93,9 @@ main{position:relative;z-index:2}
 /* photos : grille serrée bord à bord, façon profil Instagram */
 .photos{background:#000;padding:clamp(40px,6vw,80px) 0 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px}
+/* dernière rangée incomplète : la ou les dernières photos s'élargissent pour qu'il n'y ait pas de trou */
+.grid button:last-child:nth-child(3n+2){grid-column:span 2;aspect-ratio:auto}
+.grid button:last-child:nth-child(3n+1){grid-column:span 3;aspect-ratio:auto;height:min(60vw,640px)}
 .grid button{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;cursor:zoom-in}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
 .grid button:hover img,.grid button:focus-visible img{transform:scale(1.04)}
