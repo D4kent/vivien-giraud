@@ -60,6 +60,12 @@ content:
         label: 'Titre au-dessus des vidéos'
         type: string
 
+      - name: apercus_auto
+        label: 'Lire tous les aperçus automatiquement'
+        description: 'Activé : chaque vignette qui a un extrait MP4 le joue en boucle dès qu''elle est visible. Désactivé : les aperçus se lancent seulement au survol de la souris.'
+        type: boolean
+        default: true
+
       - name: videos
         label: 'Vidéos (dans l''ordre d''affichage)'
         description: 'Glisse les vidéos pour changer l''ordre.'

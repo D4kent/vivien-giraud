@@ -454,6 +454,25 @@ list.addEventListener("error", e => {
   im.src.includes("maxresdefault") ? im.src = im.src.replace("maxresdefault", "hqdefault") : im.remove();
 }, true);
 
+/* ---------- 3 bis. Lecture automatique de tous les aperçus (option du CMS) ----------
+   Chaque vignette qui a un extrait MP4 le joue en boucle, sans le son, dès qu'elle est à l'écran ;
+   elle se met en pause quand elle sort de l'écran pour ménager l'ordinateur. */
+const AUTO = C.apercus_auto !== false;
+if (AUTO) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target.querySelector("video.auto"); if (!v) return;
+    e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+  }), { rootMargin: "100px" });
+  list.querySelectorAll("button[data-i]").forEach(b => {
+    const p = PROJECTS[b.dataset.i]; if (!p.clip) return;
+    const t = b.querySelector(".thumb"), v = document.createElement("video");
+    Object.assign(v, { src: p.clip, muted: true, loop: true, playsInline: true, preload: "metadata" });
+    v.className = "auto"; v.setAttribute("aria-hidden", "true");
+    v.addEventListener("playing", () => { t.classList.add("dim"); setTimeout(() => v.classList.add("on"), 80); }, { once: true });
+    t.appendChild(v); io.observe(b);
+  });
+}
+
 /* ---------- 4. Aperçu au survol : UN seul lecteur, déplacé de vignette en vignette ---------- */
 if (canEmbed && matchMedia("(hover: hover)").matches) {
   const box = document.createElement("div"); box.className = "preview"; box.setAttribute("aria-hidden", "true");
@@ -471,11 +490,11 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
   const OUT = 180;
   const hide = () => {
     clearTimeout(timer); clearTimeout(reveal);
-    const t = current?.querySelector(".thumb"), cv = t?.querySelector("video"), yt = box.classList.contains("on");
+    const t = current?.querySelector(".thumb"), cv = t?.querySelector("video:not(.auto)"), yt = box.classList.contains("on");
     box.classList.remove("on"); cv?.classList.remove("on");
     if (t) setTimeout(() => {
       if (cv && !cv.classList.contains("on")) { cv.pause(); cv.remove(); } // extrait MP4 : mis de côté
-      if (!t.querySelector("video.on") && current?.querySelector(".thumb") !== t) t.classList.remove("dim");
+      if (!t.querySelector("video.on") && current?.querySelector(".thumb") !== t) t.classList.remove("dim"); // (les vignettes en lecture auto gardent leur vidéo)
       if (yt && !wanted) f?.cmd("pauseVideo");
     }, cv || yt ? OUT : 0);
     current = wanted = null;
@@ -483,7 +502,7 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
   /* extrait MP4 hébergé avec le site : démarre tout de suite, sans aucun élément YouTube */
   /* les extraits sont préchargés dès que la page est prête : au survol, ils démarrent sans attendre */
   const clips = new Map();
-  const preload = () => PROJECTS.forEach(p => {
+  const preload = () => !AUTO && PROJECTS.forEach(p => {
     if (!p.clip || clips.has(p.clip)) return;
     const v = document.createElement("video");
     Object.assign(v, { src: p.clip, muted: true, loop: true, playsInline: true, preload: "auto" });
@@ -512,6 +531,7 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
     if (b === current) return;
     hide(); current = b;
     const p = PROJECTS[b.dataset.i];
+    if (p.clip && AUTO) return; // déjà en lecture automatique
     p.clip ? clip(b, p.clip) : timer = setTimeout(() => show(b, p), 250); // extrait : immédiat ; YouTube : petit délai pour les simples passages
   };
   list.addEventListener("mouseover", e => over(e.target));
