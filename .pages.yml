@@ -115,11 +115,11 @@ content:
               values: [paysage, portrait, carre, large]
           - name: cadre
             label: Style du cadre
-            description: « auto » alterne les styles automatiquement.
+            description: « auto » alterne les cadres tout seul (ovales pour les photos en portrait).
             type: select
             default: auto
             options:
-              values: [auto, dore, noir, bois, polaroid, argent, ovale]
+              values: [auto, baroque-or, rococo-argent, bronze, noyer, laiton, ovale-or, ovale-ebene, ovale-stuc]
 
       - name: bio
         label: Bio

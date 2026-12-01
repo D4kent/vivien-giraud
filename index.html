@@ -98,23 +98,16 @@ main{position:relative;z-index:2}
 .pf button{position:relative;display:block;cursor:zoom-in;filter:drop-shadow(0 18px 22px #000c)}
 .pf.paysage button{width:26em;height:18.5em}.pf.portrait button{width:16em;height:22em}.pf.carre button{width:18em;height:18em}.pf.large button{width:34em;height:23em}
 .pf:hover{transform:rotate(0deg) translateY(calc(var(--y,0px) - 4px))}
-.pf .img{position:absolute;overflow:hidden;background:#222}
+.pf .img{position:absolute;overflow:hidden;background:#1b1b1b}
 .pf img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08);transition:filter .6s ease,transform .8s ease}
 .pf:hover img,.pf button:focus-visible img{filter:none;transform:scale(1.03)}
-/* les cadres */
-.f-dore{background:linear-gradient(135deg,#7d6a3e,#c9b27a 30%,#6b5a32 52%,#b39a5f 75%,#5d4e2b);box-shadow:inset 0 0 0 2px #2b2412,inset 0 0 0 7px #a48d55,inset 0 0 0 9px #3a301a}
-.f-dore .img{inset:16px;box-shadow:0 0 0 6px #e9e2cf,0 0 0 7px #8d7a4a}
-.f-noir{background:#0d0d0d;box-shadow:inset 0 0 0 1px #3a3a3a}
-.f-noir .img{inset:clamp(18px,2.4vw,30px);box-shadow:0 0 0 clamp(14px,2vw,24px) #ece8df,0 0 0 calc(clamp(14px,2vw,24px) + 1px) #c9c3b6,inset 0 2px 4px #0006}
-.f-bois{background:repeating-linear-gradient(90deg,#3b2414 0 3px,#4a2e1a 3px 7px,#33200f 7px 9px),#3b2414;box-shadow:inset 0 0 0 3px #1c1007,inset 0 0 0 5px #6b4527}
-.f-bois .img{inset:14px}
-.f-polaroid{background:#efede6;box-shadow:inset 0 0 0 1px #d6d2c6}
-.f-polaroid .img{inset:10px 10px 22% 10px}
-.f-polaroid .note{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:400 13px/1.2 "Inter Tight",sans-serif;color:#555}
-.f-ovale{background:linear-gradient(160deg,#262626,#0e0e0e);box-shadow:inset 0 0 0 2px #444,inset 0 0 0 6px #111,inset 0 0 0 7px #555}
-.f-ovale .img{inset:14px;border-radius:50%;box-shadow:0 0 0 10px #d9d2c0}
-.f-argent{background:linear-gradient(120deg,#8d9196,#d7dadd 35%,#7c8085 55%,#c3c7cb 80%,#6d7176);box-shadow:inset 0 0 0 2px #3c3f42,inset 0 0 0 4px #e9ecef}
-.f-argent .img{inset:12px}
+/* les cadres : images de vrais cadres anciens (uploads/cadres).
+   Rectangulaires : « border-image » étire le cadre à n'importe quel format sans déformer les coins.
+   Ovales : le cadre est posé par-dessus la photo, découpée en ovale. */
+.pf button.rect{border:2.4em solid transparent;border-image:var(--cadre) 101 / 2.4em stretch}
+.pf button.rect .img{inset:0;box-shadow:inset 0 0 1.2em #000a}
+.pf button.oval .img{inset:13.1% 13.3%;border-radius:50%}
+.pf button.oval::after{content:"";position:absolute;inset:0;background:var(--cadre) center/100% 100% no-repeat;pointer-events:none}
 /* touche moderne : cartel de musée sous chaque cadre */
 .cartel{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--dim);max-width:100%}
 .cartel::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rec);flex:none}
@@ -492,24 +485,26 @@ list.addEventListener("click", e => {
 $("reelBtn").addEventListener("click", () => open("Bande démo <em>— showreel</em>", "2024", REEL));
 /* ---------- 6. Photos : mur de cadres ---------- */
 {
-  const STYLES = ["dore", "noir", "bois", "polaroid", "argent", "ovale"];
+  const RECT = ["baroque-or", "noyer", "rococo-argent", "bronze", "laiton"], OVAL = ["ovale-or", "ovale-ebene", "ovale-stuc"];
+  let nr = 0, no = 0;
   const FORMATS = ["paysage", "portrait", "carre", "paysage", "large", "portrait"];
   /* sans photos dans le fichier de contenu : images provisoires tirées des vidéos (à remplacer dans l'interface) */
   const list = (C.photos?.length ? C.photos : PROJECTS.slice(0, 8).map((p, i) => ({ image: thumb(p.id), legende: p.title, format: FORMATS[i % FORMATS.length] })))
     .filter(p => p.image);
   const wall = $("wall");
   wall.innerHTML = list.map((p, i) => {
-    const st = STYLES.includes(p.cadre) ? p.cadre : STYLES[i % STYLES.length];
     const fm = ["paysage", "portrait", "carre", "large"].includes(p.format) ? p.format : "paysage";
+    /* « auto » : les ovales vont aux photos en portrait, les cadres rectangulaires alternent pour le reste */
+    const st = [...RECT, ...OVAL].includes(p.cadre) ? p.cadre : fm === "portrait" && i % 2 ? OVAL[no++ % OVAL.length] : RECT[nr++ % RECT.length];
+    const kind = OVAL.includes(st) ? "oval" : "rect";
     const r = ((i * 37) % 7 - 3) * 0.45; // inclinaisons légères et différentes, toujours les mêmes
     const src = /^https?:/.test(p.image) ? p.image : media(p.image);
     const y = ((i * 53) % 5 - 2) * 6; // décalages verticaux légers, comme accrochés à la main
     return `<figure class="pf ${fm}" style="--r:${r}deg;--y:${y}px;margin:0">
-      <button class="f-${st}" data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
+      <button class="${kind}" style="--cadre:url('uploads/cadres/${st}.webp')" data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
         <span class="img"><img src="${esc(src)}" alt="${esc(p.legende || "Photographie de Vivien Giraud")}" loading="lazy" decoding="async"></span>
-        ${st === "polaroid" && p.legende ? `<span class="note">${esc(p.legende)}</span>` : ""}
       </button>
-      ${p.legende && st !== "polaroid" ? `<figcaption class="cartel"><span>${esc(p.legende)}</span></figcaption>` : ""}
+      ${p.legende ? `<figcaption class="cartel"><span>${esc(p.legende)}</span></figcaption>` : ""}
     </figure>`;
   }).join("");
   if (!list.length) $("photos").remove();
