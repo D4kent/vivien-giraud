@@ -73,17 +73,17 @@ main{position:relative;z-index:2}
 .note{color:var(--dim);font-size:13px;margin-top:20px}
 
 /* bio + contact */
-.bio{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line);background:#000}
-.bio .devise{margin:0;color:var(--ink);max-width:none;font:300 clamp(20px,2.4vw,30px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.03em;text-wrap:balance}
-.bio h2,.contact h2{margin:0;font:300 clamp(24px,3vw,36px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em}
-.bio p{margin:0 0 1em;font-size:clamp(18px,1.8vw,22px);line-height:1.5;max-width:34em;color:#d9d6d0}
-.contact{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line);background:#000}
-.mail{display:inline-block;margin:16px 0 24px;font:300 clamp(18px,2.2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;border-bottom:1px solid var(--line);transition:border-color .3s;overflow-wrap:anywhere}
-.mail:hover{border-color:var(--ink)}
+/* bio + contact : la devise à gauche, le contact à droite, sans lignes de séparation */
+.infos{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,112px);background:#000}
+.infos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.devise{margin:0;font:300 clamp(26px,3.2vw,42px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.contact h2{margin:0;font-size:14px;font-weight:400;color:var(--dim)}
+.mail{display:inline-block;margin:10px 0 18px;font:300 clamp(20px,2.2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .2s}
+.mail:hover{color:#fff}
 .links{display:flex;gap:28px;flex-wrap:wrap;font-size:15px}
 .links a{padding:10px 0;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--dim);transition:color .2s}
 .links a:hover{color:var(--ink)}
-footer{position:relative;z-index:2;background:#000;border-top:1px solid var(--line)}
+footer{position:relative;z-index:2;background:#000}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px;color:var(--dim);font-size:13px}
 .bg{background:#000;position:relative}
 
@@ -100,6 +100,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .close:hover{color:var(--ink)}
 
 @media(max-width:700px){
+  .infos .wrap{grid-template-columns:minmax(0,1fr)}
   .bar{font-size:13px}.bar nav{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -135,17 +136,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     </div>
   </section>
 
-  <section class="bio" id="bio"><div class="wrap">
-    <p class="devise">Un artiste pour les artistes</p>
-  </div></section>
-
-  <section class="contact" id="contact"><div class="wrap">
-    <h2>Un projet de clip ?</h2>
-    <a class="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
-    <div class="links">
-      <a href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
-      <a href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
+  <section class="infos" id="bio"><div class="wrap">
+    <p class="devise">Un artiste<br>pour les artistes</p>
+    <div class="contact" id="contact">
+      <h2>Un projet de clip ?</h2>
+      <a class="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
+      <div class="links">
+        <a href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
+      </div>
     </div>
   </div></section>
 </main>
