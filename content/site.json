@@ -1,4 +1,11 @@
 {
+  "ordre_sections": [
+    "realisations",
+    "reels",
+    "photos",
+    "couleurs",
+    "bio"
+  ],
   "accueil": {
     "lieu": "Bordeaux — France",
     "disciplines": "Film. Photography. Visual direction.",

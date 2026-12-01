@@ -130,7 +130,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 
 /* ---------- Ce qui est modifiable (même structure que le CMS) ---------- */
 const S = (name, label, type, extra = {}) => ({ name, label, type, ...extra });
+const SECTIONS = { realisations: "Vidéos (réalisations)", reels: "Reels Instagram", photos: "Photos", couleurs: "Palettes de couleurs", bio: "Bio et contact" };
 const SCHEMA = [
+  { name: "ordre_sections", label: "Ordre des sections sous la bannière", type: "order", section: "Ordre des sections", help: "Utilise ↑ ↓ pour changer l'ordre. Le menu du haut suit le même ordre." },
   { name: "accueil", label: "Accueil (bannière)", type: "object", fields: [
     S("lieu", "Bande du haut, à gauche", "string"),
     S("disciplines", "Bande du haut, à droite", "string"),
@@ -319,6 +321,7 @@ function field(f, obj) {
     case "image": case "video": box.appendChild(mediaInput(f, obj)); break;
     case "stringlist": case "textlist": box.appendChild(simpleList(f, obj)); break;
     case "list": box.appendChild(objList(f, obj)); break;
+    case "order": box.appendChild(orderList(f, obj)); break;
   }
   return box;
 }
@@ -376,6 +379,22 @@ function simpleList(f, obj) {
     const add = document.createElement("button"); add.type = "button"; add.className = "add"; add.textContent = "+ Ajouter";
     add.addEventListener("click", () => { arr.push(""); touch(); draw(); wrap.querySelector(".row:last-of-type input, .row:last-of-type textarea")?.focus(); });
     wrap.appendChild(add);
+  };
+  draw(); return wrap;
+}
+
+function orderList(f, obj) {
+  const keys = Object.keys(SECTIONS);
+  obj[f.name] = [...new Set([...(obj[f.name] || []).filter(k => SECTIONS[k]), ...keys])];
+  const wrap = document.createElement("div");
+  const draw = () => {
+    const arr = obj[f.name]; wrap.innerHTML = "";
+    arr.forEach((k, i) => {
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML = `<div class="head"><span class="t"><b>${i + 1}.</b>${esc(SECTIONS[k])}</span></div>`;
+      const t = tools(arr, i, draw); t.lastElementChild.remove(); // pas de suppression : seulement monter / descendre
+      item.querySelector(".head").appendChild(t); wrap.appendChild(item);
+    });
   };
   draw(); return wrap;
 }

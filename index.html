@@ -380,6 +380,17 @@ if (C !== FALLBACK) {
 
 }
 
+/* ---------- 0 bis. Ordre des sections (réglable dans l'espace d'édition) ---------- */
+{
+  const IDS = { realisations: "works", reels: "reels", photos: "photos", couleurs: "palettes", bio: "bio" };
+  const order = [...new Set([...(C.ordre_sections || []).filter(k => IDS[k]), ...Object.keys(IDS)])];
+  const main = document.querySelector("main"), nav = document.querySelector(".bar nav"), contact = nav.querySelector('[href="#contact"]');
+  order.forEach(k => {
+    const sec = $(IDS[k]); if (sec) main.appendChild(sec);
+    const link = nav.querySelector(`[href="#${IDS[k]}"]`); if (link) nav.insertBefore(link, contact); // le menu suit le même ordre
+  });
+}
+
 /* Un seul écouteur pour tous les messages des lecteurs YouTube : chaque lecteur s'inscrit avec sa fonction */
 const players = new Map();
 window.addEventListener("message", e => {

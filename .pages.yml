@@ -13,6 +13,19 @@ content:
     path: content/site.json
     fields:
 
+      - name: ordre_sections
+        label: 'Ordre des sections'
+        description: 'Glisse pour changer l''ordre des sections sous la bannière (le menu suit le même ordre). Une section oubliée est ajoutée à la fin.'
+        type: select
+        list: true
+        options:
+          values:
+            - { value: realisations, label: 'Vidéos (réalisations)' }
+            - { value: reels, label: 'Reels Instagram' }
+            - { value: photos, label: 'Photos' }
+            - { value: couleurs, label: 'Palettes de couleurs' }
+            - { value: bio, label: 'Bio et contact' }
+
       - name: accueil
         label: 'Accueil (bannière)'
         type: object
