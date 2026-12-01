@@ -80,13 +80,13 @@ main{position:relative;z-index:2}
 .list button{display:block;width:100%;text-align:left;cursor:default}
 .thumb{display:block;aspect-ratio:16/9;overflow:hidden;position:relative;background:#000}
 /* aperçu : pas de zoom ; la miniature passe au noir très vite, puis la vidéo apparaît du noir */
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent;transition:opacity .15s ease}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent;transition:opacity .08s ease}
 .thumb.dim img{opacity:0}
 .cap1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .t{font-size:clamp(16px,1.5vw,18px);line-height:1.3}
 .t em{font-style:normal;color:var(--dim)}
 .y{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s ease}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .1s ease}
 .thumb video.on{opacity:1}
 .preview{position:absolute;z-index:1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .15s ease}
 .preview.on{opacity:1}
@@ -439,25 +439,32 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
     if (st === 1 && wanted && !box.classList.contains("on")) reveal = setTimeout(() => { // le bandeau titre YouTube a disparu
       if (!wanted) return;
       current?.querySelector(".thumb").classList.add("dim");           // miniature → noir
-      reveal = setTimeout(() => wanted && box.classList.add("on"), 150); // noir → vidéo
-    }, 900);
+      reveal = setTimeout(() => wanted && box.classList.add("on"), 80); // noir → vidéo
+    }, 700);
     if (st === 0 && wanted) f.cmd("seekTo", [startAt, true]); // en boucle
   };
   const hide = () => {
     clearTimeout(timer); clearTimeout(reveal); box.classList.remove("on"); f?.cmd("pauseVideo");
-    current?.querySelector(".thumb video")?.remove(); // extrait MP4 : on le décharge
+    const cv = current?.querySelector(".thumb video"); if (cv) { cv.pause(); cv.classList.remove("on"); cv.remove(); } // extrait MP4 : on le met de côté
     current?.querySelector(".thumb").classList.remove("dim");
     current = wanted = null;
   };
   /* extrait MP4 hébergé avec le site : démarre tout de suite, sans aucun élément YouTube */
-  const clip = (b, src) => {
+  /* les extraits sont préchargés dès que la page est prête : au survol, ils démarrent sans attendre */
+  const clips = new Map();
+  const preload = () => PROJECTS.forEach(p => {
+    if (!p.clip || clips.has(p.clip)) return;
     const v = document.createElement("video");
-    Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: "auto" });
-    v.addEventListener("playing", () => {
-      const t = b.querySelector(".thumb"); t.classList.add("dim");             // miniature → noir
-      reveal = setTimeout(() => { if (v.isConnected) v.classList.add("on"); }, 150); // noir → vidéo
-    }, { once: true });
-    b.querySelector(".thumb").appendChild(v); v.play().catch(() => {});
+    Object.assign(v, { src: p.clip, muted: true, loop: true, playsInline: true, preload: "auto" });
+    v.load(); clips.set(p.clip, v);
+  });
+  document.readyState === "complete" ? setTimeout(preload, 300) : addEventListener("load", () => setTimeout(preload, 300));
+  const clip = (b, src) => {
+    if (!clips.has(src)) preload();
+    const v = clips.get(src), t = b.querySelector(".thumb");
+    v.currentTime = 0; t.appendChild(v);
+    const go = () => { t.classList.add("dim"); reveal = setTimeout(() => { if (v.isConnected) v.classList.add("on"); }, 80); }; // miniature → noir → vidéo
+    v.play().then(go).catch(() => {});
   };
   let startAt = 20;
   const show = (b, p) => {
@@ -474,7 +481,7 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
     if (b === current) return;
     hide(); current = b;
     const p = PROJECTS[b.dataset.i];
-    timer = setTimeout(() => p.clip ? clip(b, p.clip) : show(b, p), p.clip ? 150 : 500);
+    p.clip ? clip(b, p.clip) : timer = setTimeout(() => show(b, p), 250); // extrait : immédiat ; YouTube : petit délai pour les simples passages
   };
   list.addEventListener("mouseover", e => over(e.target));
   list.addEventListener("mouseleave", hide);
