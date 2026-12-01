@@ -26,40 +26,41 @@
       "annee": "2018",
       "lien": "https://www.youtube.com/watch?v=Noxp0nvXIDk",
       "apercu_debut": 20,
-      "extrait": "/uploads/Bordeaux - Finale Coupe du Monde 2018.mp4"
+      "extrait": "/uploads/coupe-du-monde-2018 apercu.mp4"
     },
     {
       "titre": "Un château dans le ciel",
       "artiste": "Luxie",
       "lien": "https://www.youtube.com/watch?v=7Zqw4WvOe-g",
       "apercu_debut": 20,
-      "extrait": "/uploads/luxie apercu .mp4"
+      "extrait": "/uploads/luxie apercu.mp4"
     },
     {
       "titre": "Le catch en France : immersion au cœur du ring",
       "artiste": "VINAK",
       "lien": "https://www.youtube.com/watch?v=keSYsuJwR_M",
       "apercu_debut": 20,
-      "extrait": "/uploads/vinak apercu (1).mp4"
+      "extrait": "/uploads/catch-vinak apercu.mp4"
     },
     {
       "titre": "Générations",
       "lien": "https://www.youtube.com/watch?v=HwG_DMDkD_Y",
       "apercu_debut": 20,
-      "extrait": "/uploads/Générations.mp4"
+      "extrait": "/uploads/generations apercu.mp4"
     },
     {
       "titre": "Portrait d’un artiste peintre",
       "artiste": "Alexis Alary",
       "annee": "2026",
       "lien": "https://www.youtube.com/watch?v=zY1sAE1mE64",
-      "apercu_debut": 20
+      "apercu_debut": 20,
+      "extrait": "/uploads/alexis-alary apercu.mp4"
     },
     {
       "titre": "Nocturne — coulisses",
       "lien": "https://www.youtube.com/watch?v=w__3eZmc9zs",
       "apercu_debut": 20,
-      "extrait": "/uploads/Video Project 15.mp4"
+      "extrait": "/uploads/nocturne apercu.mp4"
     },
     {
       "titre": "L’après film",
@@ -67,7 +68,7 @@
       "annee": "2024",
       "lien": "https://www.youtube.com/watch?v=qvERGFrzIGI",
       "apercu_debut": 20,
-      "extrait": "/uploads/FIFH.mp4"
+      "extrait": "/uploads/fifh-pessac apercu.mp4"
     }
   ],
   "photos_titre": "Photographie — reportages, portraits, regards",
