@@ -483,21 +483,27 @@ if (REEL_MP4) {
   v.src = media(A.video_titre || FALLBACK.accueil.video_titre);
   
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-  /* stroboscope aléatoire, toutes les 7 à 18 s. Chaque salve a son propre tempo (rapide, moyen ou lent)
-     et un rythme irrégulier : flashs et noirs de durées toutes différentes, avec parfois un flash qui s'attarde. */
+  /* néon usé, façon film d'horreur : toutes les 3 à 10 s, la couleur rouge d'origine « grésille » dans les lettres.
+     Chaque épisode mélange au hasard des motifs de vieux tube : hoquets (2 à 5 éclats irréguliers),
+     bourdonnement (crépitement très rapide et faible), agonie (s'allume, tient, puis lâche en tremblant).
+     L'intensité varie aussi : certains éclats sont pâles, d'autres pleins. */
   let strobeUntil = 0, flashes = [];
   const R = (a, b) => a + Math.random() * (b - a);
   const strobe = () => {
-    const [lo, hi] = [[18, 55], [35, 110], [70, 200]][Math.floor(Math.random() * 3)];
-    let t = performance.now(); const end = t + R(350, 1200); flashes = [];
-    while (t < end) {
-      const on = Math.random() < .15 ? R(hi, hi * 2.5) : R(lo, hi); // de temps en temps, un flash plus long
-      flashes.push([t, t + on]); t += on + R(lo, hi * 1.3);
-    }
+    let t = performance.now() + 30; flashes = [];
+    const add = (on, lvl) => { flashes.push([t, t + on, lvl]); t += on; };
+    const off = d => { t += d; };
+    const patterns = [
+      () => { const n = 2 + Math.floor(R(0, 4)); for (let i = 0; i < n; i++) { add(R(25, 90), R(.55, 1)); off(R(35, 260)); } },
+      () => { const end = t + R(120, 380), lvl = R(.35, .8); while (t < end) { add(R(12, 28), lvl * R(.7, 1)); off(R(10, 35)); } },
+      () => { add(R(180, 520), R(.85, 1)); off(R(30, 70)); add(R(40, 120), R(.6, .9)); off(R(50, 140)); add(R(15, 40), R(.3, .6)); },
+    ];
+    const n = Math.random() < .6 ? 1 : 2;
+    for (let i = 0; i < n; i++) { patterns[Math.floor(Math.random() * patterns.length)](); off(R(90, 320)); }
     strobeUntil = t;
-    setTimeout(strobe, R(7000, 18000));
+    setTimeout(strobe, R(3000, 10000));
   };
-  if (!LIGHT) setTimeout(strobe, 6000 + Math.random() * 6000);
+  if (!LIGHT) setTimeout(strobe, R(3000, 10000));
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
   const plain = () => { h1.classList.add("plain"); cv.remove(); }; // repli : texte blanc et point rouge
   const size = () => {
@@ -520,8 +526,13 @@ if (REEL_MP4) {
     ctx.fillStyle = "#fff"; ctx.fillText(span.firstChild.textContent.toUpperCase(), 0, base);
     ctx.globalCompositeOperation = "source-in";
     /* stroboscope : par moments, les lettres clignotent très vite entre le noir et blanc et la couleur d'origine (rouge) */
-    const now = performance.now(), flash = now < strobeUntil && flashes.some(([a, b]) => now >= a && now < b);
-    ctx.filter = flash ? "saturate(1.4) brightness(1.15)" : "url(#nb)"; ctx.drawImage(v, x, y, vw, vh); ctx.filter = "none";
+    const now = performance.now(), lit = now < strobeUntil ? flashes.find(([a, b]) => now >= a && now < b) : null;
+    ctx.filter = "url(#nb)"; ctx.drawImage(v, x, y, vw, vh);
+    if (lit) { // la couleur d'origine par-dessus, plus ou moins fort selon l'éclat
+      ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = lit[2];
+      ctx.filter = "saturate(1.4) brightness(1.15)"; ctx.drawImage(v, x, y, vw, vh); ctx.globalAlpha = 1;
+    }
+    ctx.filter = "none";
     /* le point : la même vidéo, en couleur */
     ctx.globalCompositeOperation = "source-over";
     ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip();
