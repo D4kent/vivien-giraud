@@ -66,7 +66,7 @@ main{position:relative;z-index:2}
 
 /* bio + contact */
 .bio{padding:clamp(64px,10vw,140px) 0;border-top:1px solid var(--line);background:#000}
-.bio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,96px)}
+.devise{margin:0;font:300 clamp(28px,4.5vw,56px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;text-wrap:balance}
 .bio h2,.contact h2{margin:0;font:300 clamp(32px,4.5vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .bio p{margin:0 0 1em;font-size:clamp(18px,1.8vw,22px);line-height:1.5;max-width:34em;color:#d9d6d0}
 .contact{padding:clamp(64px,10vw,140px) 0;border-top:1px solid var(--line);background:#000}
@@ -92,7 +92,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .close:hover{color:var(--ink)}
 
 @media(max-width:700px){
-  .bio .wrap{grid-template-columns:minmax(0,1fr)}
   .bar{font-size:13px}.bar nav{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -128,11 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </section>
 
   <section class="bio" id="bio"><div class="wrap">
-    <h2>Bio</h2>
-    <div>
-      <p>Vivien Giraud réalise des clips musicaux et des vidéos artistiques. Il accompagne les artistes de l’idée au montage final : écriture, tournage, étalonnage.</p>
-      <p>Texte provisoire, à compléter avec son parcours, sa ville et les artistes avec qui il a travaillé.</p>
-    </div>
+    <p class="devise">Un artiste pour les artistes</p>
   </div></section>
 
   <section class="contact" id="contact"><div class="wrap">
