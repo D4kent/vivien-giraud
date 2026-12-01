@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobre, cinéma, le travail parle — peu de mots, beaucoup de noir.
    IDEA: une salle de projection : la liste des films en générique, l'écran s'allume au survol.
@@ -63,8 +63,11 @@ main{position:relative;z-index:2}
 .band.top{min-height:116px;padding-top:64px;padding-bottom:14px}
 .band.bottom{min-height:88px;padding-block:14px}
 .title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px max(5vw,16px)}
-.hero h1{margin:0;font:400 clamp(38px,7.5vw,112px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-wrap:balance}
-.hero h1 .dot{display:inline-block;width:.13em;height:.13em;margin-left:.05em;border-radius:50%;background:var(--rec);vertical-align:baseline}
+.hero h1{margin:0;font:400 clamp(52px,11vw,168px)/1 Anton,"Inter Tight",sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+.hero h1 .txt{position:relative;display:inline-block}
+.hero h1 canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hero h1.vid .txt{color:transparent}
+.hero h1 .dot{display:inline-block;width:.15em;height:.15em;margin-left:.06em;border-radius:50%;background:var(--rec);vertical-align:baseline}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:14px;padding:4px 0;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -150,7 +153,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="scope">
       <div class="band top"><p class="eyebrow">Bordeaux — France</p><p class="disciplines">Film. Photography. Visual direction.</p></div>
       <div class="title">
-        <h1>Vivien Giraud<span class="dot" aria-hidden="true"></span></h1>
+        <h1 id="vt"><span class="txt">Vivien Giraud</span><span class="dot" aria-hidden="true"></span></h1>
+        <video id="vtv" src="titre.mp4" muted loop playsinline preload="auto" hidden></video>
         <p class="tag">Des images qui racontent. Des films qui restent.</p>
       </div>
       <div class="band bottom"><p class="role">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
@@ -269,6 +273,54 @@ const startBg = () => {
 if (canEmbed) {
   if (document.readyState === "complete") setTimeout(startBg, 600);
   else window.addEventListener("load", () => setTimeout(startBg, 600));
+}
+
+/* la vidéo dans les lettres : on dessine le nom sur un canevas, puis la vidéo seulement à l'intérieur des lettres */
+{
+  const h1 = document.getElementById("vt"), span = h1.querySelector(".txt"), v = document.getElementById("vtv");
+  const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  let dpr = 1, W = 0, H = 0, base = 0, font = "", ls = "0px", on = true;
+  const dot = h1.querySelector(".dot");
+  const size = () => {
+    const r = span.getBoundingClientRect(), cs = getComputedStyle(h1);
+    dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
+    base = dot.getBoundingClientRect().bottom - r.top; // le bas du point rouge = la ligne de base du texte
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; ls = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+  };
+  const draw = () => {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W, H);
+    ctx.font = font; if ("letterSpacing" in ctx) ctx.letterSpacing = ls;
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = "#fff";
+    const y = base;
+    ctx.fillText(span.textContent.toUpperCase(), 0, y);
+    ctx.globalCompositeOperation = "source-in";
+    /* la vidéo remplit tout le nom (cadrage « couverture »), un peu éclaircie pour bien se voir */
+    const k = Math.max(W / v.videoWidth, H / v.videoHeight), vw = v.videoWidth * k, vh = v.videoHeight * k;
+    ctx.filter = "brightness(1.35) contrast(1.1)";
+    ctx.drawImage(v, (W - vw) / 2, (H - vh) / 2, vw, vh);
+    ctx.filter = "none";
+    /* un liseré très léger pour garder la forme des lettres dans les passages sombres */
+    ctx.globalCompositeOperation = "source-over";
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.strokeText(span.textContent.toUpperCase(), 0, y);
+  };
+  const loop = () => {
+    if (on && !v.paused) draw();
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else setTimeout(loop, 42);
+  };
+  const start = async () => {
+    try { await document.fonts.load(`400 100px Anton`); } catch {}
+    size(); span.appendChild(cv);
+    try { await v.play(); } catch { cv.remove(); return; } // pas de vidéo : on garde le texte blanc
+    h1.classList.add("vid"); loop();
+  };
+  v.addEventListener("error", () => { h1.classList.remove("vid"); cv.remove(); });
+  new ResizeObserver(() => { size(); draw(); }).observe(span);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; on ? v.play().catch(() => {}) : v.pause(); }).observe(h1);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.removeAttribute("loop");
+  if (v.readyState >= 2) start(); else v.addEventListener("loadeddata", start, { once: true });
 }
 
 /* projets */
