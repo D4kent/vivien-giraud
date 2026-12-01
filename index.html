@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Vivien Giraud — réalisateur.">
-<title>Vivien Giraud</title>
+<meta name="description" content="Vivien Giraud — réalisateur, vidéaste et photographe indépendant à Bordeaux : films documentaires, portraits d’artistes, films de marque, captations et aftermovies.">
+<title>Vivien Giraud — Réalisateur, vidéaste et photographe à Bordeaux</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -75,8 +75,13 @@ main{position:relative;z-index:2}
 /* bio + contact */
 /* bio + contact : la devise à gauche, le contact à droite, sans lignes de séparation */
 .infos{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,112px);background:#000}
-.infos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.infos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(32px,6vw,96px);align-items:start}
 .devise{margin:0;font:300 clamp(26px,3.2vw,42px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.side{position:sticky;top:96px}
+.role{margin:16px 0 0;color:var(--dim);font-size:15px}
+.bio-text p{margin:0 0 1.1em;font-size:16px;line-height:1.7;color:#c9c6c0;max-width:62ch}
+.bio-text p.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink)}
+.contact{margin-top:48px}
 .contact h2{margin:0;font-size:14px;font-weight:400;color:var(--dim)}
 .mail{display:inline-block;margin:10px 0 18px;font:300 clamp(20px,2.2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .2s}
 .mail:hover{color:#fff}
@@ -101,6 +106,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 @media(max-width:700px){
   .infos .wrap{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
   .bar{font-size:13px}.bar nav{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -124,7 +130,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="wrap">
     <h1>Vivien<br>Giraud<span class="dot" aria-hidden="true"></span></h1>
     <div class="meta">
-      <span>Réalisateur</span>
+      <span>Réalisateur, vidéaste et photographe — Bordeaux</span>
     </div>
     <div><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
   </div>
@@ -137,14 +143,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </section>
 
   <section class="infos" id="bio"><div class="wrap">
-    <p class="devise">Un artiste<br>pour les artistes</p>
-    <div class="contact" id="contact">
-      <h2>Un projet de clip ?</h2>
-      <a class="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
-      <div class="links">
-        <a href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
-        <a href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
+    <div class="side">
+      <p class="devise">Un artiste<br>pour les artistes</p>
+      <p class="role">Réalisateur, vidéaste et photographe à Bordeaux</p>
+    </div>
+    <div>
+      <div class="bio-text">
+        <p class="lead">Réalisateur, vidéaste et photographe indépendant basé à Bordeaux, je développe une approche de la création audiovisuelle à la croisée du cinéma, du documentaire, de la photographie et de la direction artistique.</p>
+        <p>Issu d’un parcours aux Beaux-Arts de Bordeaux et en cinéma et audiovisuel à l’Université Bordeaux Montaigne, je porte une attention particulière à la composition, à la lumière, au rythme et à la narration. Mon travail explore les individualités, les atmosphères et les univers qui se construisent autour d’elles.</p>
+        <p>J’accompagne les artistes, entreprises, marques, institutions culturelles et organisateurs d’événements dans la création de contenus visuels singuliers : films documentaires, portraits d’artistes, films de marque, vidéos institutionnelles, aftermovies, captations événementielles, reportages photographiques et contenus pour les réseaux sociaux.</p>
+        <p>De la conception à la postproduction, j’interviens sur l’ensemble du processus de création : direction artistique, réalisation, cadrage, montage et étalonnage.</p>
+        <p>Mes projets s’inscrivent notamment dans les univers de l’art contemporain, de la musique, de la culture et du spectacle vivant, avec une approche immersive, sensible et cinématographique.</p>
+        <p>Je défends une vision de l’image qui dépasse sa seule fonction de communication : raconter, transmettre et créer une émotion durable, tout en respectant l’identité de celles et ceux avec qui je collabore.</p>
+        <p>Basé à Bordeaux, je réalise des projets audiovisuels en Gironde, en Nouvelle-Aquitaine et partout en France.</p>
+      </div>
+      <div class="contact" id="contact">
+        <h2>Un projet ?</h2>
+        <a class="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
+        <div class="links">
+          <a href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
+        </div>
       </div>
     </div>
   </div></section>
