@@ -456,17 +456,21 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
     if (!f) { f = ytFrame(embed(id, `${QUIET}&start=${startAt}`), onState); box.appendChild(f); }
     else { f.cmd("mute"); f.cmd("loadVideoById", [{ videoId: id, startSeconds: startAt }]); }
   };
-  list.addEventListener("mouseover", e => {
-    const b = e.target.closest("button[data-i]");
-    if (!b) return hide();
+  const over = target => {
+    const b = target?.closest?.("button[data-i]");
+    if (!b || !list.contains(b)) return hide();
     if (b === current) return;
     hide(); current = b;
     const p = PROJECTS[b.dataset.i];
     timer = setTimeout(() => p.clip ? clip(b, p.clip) : show(b, p), p.clip ? 150 : 500);
-  });
+  };
+  list.addEventListener("mouseover", e => over(e.target));
   list.addEventListener("mouseleave", hide);
   list.addEventListener("click", hide);
-  addEventListener("scroll", () => current && hide(), { passive: true });
+  /* pendant un défilement, on regarde ce qu'il y a sous la souris : l'aperçu continue si elle est toujours sur la même vignette */
+  let mx = -1, my = -1;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  addEventListener("scroll", () => { if (current) over(document.elementFromPoint(mx, my)); }, { passive: true });
 }
 
 /* ---------- 5. Lecteur plein écran ---------- */
