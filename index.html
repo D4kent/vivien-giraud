@@ -50,9 +50,6 @@ main{position:relative;z-index:2}
 .hero h1{margin:0;font:300 clamp(36px,6vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;text-wrap:balance}
 .hero h1 i{display:block}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin-top:28px;color:var(--dim);font-size:15px}
-.rec{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-variant-numeric:tabular-nums}
-.rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.15}}
 .reel{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:15px;padding:12px 0;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
 .reel:hover .tri{background:var(--ink);color:#000}
@@ -126,7 +123,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <h1>Vivien<br>Giraud</h1>
     <div class="meta">
       <span>Réalisateur</span>
-      <span class="rec" id="tc">00:00:00:00</span>
     </div>
     <div><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
   </div>
@@ -302,15 +298,7 @@ document.getElementById("reelBtn").addEventListener("click", () =>
     `https://www.youtube-nocookie.com/embed/${REEL}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${REEL}`,
     `url("https://i.ytimg.com/vi/${REEL}/maxresdefault.jpg"),${grad(20)}`));
 
-/* timecode */
-const tc = document.getElementById("tc"), t0 = performance.now();
-const pad = n => String(n).padStart(2, "0");
-const tick = () => {
-  if (document.hidden || window.scrollY > innerHeight) return;
-  const f = Math.floor((performance.now() - t0) / 40);
-  tc.textContent = `${pad(Math.floor(f/90000)%24)}:${pad(Math.floor(f/1500)%60)}:${pad(Math.floor(f/25)%60)}:${pad(f%25)}`;
-};
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(tick, 40);
+
 }
 </script>
 </body>
