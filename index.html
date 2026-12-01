@@ -44,7 +44,9 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c
 .bar a{opacity:.7;transition:opacity .2s}.bar a:hover{opacity:1}
 .brand{font-weight:600;opacity:1!important}
 /* bouton son (visible seulement s'il y a une musique) */
-.sound{display:none;align-items:center;gap:6px;font:inherit;line-height:inherit;opacity:.7;padding:0;min-height:0;transition:opacity .2s}
+.sound{display:none;align-items:center;gap:6px;font:inherit;line-height:inherit;color:var(--rec);opacity:.85;padding:0;min-height:0;transition:opacity .2s}
+.sound small{font-size:.85em;color:var(--dim);margin-left:2px}
+@media(max-width:1100px){.sound small{display:none}}
 .sound:focus:not(:focus-visible){outline:none}
 .sound:hover{opacity:1}
 .sound.show{display:inline-flex}
@@ -222,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   .bar nav a{flex:none}
   /* son : petit bouton rond en bas à droite, pour ne pas surcharger le menu */
   .sound{position:fixed;right:14px;bottom:14px;z-index:30;width:42px;height:42px;justify-content:center;border-radius:50%;background:#000c;border:1px solid #ffffff33;opacity:1}
-  .sound span{display:none}
+  .sound span,.sound small{display:none}
   .bar nav::-webkit-scrollbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -242,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <a href="#palettes" data-c="menu.couleurs">Couleurs</a>
     <a href="#bio" data-c="menu.bio">Bio</a>
     <a href="#contact" data-c="menu.contact">Contact</a>
-    <button class="sound" id="sound" aria-pressed="false" aria-label="Activer le son"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Son</span></button>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Activer le son"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Son</span><small id="soundTitle"></small></button>
   </nav>
 </div></header>
 
@@ -574,6 +576,7 @@ if (REEL_MP4) {
     const VOL = Math.min(Math.max((+M.volume || 60) / 100, 0), 1);
     let wanted = true; try { wanted = localStorage.getItem("vg-son") !== "off"; } catch {}
     btn.classList.add("show");
+    if (M.titre) { $("soundTitle").textContent = "· " + M.titre; btn.title = M.titre; }
     const ui = () => { const on = !a.paused; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Couper le son" : "Activer le son"); };
     const fade = (to, ms, done) => { const from = a.volume, t0 = performance.now(); const f = t => { const k = Math.min((t - t0) / ms, 1); a.volume = Math.min(1, Math.max(0, from + (to - from) * k)); k < 1 ? requestAnimationFrame(f) : done?.(); }; requestAnimationFrame(f); };
     const play = () => { a.volume = 0; a.play().then(() => { fade(VOL, 2000); ui(); }).catch(() => {}); };

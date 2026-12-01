@@ -148,6 +148,7 @@ const SCHEMA = [
   ]},
   { name: "musique", label: "Musique de fond", type: "object", fields: [
     S("fichier", "Fichier MP3", "audio", { help: "Une musique dont Vivien a les droits. Elle démarre au premier clic du visiteur, avec un bouton « Son » dans le menu pour la couper. Retirer le fichier = pas de musique." }),
+    S("titre", "Titre affiché à côté du bouton Son (artiste — morceau)", "string"),
     S("volume", "Volume (0 à 100)", "number"),
   ]},
   { name: "realisations_titre", label: "Titre au-dessus des vidéos", type: "string", section: "Vidéos" },

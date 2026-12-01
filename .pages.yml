@@ -77,6 +77,9 @@ content:
           - name: fichier
             label: 'Fichier MP3'
             type: file
+          - name: titre
+            label: 'Titre affiché à côté du bouton Son (artiste — morceau)'
+            type: string
           - name: volume
             label: 'Volume (0 à 100)'
             type: number
