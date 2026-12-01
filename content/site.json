@@ -8,7 +8,8 @@
     "video_titre": "/uploads/titre.mp4",
     "showreel": "https://www.youtube.com/watch?v=sp44OPKsthw",
     "showreel_debut": 2,
-    "showreel_fin": 55
+    "showreel_fin": 55,
+    "bouton_showreel": "Voir le showreel"
   },
   "realisations_titre": "Réalisations — films documentaires, vidéos de marque, aftermovies",
   "videos": [
@@ -143,6 +144,7 @@
       "Basé à Bordeaux, je réalise des projets audiovisuels en Gironde, en Nouvelle-Aquitaine et partout en France."
     ]
   },
+  "prestations_titre": "Prestations",
   "prestations": [
     "Production audiovisuelle à Bordeaux",
     "Film documentaire et portrait d’artiste",
@@ -158,8 +160,19 @@
     "instagram": "https://www.instagram.com/vivien_giraud/",
     "vimeo": "https://vimeo.com/viviengiraud"
   },
+  "menu": {
+    "realisations": "Réalisations",
+    "photos": "Photos",
+    "couleurs": "Couleurs",
+    "bio": "Bio",
+    "contact": "Contact"
+  },
   "pied_de_page": {
     "gauche": "© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux",
     "droite": "Gironde · Nouvelle-Aquitaine · France entière"
+  },
+  "seo": {
+    "titre": "Vivien Giraud | Réalisateur, Vidéaste & Photographe Bordeaux",
+    "description": "Réalisateur, vidéaste et photographe à Bordeaux. Films documentaires, vidéos de marque, aftermovies, reportages et direction artistique. France entière."
   }
 }

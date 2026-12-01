@@ -42,6 +42,9 @@ content:
             label: Bande démo (lien YouTube)
             description: Tourne en fond de la bannière et s'ouvre avec le bouton « Voir le showreel ».
             type: string
+          - name: bouton_showreel
+            label: Texte du bouton de la bande démo
+            type: string
           - name: showreel_debut
             label: Bande démo de fond — début (secondes)
             type: number
@@ -92,7 +95,7 @@ content:
 
       - name: photos
         label: Photos (grille)
-        description: Grille serrée façon Instagram, photos recadrées en 4:5. Glisse pour changer l'ordre.
+        description: Grille de 3 colonnes, photos collées. Format idéal 800 × 1000 px (4:5). Si la dernière rangée est incomplète, la dernière photo s'élargit (format idéal 1600 × 1000 px). Glisse pour changer l'ordre.
         type: object
         list:
           collapsible:
@@ -101,7 +104,7 @@ content:
         fields:
           - name: image
             label: Photo
-            description: JPG, 1600 px de large maximum, moins de 1 Mo idéalement.
+            description: JPG de 800 × 1000 px, moins de 300 Ko idéalement.
             type: image
             required: true
           - name: legende
@@ -114,7 +117,7 @@ content:
 
       - name: palettes
         label: Palettes de couleurs (photo + nuancier)
-        description: Images au même format (488 × 777 px), affichées en mosaïque centrée.
+        description: Cartes au même format (488 × 777 px), en mosaïque de 3 colonnes. Glisse pour changer l'ordre.
         type: object
         list:
           collapsible:
@@ -146,6 +149,10 @@ content:
             type: text
             list: true
 
+      - name: prestations_titre
+        label: Titre au-dessus des prestations
+        type: string
+
       - name: prestations
         label: Prestations
         type: string
@@ -171,6 +178,26 @@ content:
             label: Lien Vimeo (laisser vide pour masquer)
             type: string
 
+      - name: menu
+        label: Menu du haut
+        type: object
+        fields:
+          - name: realisations
+            label: Lien vers les vidéos
+            type: string
+          - name: photos
+            label: Lien vers les photos
+            type: string
+          - name: couleurs
+            label: Lien vers les palettes
+            type: string
+          - name: bio
+            label: Lien vers la bio
+            type: string
+          - name: contact
+            label: Lien vers le contact
+            type: string
+
       - name: pied_de_page
         label: Pied de page
         type: object
@@ -181,3 +208,15 @@ content:
           - name: droite
             label: Texte à droite
             type: string
+
+      - name: seo
+        label: Référencement Google
+        description: Titre de l'onglet et description affichée dans les résultats Google.
+        type: object
+        fields:
+          - name: titre
+            label: Titre (environ 60 caractères)
+            type: string
+          - name: description
+            label: Description (environ 155 caractères)
+            type: text

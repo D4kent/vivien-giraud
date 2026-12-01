@@ -169,11 +169,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <header><div class="wrap bar">
   <a class="brand" href="#top">Vivien Giraud</a>
   <nav aria-label="Navigation">
-    <a href="#works">Réalisations</a>
-    <a href="#photos">Photos</a>
-    <a href="#palettes">Couleurs</a>
-    <a href="#bio">Bio</a>
-    <a href="#contact">Contact</a>
+    <a href="#works" data-c="menu.realisations">Réalisations</a>
+    <a href="#photos" data-c="menu.photos">Photos</a>
+    <a href="#palettes" data-c="menu.couleurs">Couleurs</a>
+    <a href="#bio" data-c="menu.bio">Bio</a>
+    <a href="#contact" data-c="menu.contact">Contact</a>
   </nav>
 </div></header>
 
@@ -188,7 +188,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <video id="vtv" src="uploads/titre.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.15 0 0 0 0  1.15 0 0 0 0  1.15 0 0 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".85"/><feFuncG type="gamma" exponent=".85"/><feFuncB type="gamma" exponent=".85"/></feComponentTransfer></filter></svg>
       </div>
-      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
+      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div>
     </div>
   </section>
 
@@ -229,7 +229,7 @@ pour les artistes</p>
         <p>Je défends une vision de l’image qui dépasse sa seule fonction de communication : raconter, transmettre et créer une émotion durable, tout en respectant l’identité de celles et ceux avec qui je collabore.</p>
         <p>Basé à Bordeaux, je réalise des projets audiovisuels en Gironde, en Nouvelle-Aquitaine et partout en France.</p>
       </div>
-      <h2 class="sec mt">Prestations</h2>
+      <h2 class="sec mt" data-c="prestations_titre">Prestations</h2>
       <ul class="services" id="services">
         <li>Production audiovisuelle à Bordeaux</li>
         <li>Film documentaire et portrait d’artiste</li>
@@ -309,6 +309,8 @@ if (C !== FALLBACK) {
   const bio = C.bio?.paragraphes;
   if (bio?.length) $("bioText").innerHTML = bio.map((p, i) => `<p${i ? "" : ' class="lead"'}>${esc(p)}</p>`).join("");
   if (C.prestations?.length) $("services").innerHTML = C.prestations.map(p => `<li>${esc(p)}</li>`).join("");
+  if (C.seo?.titre) document.title = C.seo.titre;
+  if (C.seo?.description) document.querySelector('meta[name="description"]').content = C.seo.description;
   const mail = C.contact?.email;
   if (mail) { $("mail").href = "mailto:" + mail; $("mail").textContent = mail; }
   if (A.video_titre) { const v = $("vtv"), src = media(A.video_titre); if (!v.src.endsWith(src)) v.src = src; }
