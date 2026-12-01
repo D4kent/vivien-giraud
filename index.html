@@ -535,8 +535,7 @@ if (REEL_MP4) {
     /* le point : la même vidéo, en couleur */
     ctx.globalCompositeOperation = "source-over";
     ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip();
-    if (document.documentElement.classList.contains("bw")) { ctx.fillStyle = "#ff3b2f"; ctx.fill(); } // en noir et blanc : point rouge plein, bien visible
-    else ctx.drawImage(v, x, y, vw, vh);
+    ctx.drawImage(v, x, y, vw, vh); // la vidéo en couleur, y compris en mode noir et blanc (le titre n'est pas filtré)
     ctx.restore();
   };
   /* dessin ~25 fois par seconde, seulement quand le titre est visible et que la vidéo avance
