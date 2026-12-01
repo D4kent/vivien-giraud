@@ -7,9 +7,9 @@
     "metier": "Réalisateur, vidéaste et photographe indépendant",
     "video_titre": "/uploads/titre.mp4",
     "showreel": "https://www.youtube.com/watch?v=sp44OPKsthw",
+    "bouton_showreel": "Voir le showreel",
     "showreel_debut": 2,
-    "showreel_fin": 55,
-    "bouton_showreel": "Voir le showreel"
+    "showreel_fin": 55
   },
   "realisations_titre": "Réalisations — films documentaires, vidéos de marque, aftermovies",
   "videos": [
@@ -35,7 +35,8 @@
     {
       "titre": "Générations",
       "lien": "https://www.youtube.com/watch?v=HwG_DMDkD_Y",
-      "apercu_debut": 20
+      "apercu_debut": 20,
+      "extrait": "/uploads/Générations.mp4"
     },
     {
       "titre": "Portrait d’un artiste peintre",
