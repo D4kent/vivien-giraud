@@ -46,6 +46,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c
 
 main{position:relative;z-index:2}
 .hero{position:relative;overflow:hidden;min-height:min(68svh,680px)}
+.hero h1 .dot{display:inline-block;width:.16em;height:.16em;margin-left:.08em;border-radius:50%;background:var(--rec);vertical-align:.08em}
 .hero .wrap{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:clamp(28px,5vh,56px)}
 .hero h1{margin:0;font:300 clamp(36px,6vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;text-wrap:balance}
 .hero h1 i{display:block}
@@ -120,7 +121,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <section class="hero">
     <div class="screen" id="screen" aria-hidden="true"></div>
     <div class="wrap">
-    <h1>Vivien<br>Giraud</h1>
+    <h1>Vivien<br>Giraud<span class="dot" aria-hidden="true"></span></h1>
     <div class="meta">
       <span>Réalisateur</span>
     </div>
