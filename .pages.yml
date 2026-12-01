@@ -95,7 +95,7 @@ content:
 
       - name: photos
         label: Photos (grille)
-        description: Grille de 3 colonnes, photos collées. Format idéal 800 × 1000 px (4:5). Si la dernière rangée est incomplète, la dernière photo s'élargit (format idéal 1600 × 1000 px). Glisse pour changer l'ordre.
+        description: Grille de 3 colonnes, photos collées. Format idéal 800 × 1000 px (4:5). Si la dernière rangée est incomplète, la dernière photo s'élargit : sur 2 cases (format idéal 1600 × 1000 px) ou sur toute la largeur (2400 × 1000 px). Glisse pour changer l'ordre.
         type: object
         list:
           collapsible:

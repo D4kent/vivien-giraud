@@ -77,16 +77,40 @@
       "image": "/uploads/photos/brume-pylone-vert.jpg"
     },
     {
+      "image": "/uploads/photos/keffieh.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/etincelles-rouges.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/flou-silhouette.jpg",
+      "legende": ""
+    },
+    {
       "image": "/uploads/photos/brasserie-pastis.jpg"
     },
     {
       "image": "/uploads/photos/reve-bleu.jpg"
     },
     {
-      "image": "/uploads/photos/immeuble-grillage.jpg"
+      "image": "/uploads/photos/poing-visage.jpg",
+      "legende": ""
     },
     {
       "image": "/uploads/photos/champ-brume-arbre.jpg"
+    },
+    {
+      "image": "/uploads/photos/cycliste-manif.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/immeuble-grillage.jpg"
+    },
+    {
+      "image": "/uploads/photos/silhouettes-masquees.jpg",
+      "legende": ""
     },
     {
       "image": "/uploads/photos/etoile-mercedes.jpg"
@@ -95,10 +119,18 @@
       "image": "/uploads/photos/silhouette-parking.jpg"
     },
     {
-      "image": "/uploads/photos/facades-verre.jpg"
+      "image": "/uploads/photos/pluie-etincelles.jpg",
+      "legende": ""
     },
     {
       "image": "/uploads/photos/pylone-brume.jpg"
+    },
+    {
+      "image": "/uploads/photos/negatif-policiers.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/facades-verre.jpg"
     },
     {
       "image": "/uploads/photos/triptyque-champs.jpg"
