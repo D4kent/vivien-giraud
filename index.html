@@ -67,7 +67,8 @@ main{position:relative;z-index:2}
 .hero h1 .txt{position:relative;display:inline-block}
 .hero h1 canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .hero h1.vid .txt{color:transparent}
-.hero h1 .dot{display:inline-block;width:.15em;height:.15em;margin-left:.06em;border-radius:50%;background:var(--rec);vertical-align:baseline}
+.hero h1.vid .dot{background:transparent}
+.hero h1 .dot{display:inline-block;width:.15em;height:.15em;margin-left:.015em;border-radius:50%;background:var(--rec);vertical-align:baseline}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:14px;padding:4px 0;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -153,8 +154,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="scope">
       <div class="band top"><p class="eyebrow">Bordeaux — France</p><p class="disciplines">Film. Photography. Visual direction.</p></div>
       <div class="title">
-        <h1 id="vt"><span class="txt">Vivien Giraud</span><span class="dot" aria-hidden="true"></span></h1>
-        <video id="vtv" src="titre.mp4" muted loop playsinline preload="auto" hidden></video>
+        <h1 id="vt"><span class="txt">Vivien Giraud<span class="dot" aria-hidden="true"></span></span></h1>
+        <video id="vtv" src="titre.mp4?v=2" muted loop playsinline preload="auto" hidden></video>
         <p class="tag">Des images qui racontent. Des films qui restent.</p>
       </div>
       <div class="band bottom"><p class="role">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
@@ -278,13 +279,16 @@ if (canEmbed) {
 /* la vidéo dans les lettres : on dessine le nom sur un canevas, puis la vidéo seulement à l'intérieur des lettres */
 {
   const h1 = document.getElementById("vt"), span = h1.querySelector(".txt"), v = document.getElementById("vtv");
+  const NAME = "VIVIEN GIRAUD";
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-  let dpr = 1, W = 0, H = 0, base = 0, font = "", ls = "0px", on = true;
+  let dpr = 1, W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", on = true;
   const dot = h1.querySelector(".dot");
   const size = () => {
     const r = span.getBoundingClientRect(), cs = getComputedStyle(h1);
     dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
-    base = dot.getBoundingClientRect().bottom - r.top; // le bas du point rouge = la ligne de base du texte
+    const d = dot.getBoundingClientRect();
+    base = d.bottom - r.top; // le bas du point = la ligne de base du texte
+    D = { x: d.left - r.left + d.width / 2, y: d.top - r.top + d.height / 2, r: d.width / 2 };
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; ls = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
   };
@@ -295,11 +299,12 @@ if (canEmbed) {
     ctx.font = font; if ("letterSpacing" in ctx) ctx.letterSpacing = ls;
     ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = "#fff";
     const y = base;
-    ctx.fillText(span.textContent.toUpperCase(), 0, y);
+    ctx.fillText(NAME, 0, y);
+    ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.fill(); // le point fait partie de la forme
     ctx.globalCompositeOperation = "source-in";
-    /* la vidéo remplit tout le nom (cadrage « couverture »), un peu éclaircie pour bien se voir */
+    /* la vidéo remplit le nom et le point (cadrage « couverture »), en noir et blanc, éclaircie pour bien se voir */
     const k = Math.max(W / v.videoWidth, H / v.videoHeight), vw = v.videoWidth * k, vh = v.videoHeight * k;
-    ctx.filter = "brightness(1.35) contrast(1.1)";
+    ctx.filter = "none"; // la vidéo est déjà en noir et blanc dans le fichier (plus léger que de la filtrer en direct)
     ctx.drawImage(v, (W - vw) / 2, (H - vh) / 2, vw, vh);
     ctx.filter = "none";
   };
