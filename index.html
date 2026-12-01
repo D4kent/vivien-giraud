@@ -69,6 +69,11 @@ main{position:relative;z-index:2}
 .title h1:not(.plain) .txt{color:transparent}
 .title h1:not(.plain) .dot{background:transparent}
 .title video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* le point rouge est cliquable : il s'agrandit jusqu'à couvrir l'écran et teinte tout le site en rouge */
+.title h1 .dot{cursor:pointer;position:relative;z-index:2}
+.redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;
+  clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -169,6 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<div class="redwash" id="redwash" aria-hidden="true"></div>
 
 <header><div class="wrap bar">
   <a class="brand" href="#top">Vivien Giraud</a>
@@ -187,9 +193,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="scope">
       <div class="band top"><p data-c="accueil.lieu">Bordeaux — France</p><p data-c="accueil.disciplines">Film. Photography. Visual direction.</p></div>
       <div class="title">
-        <h1 id="vt"><span class="txt">Vivien Giraud<span class="dot" aria-hidden="true"></span></span></h1>
+        <h1 id="vt"><span class="txt">Vivien Giraud<span class="dot" role="button" tabindex="0" aria-label="Filtre rouge" aria-pressed="false"></span></span></h1>
         <p class="tag" data-c="accueil.accroche">Des images qui racontent. Des films qui restent.</p>
-        <video id="vtv" src="uploads/titre.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <video id="vtv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.15 0 0 0 0  1.15 0 0 0 0  1.15 0 0 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".85"/><feFuncG type="gamma" exponent=".85"/><feFuncB type="gamma" exponent=".85"/></feComponentTransfer></filter></svg>
       </div>
       <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div>
@@ -270,7 +276,7 @@ pour les artistes</p>
 /* Le contenu (textes, vidéos, liens) se modifie dans l'interface d'édition (Pages CMS),
    qui l'enregistre dans content/site.json. Ci-dessous : les valeurs de secours si ce fichier ne se charge pas. */
 const FALLBACK = {
-  accueil: { nom: "Vivien Giraud", showreel: "sp44OPKsthw", showreel_debut: 2, showreel_fin: 55 },
+  accueil: { nom: "Vivien Giraud", video_titre: "/uploads/Video by vivien_giraud.mp4", showreel: "sp44OPKsthw", showreel_debut: 2, showreel_fin: 55 },
   videos: [
     {titre:"Boredom", lien:"v3Clx44CX_c"},
     {titre:"Le catch en France : immersion au cœur du ring", artiste:"VINAK", lien:"keSYsuJwR_M"},
@@ -291,7 +297,9 @@ try {
 /* identifiant YouTube à partir d'un lien (youtu.be, watch?v=, shorts…) ou de l'identifiant seul */
 const ytId = s => (String(s || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(s) ? s : "");
 const get = path => path.split(".").reduce((o, k) => o?.[k], C);
-const media = p => String(p || "").replace(/^\//, ""); // « /uploads/x.mp4 » → « uploads/x.mp4 » (le site est dans un sous-dossier)
+/* « /uploads/Mon fichier #1.mp4 » → « uploads/Mon%20fichier%20%231.mp4 » : chemin relatif (le site est dans un sous-dossier)
+   et caractères spéciaux encodés (espaces, accents, # qui couperait l'adresse) */
+const media = p => String(p || "").replace(/^\//, "").split("/").map(encodeURIComponent).join("/");
 const A = C.accueil || FALLBACK.accueil;
 const REEL = ytId(A.showreel) || FALLBACK.accueil.showreel;
 const REEL_MP4 = A.showreel_mp4 ? media(A.showreel_mp4) : ""; // bande démo en fichier MP4 (prioritaire sur YouTube)
@@ -318,7 +326,7 @@ if (C !== FALLBACK) {
   if (C.seo?.description) document.querySelector('meta[name="description"]').content = C.seo.description;
   const mail = C.contact?.email;
   if (mail) { $("mail").href = "mailto:" + mail; $("mail").textContent = mail; }
-  if (A.video_titre) { const v = $("vtv"), src = media(A.video_titre); if (!v.src.endsWith(src)) v.src = src; }
+
 }
 
 /* Un seul écouteur pour tous les messages des lecteurs YouTube : chaque lecteur s'inscrit avec sa fonction */
@@ -392,6 +400,7 @@ if (REEL_MP4) {
 /* ---------- 2. Le nom rempli par la vidéo (lettres en noir et blanc, point en couleur) ---------- */
 {
   const h1 = $("vt"), span = h1.querySelector(".txt"), dot = h1.querySelector(".dot"), v = $("vtv");
+  v.src = media(A.video_titre || FALLBACK.accueil.video_titre);
   
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
@@ -444,6 +453,20 @@ if (REEL_MP4) {
   if (v.readyState >= 2) start(); else v.addEventListener("loadeddata", start, { once: true });
 }
 
+/* ---------- 2 bis. Filtre rouge : clic sur le point ---------- */
+{
+  const dot = $("vt").querySelector(".dot"), wash = $("redwash");
+  const toggle = () => {
+    const r = dot.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    wash.style.setProperty("--x", x + "px"); wash.style.setProperty("--y", y + "px");
+    wash.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+    const on = wash.classList.toggle("on"); dot.setAttribute("aria-pressed", on);
+  };
+  dot.addEventListener("click", toggle);
+  dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && wash.classList.contains("on")) toggle(); });
+}
+
 /* ---------- 3. Grille des réalisations ---------- */
 const list = $("list");
 list.innerHTML = PROJECTS.map((p, i) => `<li><button data-i="${i}" aria-label="${esc(p.title)}">
@@ -458,7 +481,8 @@ list.addEventListener("error", e => {
 /* ---------- 3 bis. Lecture automatique de tous les aperçus (option du CMS) ----------
    Chaque vignette qui a un extrait MP4 le joue en boucle, sans le son, dès qu'elle est à l'écran ;
    elle se met en pause quand elle sort de l'écran pour ménager l'ordinateur. */
-const AUTO = C.apercus_auto !== false;
+const LIGHT = navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches; // économie de données / mouvements réduits
+const AUTO = C.apercus_auto !== false && !LIGHT;
 if (AUTO) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     const v = e.target.querySelector("video.auto"); if (!v) return;
