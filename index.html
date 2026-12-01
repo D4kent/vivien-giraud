@@ -487,6 +487,15 @@ if (REEL_MP4) {
 {
   const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
   let step = 0, busy = false;
+  /* en noir et blanc, toutes les vidéos ralentissent de 30 % (YouTube n'accepte que des paliers de 0,25 : 0,75) */
+  const RATE = 0.7;
+  const slow = on => {
+    document.querySelectorAll("video").forEach(v => v.playbackRate = on ? RATE : 1);
+    document.querySelectorAll("iframe").forEach(f => f.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "setPlaybackRate", args: [on ? 0.75 : 1] }), "*"));
+  };
+  /* les vidéos qui démarrent pendant le mode (aperçus, lecteur…) prennent aussi la bonne vitesse */
+  document.addEventListener("play", e => { if (e.target.tagName === "VIDEO") e.target.playbackRate = root.classList.contains("bw") ? RATE : 1; }, true);
+  document.addEventListener("ratechange", e => { const want = root.classList.contains("bw") ? RATE : 1; if (e.target.tagName === "VIDEO" && e.target.playbackRate !== want) e.target.playbackRate = want; }, true);
   const glitch = then => { busy = true; root.classList.add("glitch"); setTimeout(then, 380); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 760); };
   const next = () => {
     if (busy) return;
@@ -496,9 +505,9 @@ if (REEL_MP4) {
       wash.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
       wash.classList.add("on"); step = 1;
     } else if (step === 1) {
-      glitch(() => { root.classList.add("bw"); wash.style.transition = "none"; wash.classList.remove("on"); requestAnimationFrame(() => wash.style.transition = ""); }); step = 2;
+      glitch(() => { root.classList.add("bw"); slow(true); wash.style.transition = "none"; wash.classList.remove("on"); requestAnimationFrame(() => wash.style.transition = ""); }); step = 2;
     } else {
-      glitch(() => root.classList.remove("bw")); step = 0;
+      glitch(() => { root.classList.remove("bw"); slow(false); }); step = 0;
     }
     dot.setAttribute("aria-pressed", step > 0);
   };
