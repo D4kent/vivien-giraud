@@ -346,17 +346,22 @@ if (canEmbed) {
     ctx.globalCompositeOperation = "source-over";
     ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(v, x, y, vw, vh); ctx.restore();
   };
-  /* une image dessinée par image de la vidéo (24 par seconde), seulement quand le titre est visible */
-  const tick = () => {
-    if (visible) draw();
-    v.requestVideoFrameCallback ? v.requestVideoFrameCallback(tick) : setTimeout(tick, 42);
+  /* dessin ~25 fois par seconde, seulement quand le titre est visible et que la vidéo avance
+     (plus fiable que d'attendre chaque image de la vidéo, qui se bloque parfois au moment de la boucle) */
+  let last = 0, lastT = -1;
+  const tick = now => {
+    if (visible && now - last > 38 && v.currentTime !== lastT) { last = now; lastT = v.currentTime; draw(); }
+    requestAnimationFrame(tick);
   };
+  /* boucle garantie : si la vidéo s'arrête à la fin, on la relance du début */
+  v.loop = true;
+  v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); });
   const start = async () => {
     if (started) return; started = true;
     try { await document.fonts.load("400 100px Anton"); } catch {}
     size(); span.appendChild(cv); draw(); // la première image est dessinée avant d'apparaître
     try { await v.play(); } catch { return plain(); }
-    tick();
+    requestAnimationFrame(tick);
     new ResizeObserver(() => { size(); draw(); }).observe(span);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? v.play().catch(() => {}) : v.pause(); }).observe(h1);
   };
