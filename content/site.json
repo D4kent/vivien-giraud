@@ -14,29 +14,24 @@
   "videos": [
     {
       "titre": "Boredom",
-      "artiste": "",
-      "annee": "",
       "lien": "https://www.youtube.com/watch?v=v3Clx44CX_c",
       "apercu_debut": 20
     },
     {
       "titre": "Le catch en France : immersion au cœur du ring",
       "artiste": "VINAK",
-      "annee": "",
       "lien": "https://www.youtube.com/watch?v=keSYsuJwR_M",
-      "apercu_debut": 20
+      "apercu_debut": 20,
+      "extrait": "/uploads/vinak apercu (1).mp4"
     },
     {
       "titre": "Un château dans le ciel",
       "artiste": "Luxie",
-      "annee": "",
       "lien": "https://www.youtube.com/watch?v=7Zqw4WvOe-g",
       "apercu_debut": 20
     },
     {
       "titre": "Générations",
-      "artiste": "",
-      "annee": "",
       "lien": "https://www.youtube.com/watch?v=HwG_DMDkD_Y",
       "apercu_debut": 20
     },
@@ -49,8 +44,6 @@
     },
     {
       "titre": "Nocturne — coulisses",
-      "artiste": "",
-      "annee": "",
       "lien": "https://www.youtube.com/watch?v=w__3eZmc9zs",
       "apercu_debut": 20
     },
@@ -70,7 +63,6 @@
     }
   ],
   "photos_titre": "Photographie — reportages, portraits, regards",
-  "photos": [],
   "bio": {
     "devise": "Un artiste\npour les artistes",
     "sous_titre": "Réalisateur, vidéaste et photographe à Bordeaux",
