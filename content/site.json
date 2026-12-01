@@ -1,0 +1,104 @@
+{
+  "accueil": {
+    "lieu": "Bordeaux — France",
+    "disciplines": "Film. Photography. Visual direction.",
+    "nom": "Vivien Giraud",
+    "accroche": "Des images qui racontent. Des films qui restent.",
+    "metier": "Réalisateur, vidéaste et photographe indépendant",
+    "video_titre": "/uploads/titre.mp4",
+    "showreel": "https://www.youtube.com/watch?v=sp44OPKsthw",
+    "showreel_debut": 2,
+    "showreel_fin": 55
+  },
+  "realisations_titre": "Réalisations — films documentaires, vidéos de marque, aftermovies",
+  "videos": [
+    {
+      "titre": "Boredom",
+      "artiste": "",
+      "annee": "",
+      "lien": "https://www.youtube.com/watch?v=v3Clx44CX_c",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "Le catch en France : immersion au cœur du ring",
+      "artiste": "VINAK",
+      "annee": "",
+      "lien": "https://www.youtube.com/watch?v=keSYsuJwR_M",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "Un château dans le ciel",
+      "artiste": "Luxie",
+      "annee": "",
+      "lien": "https://www.youtube.com/watch?v=7Zqw4WvOe-g",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "Générations",
+      "artiste": "",
+      "annee": "",
+      "lien": "https://www.youtube.com/watch?v=HwG_DMDkD_Y",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "Portrait d’un artiste peintre",
+      "artiste": "Alexis Alary",
+      "annee": "2026",
+      "lien": "https://www.youtube.com/watch?v=zY1sAE1mE64",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "Nocturne — coulisses",
+      "artiste": "",
+      "annee": "",
+      "lien": "https://www.youtube.com/watch?v=w__3eZmc9zs",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "L’après film",
+      "artiste": "Festival du film d’histoire de Pessac",
+      "annee": "2024",
+      "lien": "https://www.youtube.com/watch?v=qvERGFrzIGI",
+      "apercu_debut": 20
+    },
+    {
+      "titre": "Finale de la Coupe du monde 2018",
+      "artiste": "Bordeaux",
+      "annee": "2018",
+      "lien": "https://www.youtube.com/watch?v=Noxp0nvXIDk",
+      "apercu_debut": 20
+    }
+  ],
+  "bio": {
+    "devise": "Un artiste\npour les artistes",
+    "sous_titre": "Réalisateur, vidéaste et photographe à Bordeaux",
+    "paragraphes": [
+      "Réalisateur, vidéaste et photographe indépendant basé à Bordeaux, je développe une approche de la création audiovisuelle à la croisée du cinéma, du documentaire, de la photographie et de la direction artistique.",
+      "Issu d’un parcours aux Beaux-Arts de Bordeaux et en cinéma et audiovisuel à l’Université Bordeaux Montaigne, je porte une attention particulière à la composition, à la lumière, au rythme et à la narration. Mon travail explore les individualités, les atmosphères et les univers qui se construisent autour d’elles.",
+      "J’accompagne les artistes, entreprises, marques, institutions culturelles et organisateurs d’événements dans la création de contenus visuels singuliers : films documentaires, portraits d’artistes, films de marque, vidéos institutionnelles, aftermovies, captations événementielles, reportages photographiques et contenus pour les réseaux sociaux.",
+      "De la conception à la postproduction, j’interviens sur l’ensemble du processus de création : direction artistique, réalisation, cadrage, montage et étalonnage.",
+      "Mes projets s’inscrivent notamment dans les univers de l’art contemporain, de la musique, de la culture et du spectacle vivant, avec une approche immersive, sensible et cinématographique.",
+      "Je défends une vision de l’image qui dépasse sa seule fonction de communication : raconter, transmettre et créer une émotion durable, tout en respectant l’identité de celles et ceux avec qui je collabore.",
+      "Basé à Bordeaux, je réalise des projets audiovisuels en Gironde, en Nouvelle-Aquitaine et partout en France."
+    ]
+  },
+  "prestations": [
+    "Production audiovisuelle à Bordeaux",
+    "Film documentaire et portrait d’artiste",
+    "Film d’entreprise et vidéo de marque",
+    "Vidéo événementielle et aftermovie",
+    "Photographe à Bordeaux : reportage photo",
+    "Direction artistique, montage et étalonnage"
+  ],
+  "contact": {
+    "question": "Un projet ?",
+    "email": "viviengiraudbdx@gmail.com",
+    "youtube": "https://www.youtube.com/@viviengiraud",
+    "instagram": "https://www.instagram.com/vivien_giraud/",
+    "vimeo": "https://vimeo.com/viviengiraud"
+  },
+  "pied_de_page": {
+    "gauche": "© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux",
+    "droite": "Gironde · Nouvelle-Aquitaine · France entière"
+  }
+}

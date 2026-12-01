@@ -92,7 +92,7 @@ main{position:relative;z-index:2}
 .infos{background:#000;padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,112px)}
 .infos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(32px,6vw,96px);align-items:start}
 .side{position:sticky;top:96px}
-.devise{margin:0;font:300 clamp(26px,3.2vw,42px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.devise{white-space:pre-line;margin:0;font:300 clamp(26px,3.2vw,42px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .role{margin:16px 0 0;color:var(--dim);font-size:15px}
 .bio-text p{margin:0 0 1.1em;line-height:1.7;color:#c9c6c0;max-width:62ch}
 .bio-text .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink)}
@@ -148,31 +148,32 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <section class="hero">
     <div class="screen" id="screen" aria-hidden="true"></div>
     <div class="scope">
-      <div class="band top"><p>Bordeaux — France</p><p>Film. Photography. Visual direction.</p></div>
+      <div class="band top"><p data-c="accueil.lieu">Bordeaux — France</p><p data-c="accueil.disciplines">Film. Photography. Visual direction.</p></div>
       <div class="title">
         <h1 id="vt"><span class="txt">Vivien Giraud<span class="dot" aria-hidden="true"></span></span></h1>
-        <p class="tag">Des images qui racontent. Des films qui restent.</p>
-        <video id="vtv" src="titre.mp4?v=3" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <p class="tag" data-c="accueil.accroche">Des images qui racontent. Des films qui restent.</p>
+        <video id="vtv" src="uploads/titre.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.15 0 0 0 0  1.15 0 0 0 0  1.15 0 0 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".85"/><feFuncG type="gamma" exponent=".85"/><feFuncB type="gamma" exponent=".85"/></feComponentTransfer></filter></svg>
       </div>
-      <div class="band bottom"><p>Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
+      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span>Voir le showreel</button></div>
     </div>
   </section>
 
   <section class="works" id="works">
     <div class="wrap">
-      <h2 class="sec">Réalisations — films documentaires, vidéos de marque, aftermovies</h2>
+      <h2 class="sec" data-c="realisations_titre">Réalisations — films documentaires, vidéos de marque, aftermovies</h2>
       <ul class="list" id="list"></ul>
     </div>
   </section>
 
   <section class="infos" id="bio"><div class="wrap">
     <div class="side">
-      <p class="devise">Un artiste<br>pour les artistes</p>
-      <p class="role">Réalisateur, vidéaste et photographe à Bordeaux</p>
+      <p class="devise" data-c="bio.devise">Un artiste
+pour les artistes</p>
+      <p class="role" data-c="bio.sous_titre">Réalisateur, vidéaste et photographe à Bordeaux</p>
     </div>
     <div>
-      <div class="bio-text">
+      <div class="bio-text" id="bioText">
         <p class="lead">Réalisateur, vidéaste et photographe indépendant basé à Bordeaux, je développe une approche de la création audiovisuelle à la croisée du cinéma, du documentaire, de la photographie et de la direction artistique.</p>
         <p>Issu d’un parcours aux Beaux-Arts de Bordeaux et en cinéma et audiovisuel à l’Université Bordeaux Montaigne, je porte une attention particulière à la composition, à la lumière, au rythme et à la narration. Mon travail explore les individualités, les atmosphères et les univers qui se construisent autour d’elles.</p>
         <p>J’accompagne les artistes, entreprises, marques, institutions culturelles et organisateurs d’événements dans la création de contenus visuels singuliers : films documentaires, portraits d’artistes, films de marque, vidéos institutionnelles, aftermovies, captations événementielles, reportages photographiques et contenus pour les réseaux sociaux.</p>
@@ -182,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <p>Basé à Bordeaux, je réalise des projets audiovisuels en Gironde, en Nouvelle-Aquitaine et partout en France.</p>
       </div>
       <h2 class="sec mt">Prestations</h2>
-      <ul class="services">
+      <ul class="services" id="services">
         <li>Production audiovisuelle à Bordeaux</li>
         <li>Film documentaire et portrait d’artiste</li>
         <li>Film d’entreprise et vidéo de marque</li>
@@ -191,19 +192,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <li>Direction artistique, montage et étalonnage</li>
       </ul>
       <div class="contact" id="contact">
-        <h2>Un projet ?</h2>
-        <a class="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
+        <h2 data-c="contact.question">Un projet ?</h2>
+        <a class="mail" id="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
         <div class="links">
-          <a href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
-          <a href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
-          <a href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
+          <a data-l="contact.youtube" href="https://www.youtube.com/@viviengiraud" target="_blank" rel="noopener">YouTube ↗</a>
+          <a data-l="contact.instagram" href="https://www.instagram.com/vivien_giraud/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a data-l="contact.vimeo" href="https://vimeo.com/viviengiraud" target="_blank" rel="noopener">Vimeo ↗</a>
         </div>
       </div>
     </div>
   </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux</span><span>Gironde · Nouvelle-Aquitaine · France entière</span></div></footer>
+<footer><div class="wrap"><span data-c="pied_de_page.gauche">© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux</span><span data-c="pied_de_page.droite">Gironde · Nouvelle-Aquitaine · France entière</span></div></footer>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
   <button class="close" id="close">Fermer ✕</button>
@@ -211,22 +212,36 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <div class="cap"><span class="t" id="capT"></span><span class="y" id="capY"></span></div>
 </div>
 
-<script>
+<script type="module">
 {
-/* ====== À MODIFIER ======
-   id = identifiant YouTube de la vidéo (ce qu'il y a après "v=" dans le lien) */
-const REEL = "sp44OPKsthw"; // bande démo / showreel 2024
-const PROJECTS = [
-  {artist:"", title:"Boredom", year:"", id:"v3Clx44CX_c"},
-  {artist:"VINAK", title:"Le catch en France : immersion au cœur du ring", year:"", id:"keSYsuJwR_M"},
-  {artist:"Luxie", title:"Un château dans le ciel", year:"", id:"7Zqw4WvOe-g"},
-  {artist:"", title:"Générations", year:"", id:"HwG_DMDkD_Y"},
-  {artist:"Alexis Alary", title:"Portrait d’un artiste peintre", year:"2026", id:"zY1sAE1mE64"},
-  {artist:"", title:"Nocturne — coulisses", year:"", id:"w__3eZmc9zs"},
-  {artist:"Festival du film d’histoire de Pessac", title:"L’après film", year:"2024", id:"qvERGFrzIGI"},
-  {artist:"Bordeaux", title:"Finale de la Coupe du monde 2018", year:"2018", id:"Noxp0nvXIDk"}
-];
-/* ======================== */
+/* Le contenu (textes, vidéos, liens) se modifie dans l'interface d'édition (Pages CMS),
+   qui l'enregistre dans content/site.json. Ci-dessous : les valeurs de secours si ce fichier ne se charge pas. */
+const FALLBACK = {
+  accueil: { nom: "Vivien Giraud", showreel: "sp44OPKsthw", showreel_debut: 2, showreel_fin: 55 },
+  videos: [
+    {titre:"Boredom", lien:"v3Clx44CX_c"},
+    {titre:"Le catch en France : immersion au cœur du ring", artiste:"VINAK", lien:"keSYsuJwR_M"},
+    {titre:"Un château dans le ciel", artiste:"Luxie", lien:"7Zqw4WvOe-g"},
+    {titre:"Générations", lien:"HwG_DMDkD_Y"},
+    {titre:"Portrait d’un artiste peintre", artiste:"Alexis Alary", annee:"2026", lien:"zY1sAE1mE64"},
+    {titre:"Nocturne — coulisses", lien:"w__3eZmc9zs"},
+    {titre:"L’après film", artiste:"Festival du film d’histoire de Pessac", annee:"2024", lien:"qvERGFrzIGI"},
+    {titre:"Finale de la Coupe du monde 2018", artiste:"Bordeaux", annee:"2018", lien:"Noxp0nvXIDk"}
+  ]
+};
+let C = FALLBACK;
+try {
+  const r = await fetch("content/site.json", { cache: "no-cache" });
+  if (r.ok) C = await r.json();
+} catch {}
+
+/* identifiant YouTube à partir d'un lien (youtu.be, watch?v=, shorts…) ou de l'identifiant seul */
+const ytId = s => (String(s || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(s) ? s : "");
+const get = path => path.split(".").reduce((o, k) => o?.[k], C);
+const media = p => String(p || "").replace(/^\//, ""); // « /uploads/x.mp4 » → « uploads/x.mp4 » (le site est dans un sous-dossier)
+const A = C.accueil || FALLBACK.accueil;
+const REEL = ytId(A.showreel) || FALLBACK.accueil.showreel;
+const PROJECTS = (C.videos || []).map(v => ({ title: v.titre || "", artist: v.artiste || "", year: v.annee || "", id: ytId(v.lien), start: +v.apercu_debut || 20 })).filter(p => p.id);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -236,6 +251,19 @@ const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const embed = (id, opts) => `https://www.youtube-nocookie.com/embed/${id}?${opts}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
 const QUIET = "autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0";
 const label = p => `${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}`;
+
+/* ---------- 0. Textes du fichier de contenu ---------- */
+if (C !== FALLBACK) {
+  for (const el of document.querySelectorAll("[data-c]")) { const v = get(el.dataset.c); if (typeof v === "string") el.textContent = v; }
+  for (const el of document.querySelectorAll("[data-l]")) { const v = get(el.dataset.l); v ? el.href = v : el.remove(); }
+  if (A.nom) $("vt").querySelector(".txt").firstChild.textContent = A.nom;
+  const bio = C.bio?.paragraphes;
+  if (bio?.length) $("bioText").innerHTML = bio.map((p, i) => `<p${i ? "" : ' class="lead"'}>${esc(p)}</p>`).join("");
+  if (C.prestations?.length) $("services").innerHTML = C.prestations.map(p => `<li>${esc(p)}</li>`).join("");
+  const mail = C.contact?.email;
+  if (mail) { $("mail").href = "mailto:" + mail; $("mail").textContent = mail; }
+  if (A.video_titre) { const v = $("vtv"), src = media(A.video_titre); if (!v.src.endsWith(src)) v.src = src; }
+}
 
 /* Un seul écouteur pour tous les messages des lecteurs YouTube : chaque lecteur s'inscrit avec sa fonction */
 const players = new Map();
@@ -258,7 +286,7 @@ const screen = $("screen");
 if (canEmbed) {
   let shown = false;
   /* démarre à 2 s ; à 55 s : fondu au noir, retour à 2 s, fondu d'entrée — en boucle */
-  const START = 2, END = 55;
+  const START = +A.showreel_debut || 0, END = +A.showreel_fin || Infinity;
   let looping = false;
   const restart = () => {
     if (looping) return; looping = true;
@@ -288,7 +316,7 @@ if (canEmbed) {
 /* ---------- 2. Le nom rempli par la vidéo (lettres en noir et blanc, point en couleur) ---------- */
 {
   const h1 = $("vt"), span = h1.querySelector(".txt"), dot = h1.querySelector(".dot"), v = $("vtv");
-  const NAME = "VIVIEN GIRAUD";
+  
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
   const plain = () => { h1.classList.add("plain"); cv.remove(); }; // repli : texte blanc et point rouge
@@ -309,7 +337,7 @@ if (canEmbed) {
     ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W, H);
     /* forme des lettres, puis la vidéo uniquement dedans, en noir et blanc */
     ctx.font = font; if ("letterSpacing" in ctx) ctx.letterSpacing = ls;
-    ctx.fillStyle = "#fff"; ctx.fillText(NAME, 0, base);
+    ctx.fillStyle = "#fff"; ctx.fillText(span.firstChild.textContent.toUpperCase(), 0, base);
     ctx.globalCompositeOperation = "source-in";
     ctx.filter = "url(#nb)"; ctx.drawImage(v, x, y, vw, vh); ctx.filter = "none";
     /* le point : la même vidéo, en couleur */
@@ -353,22 +381,24 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
   let f = null, timer = 0, reveal = 0, current = null, wanted = null;
   const onState = ({ playerState: st }) => {
     if (st === 1 && wanted && !box.classList.contains("on")) reveal = setTimeout(() => wanted && box.classList.add("on"), 900); // le bandeau titre YouTube a disparu
-    if (st === 0 && wanted) f.cmd("seekTo", [20, true]); // en boucle
+    if (st === 0 && wanted) f.cmd("seekTo", [startAt, true]); // en boucle
   };
   const hide = () => { clearTimeout(timer); clearTimeout(reveal); box.classList.remove("on"); f?.cmd("pauseVideo"); current = wanted = null; };
-  const show = (b, id) => {
+  let startAt = 20;
+  const show = (b, p) => {
+    const id = p.id; startAt = p.start;
     const t = b.querySelector(".thumb").getBoundingClientRect(), w = list.parentElement.getBoundingClientRect();
     Object.assign(box.style, { left: t.left - w.left + "px", top: t.top - w.top + "px", width: t.width + "px", height: t.height + "px" });
     wanted = id;
-    if (!f) { f = ytFrame(embed(id, `${QUIET}&start=20`), onState); box.appendChild(f); }
-    else { f.cmd("mute"); f.cmd("loadVideoById", [{ videoId: id, startSeconds: 20 }]); }
+    if (!f) { f = ytFrame(embed(id, `${QUIET}&start=${startAt}`), onState); box.appendChild(f); }
+    else { f.cmd("mute"); f.cmd("loadVideoById", [{ videoId: id, startSeconds: startAt }]); }
   };
   list.addEventListener("mouseover", e => {
     const b = e.target.closest("button[data-i]");
     if (!b) return hide();
     if (b === current) return;
     hide(); current = b;
-    timer = setTimeout(() => show(b, PROJECTS[b.dataset.i].id), 500);
+    timer = setTimeout(() => show(b, PROJECTS[b.dataset.i]), 500);
   });
   list.addEventListener("mouseleave", hide);
   list.addEventListener("click", hide);

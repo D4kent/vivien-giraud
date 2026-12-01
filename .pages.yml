@@ -1,0 +1,136 @@
+# Interface d'édition du site (Pages CMS — app.pagescms.org)
+# Tout le contenu du site est dans content/site.json ; les vidéos et images envoyées vont dans uploads/.
+
+media:
+  input: uploads
+  output: /uploads
+  categories: [image, video]
+
+content:
+  - name: site
+    label: Contenu du site
+    type: file
+    path: content/site.json
+    fields:
+
+      - name: accueil
+        label: Accueil (bannière)
+        type: object
+        fields:
+          - name: lieu
+            label: Bande du haut, à gauche
+            type: string
+          - name: disciplines
+            label: Bande du haut, à droite
+            type: string
+          - name: nom
+            label: Nom en grand
+            description: La vidéo du titre passe dans ces lettres.
+            type: string
+            required: true
+          - name: accroche
+            label: Phrase sous le nom
+            type: string
+          - name: metier
+            label: Bande du bas, à gauche
+            type: string
+          - name: video_titre
+            label: Vidéo dans les lettres du nom
+            description: Fichier MP4 court (10 à 30 s), sans le son, idéalement moins de 5 Mo.
+            type: file
+          - name: showreel
+            label: Bande démo (lien YouTube)
+            description: Tourne en fond de la bannière et s'ouvre avec le bouton « Voir le showreel ».
+            type: string
+          - name: showreel_debut
+            label: Bande démo de fond — début (secondes)
+            type: number
+          - name: showreel_fin
+            label: Bande démo de fond — fondu au noir à (secondes)
+            type: number
+
+      - name: realisations_titre
+        label: Titre au-dessus des vidéos
+        type: string
+
+      - name: videos
+        label: Vidéos (dans l'ordre d'affichage)
+        description: Glisse les vidéos pour changer l'ordre.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {titre}'
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: artiste
+            label: Artiste / client (en gris après le titre)
+            type: string
+          - name: annee
+            label: Année
+            type: string
+          - name: lien
+            label: Lien YouTube
+            description: Copie le lien depuis YouTube (Partager → Copier le lien).
+            type: string
+            required: true
+          - name: apercu_debut
+            label: Aperçu au survol — début (secondes)
+            type: number
+            default: 20
+
+      - name: bio
+        label: Bio
+        type: object
+        fields:
+          - name: devise
+            label: Phrase en grand à gauche
+            description: Un retour à la ligne ici = un retour à la ligne sur le site.
+            type: text
+          - name: sous_titre
+            label: Ligne grise sous la phrase
+            type: string
+          - name: paragraphes
+            label: Paragraphes de la bio
+            description: Le premier paragraphe est affiché plus grand.
+            type: text
+            list: true
+
+      - name: prestations
+        label: Prestations
+        type: string
+        list: true
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: question
+            label: Petite phrase au-dessus de l'e-mail
+            type: string
+          - name: email
+            label: E-mail
+            type: string
+          - name: youtube
+            label: Lien YouTube (laisser vide pour masquer)
+            type: string
+          - name: instagram
+            label: Lien Instagram (laisser vide pour masquer)
+            type: string
+          - name: vimeo
+            label: Lien Vimeo (laisser vide pour masquer)
+            type: string
+
+      - name: pied_de_page
+        label: Pied de page
+        type: object
+        fields:
+          - name: gauche
+            label: Texte à gauche
+            type: string
+          - name: droite
+            label: Texte à droite
+            type: string
