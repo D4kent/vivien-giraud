@@ -81,8 +81,7 @@ main{position:relative;z-index:2}
 .title video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 /* le point rouge est cliquable : il s'agrandit jusqu'à couvrir l'écran et teinte tout le site en rouge */
 .title h1 .dot{cursor:pointer;position:relative;z-index:2}
-.redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;
-  clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;clip-path:circle(0 at 50% 50%)}
 /* parasitage façon vieille télé / VHS : neige légère, lignes de balayage, barre qui roule,
    couleurs qui se dédoublent et luminosité qui pulse, puis tout se calme */
 .static{position:fixed;inset:-10%;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;
@@ -110,7 +109,6 @@ html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.ban
 /* séquence automatique : passages en douceur vers et depuis le noir et blanc */
 html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 1.2s ease}
 html.slowfade :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 5s ease-in-out}
-.redwash.on{clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%))}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -602,8 +600,8 @@ if (REEL_MP4) {
 /* ---------- 2 bis. Le point rouge ----------
    1er clic : un cercle rouge part du point et couvre l'écran (tout le site teinté de rouge).
    2e clic : le rouge se referme dans le point.
-   3e clic : parasitage, puis tout passe en noir et blanc contrasté (vidéos ralenties).
-   4e clic (ou Échap) : nouveau parasitage, retour à la normale.
+   3e clic : fondu doux vers le noir et blanc contrasté (vidéos ralenties).
+   4e clic (ou Échap) : fondu doux, retour à la normale.
    + une séquence automatique à l'ouverture (voir plus bas). */
 {
   const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
@@ -625,20 +623,29 @@ if (REEL_MP4) {
     "--gbar": Math.round(rnd(10, 26)) + "%", "--gblur": rnd(1, 3.5).toFixed(1) + "px", "--gs": rnd(.6, 1.5).toFixed(2), "--gb": rnd(.6, 1.4).toFixed(2),
   }).forEach(([k, v]) => root.style.setProperty(k, v));
   const glitch = then => { busy = true; vary(); root.classList.add("glitch"); setTimeout(then, 330); setTimeout(() => { root.classList.remove("glitch"); busy = false; }, 980); };
+  /* cercle rouge accroché au point : son centre suit le point quand la page défile (il ne reste pas collé à l'écran) */
+  let p = 0, target = 0, from = 0, t0 = 0, raf = 0;
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const paint = () => {
+    const r = dot.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const max = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    wash.style.clipPath = `circle(${(p * max).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+  };
+  const frame = now => {
+    const k = Math.min((now - t0) / 900, 1); p = from + (target - from) * ease(k); paint();
+    raf = k < 1 ? requestAnimationFrame(frame) : 0;
+  };
+  const washTo = v => { from = p; target = v; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); };
+  addEventListener("scroll", () => { if (p > 0 && !raf) paint(); }, { passive: true });
+  addEventListener("resize", () => { if (p > 0) paint(); });
+  /* noir et blanc : fondu doux, sans parasitage */
+  const bw = on => { root.classList.add("soft"); root.classList.toggle("bw", on); slow(on); setTimeout(() => root.classList.remove("soft"), 1300); };
   const next = () => {
     if (busy) return;
-    if (step === 0) {
-      const r = dot.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      wash.style.setProperty("--x", x + "px"); wash.style.setProperty("--y", y + "px");
-      wash.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
-      wash.classList.add("on"); step = 1;
-    } else if (step === 1) {
-      wash.classList.remove("on"); step = 2; // le rouge se referme dans le point
-    } else if (step === 2) {
-      glitch(() => { root.classList.add("bw"); slow(true); }); step = 3;
-    } else {
-      glitch(() => { root.classList.remove("bw"); slow(false); }); step = 0;
-    }
+    if (step === 0) { washTo(1); step = 1; }
+    else if (step === 1) { washTo(0); step = 2; }   // le rouge se referme dans le point
+    else if (step === 2) { bw(true); step = 3; }
+    else { bw(false); step = 0; }
     dot.setAttribute("aria-pressed", step === 1 || step === 3);
   };
   /* séquence automatique, une seule fois à l'ouverture :
@@ -652,7 +659,7 @@ if (REEL_MP4) {
     at(2, () => {
       if (step !== 1) return;
       root.classList.add("soft", "bw"); slow(true);
-      wash.classList.remove("on"); // la transition du cercle le fait se rétracter vers le point
+      washTo(0); // le cercle se rétracte vers le point
       step = 3; dot.setAttribute("aria-pressed", true);
     });
     at(5, () => {
@@ -667,7 +674,7 @@ if (REEL_MP4) {
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || !step || player.classList.contains("open")) return;
     stopAuto();
-    if (step === 1) { wash.classList.remove("on"); step = 0; dot.setAttribute("aria-pressed", false); }
+    if (step === 1) { washTo(0); step = 0; dot.setAttribute("aria-pressed", false); }
     else if (step === 2) step = 0;
     else next();
   });
