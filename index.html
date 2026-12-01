@@ -113,6 +113,7 @@ html.slowfade :is(header,footer,.player,.lightbox,main>section:not(.hero),.scree
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
+.reel .tri svg{margin-left:3px} /* centrage optique : un triangle paraît décalé à gauche s'il est centré mathématiquement */
 .reel:hover .tri{background:var(--ink);color:#000}
 
 /* réalisations */
@@ -258,7 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <video id="vtv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.15 0 0 0 0  1.15 0 0 0 0  1.15 0 0 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".85"/><feFuncG type="gamma" exponent=".85"/><feFuncB type="gamma" exponent=".85"/></feComponentTransfer></filter></svg>
       </div>
-      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true">▶</span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div>
+      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z" fill="currentColor"/></svg></span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div>
     </div>
   </section>
 
