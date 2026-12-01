@@ -99,6 +99,30 @@ content:
             description: 'MP4 de 5 à 10 s, sans le son, moins de 3 Mo. S''il y en a un, il remplace l''aperçu YouTube et démarre instantanément.'
             type: file
 
+      - name: reels_titre
+        label: 'Titre au-dessus des reels Instagram'
+        type: string
+
+      - name: reels
+        label: 'Reels Instagram (carrousel)'
+        description: 'Vidéos verticales (9:16) en MP4, 1080 × 1920 px maximum, moins de 15 Mo. La section est masquée tant que la liste est vide.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {titre}'
+        fields:
+          - name: video
+            label: 'Vidéo (MP4 vertical)'
+            type: file
+            required: true
+          - name: titre
+            label: 'Titre (au survol, facultatif)'
+            type: string
+          - name: lien
+            label: 'Lien du reel sur Instagram (facultatif)'
+            type: string
+
       - name: photos_titre
         label: 'Titre au-dessus des photos'
         type: string

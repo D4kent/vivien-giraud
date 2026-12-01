@@ -104,7 +104,7 @@ html.bw{filter:grayscale(1) contrast(1.55) brightness(1.05)}
 
 /* réalisations */
 .sec{margin:0 0 24px;font-size:13px;font-weight:400;color:var(--dim)}
-.works .sec,.photos .sec,.palettes .sec{color:var(--rec)} /* titres des trois galeries en rouge */
+.works .sec,.reels .sec,.photos .sec,.palettes .sec{color:var(--rec)} /* titres des trois galeries en rouge */
 .works{position:relative;background:#000;padding:clamp(32px,4vw,56px) 0 clamp(64px,10vw,140px)}
 .works .wrap{position:relative}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
@@ -122,6 +122,25 @@ html.bw{filter:grayscale(1) contrast(1.55) brightness(1.05)}
 .preview{position:absolute;z-index:1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .18s ease}
 .preview.on{opacity:1}
 .preview iframe{position:absolute;top:50%;left:50%;width:150%;height:150%;transform:translate(-50%,-50%);border:0}
+
+/* reels Instagram : carrousel horizontal de vidéos verticales */
+.reels{background:#000;padding:clamp(40px,6vw,80px) 0 0}
+.reels .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.reels .top .sec{margin:0}
+.reels .nav{display:flex;gap:8px}
+.reels .nav button{width:40px;height:40px;border:1px solid #ffffff40;border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.reels .nav button:hover{background:var(--ink);color:#000}
+.reels .nav button:disabled{opacity:.25;pointer-events:none}
+.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.reel-card{flex:none;width:calc(100% / 4);scroll-snap-align:start;position:relative;aspect-ratio:9/16;overflow:hidden;background:#111;cursor:zoom-in}
+.reel-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-card .lg{position:absolute;inset:auto 0 0;padding:36px 12px 12px;font-size:13px;text-align:left;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
+.reel-card:hover .lg,.reel-card:focus-visible .lg{opacity:1}
+.frame.v{aspect-ratio:9/16;width:min(100%,calc((100svh - 180px)*9/16))}
+.cap.v{width:min(100%,calc((100svh - 180px)*9/16))}
+@media(max-width:900px){.reel-card{width:calc(100% / 2.4)}}
+@media(max-width:600px){.reel-card{width:calc(100% / 1.6)}.reels .nav{display:none}}
 
 /* photos : grille serrée bord à bord, façon profil Instagram */
 .photos{background:#000;padding:clamp(40px,6vw,80px) 0 0}
@@ -238,6 +257,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="wrap">
       <h2 class="sec" data-c="realisations_titre">Réalisations — films documentaires, vidéos de marque, aftermovies</h2>
       <ul class="list" id="list"></ul>
+    </div>
+  </section>
+
+  <section class="reels" id="reels">
+    <div class="wrap">
+      <div class="top"><h2 class="sec" data-c="reels_titre">Instagram — reels</h2>
+        <div class="nav"><button id="rPrev" aria-label="Précédent">‹</button><button id="rNext" aria-label="Suivant">›</button></div></div>
+      <div class="track" id="track"></div>
     </div>
   </section>
 
@@ -642,7 +669,7 @@ const open = (title, year, id) => {
 const close = () => {
   if (!player.classList.contains("open")) return;
   player.classList.replace("open", "closing");
-  setTimeout(() => { player.classList.remove("closing"); frame.innerHTML = ""; }, 600);
+  setTimeout(() => { player.classList.remove("closing"); frame.innerHTML = ""; frame.classList.remove("v"); document.querySelector(".cap").classList.remove("v"); }, 600);
   lastFocus?.focus();
 };
 $("close").addEventListener("click", close);
@@ -659,6 +686,40 @@ $("reelBtn").addEventListener("click", () => {
   frame.innerHTML = `<video src="${esc(REEL_MP4)}" controls autoplay playsinline></video>`;
   player.classList.add("open"); $("close").focus();
 });
+/* ---------- 5 bis. Reels Instagram : carrousel ---------- */
+{
+  const reels = (C.reels || []).filter(r => r.video), track = $("track");
+  if (!reels.length) $("reels").remove();
+  else {
+    track.innerHTML = reels.map((r, i) => `<button class="reel-card" data-r="${i}" aria-label="${esc(r.titre || "Reel " + (i + 1))}">
+      <video src="${esc(media(r.video))}#t=0.1" muted loop playsinline preload="metadata"></video>
+      ${r.titre ? `<span class="lg">${esc(r.titre)}</span>` : ""}</button>`).join("");
+    /* lecture automatique, sans le son, des reels visibles ; pause des autres */
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target.querySelector("video");
+      e.isIntersecting && !LIGHT ? v.play().catch(() => {}) : v.pause();
+    }), { root: null, threshold: 0.4 });
+    track.querySelectorAll(".reel-card").forEach(c => io.observe(c));
+    /* flèches : une carte à la fois, désactivées aux extrémités */
+    const step = d => track.scrollBy({ left: d * track.querySelector(".reel-card").offsetWidth, behavior: "smooth" });
+    const ends = () => { $("rPrev").disabled = track.scrollLeft < 4; $("rNext").disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+    $("rPrev").addEventListener("click", () => step(-1)); $("rNext").addEventListener("click", () => step(1));
+    track.addEventListener("scroll", ends, { passive: true }); addEventListener("resize", ends); ends();
+    track.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+    /* clic : le reel en grand, avec le son */
+    track.addEventListener("click", e => {
+      const c = e.target.closest(".reel-card"); if (!c) return;
+      const r = reels[c.dataset.r];
+      lastFocus = document.activeElement;
+      $("capT").innerHTML = esc(r.titre || "") + (r.lien ? ` <em>— <a href="${esc(r.lien)}" target="_blank" rel="noopener">voir sur Instagram ↗</a></em>` : "");
+      $("capY").textContent = "";
+      frame.classList.add("v"); document.querySelector(".cap").classList.add("v");
+      frame.innerHTML = `<video src="${esc(media(r.video))}" controls autoplay playsinline loop></video>`;
+      player.classList.add("open"); $("close").focus();
+    });
+  }
+}
+
 /* ---------- 6. Photos : grille ---------- */
 {
   const list = (C.photos || []).filter(p => p.image);

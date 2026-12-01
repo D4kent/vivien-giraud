@@ -154,6 +154,12 @@ const SCHEMA = [
     S("extrait", "Extrait pour l'aperçu", "video", { help: "MP4 de 10 à 20 s, sans le son, moins de 3 Mo." }),
     S("apercu_debut", "Aperçu YouTube — début (secondes), si pas d'extrait", "number"),
   ]},
+  { name: "reels_titre", label: "Titre au-dessus des reels", type: "string", section: "Reels Instagram" },
+  { name: "reels", label: "Reels (carrousel)", type: "list", section: "Reels Instagram", summary: "titre", thumb: "video", help: "Vidéos verticales (9:16) en MP4, moins de 15 Mo. La section est masquée tant qu'il n'y a aucun reel.", fields: [
+    S("video", "Vidéo (MP4 vertical)", "video", { folder: "reels" }),
+    S("titre", "Titre (au survol, facultatif)", "string"),
+    S("lien", "Lien du reel sur Instagram (facultatif)", "string"),
+  ]},
   { name: "photos_titre", label: "Titre au-dessus des photos", type: "string", section: "Photos" },
   { name: "photos", label: "Photos (grille)", type: "list", section: "Photos", summary: "legende", thumb: "image", help: "Format idéal 800 × 1000 px. Si la dernière rangée est incomplète, la dernière photo s'élargit.", fields: [
     S("image", "Photo", "image", { folder: "photos" }),
