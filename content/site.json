@@ -81,12 +81,34 @@
   ],
   "reels_titre": "Instagram — reels",
   "reels_auto": true,
-  "reels": [],
+  "reels": [
+    {
+      "video": "/uploads/reels/casque-dos.mp4"
+    },
+    {
+      "video": "/uploads/reels/casque-neg.mp4"
+    },
+    {
+      "video": "/uploads/reels/danse-miroir.mp4"
+    },
+    {
+      "video": "/uploads/reels/danse-strobo.mp4"
+    },
+    {
+      "video": "/uploads/reels/dj.mp4"
+    },
+    {
+      "video": "/uploads/reels/feu-neg.mp4"
+    },
+    {
+      "video": "/uploads/reels/guerre.mp4"
+    },
+    {
+      "video": "/uploads/reels/headbang.mp4"
+    }
+  ],
   "photos_titre": "Photographie — reportages, portraits, regards",
   "photos": [
-    {
-      "image": "/uploads/photos/brume-pylone-vert.jpg"
-    },
     {
       "image": "/uploads/photos/keffieh.jpg"
     },
@@ -164,12 +186,6 @@
     },
     {
       "image": "/uploads/palettes/gare-nuit.jpg"
-    },
-    {
-      "image": "/uploads/palettes/pont-de-pierre-tram.jpg"
-    },
-    {
-      "image": "/uploads/palettes/grues-lune.jpg"
     }
   ],
   "bio": {
