@@ -86,6 +86,41 @@ content:
             description: MP4 de 5 à 10 s, sans le son, moins de 3 Mo. S'il y en a un, il remplace l'aperçu YouTube et démarre instantanément.
             type: file
 
+      - name: photos_titre
+        label: Titre au-dessus des photos
+        type: string
+
+      - name: photos
+        label: Photos (mur de cadres)
+        description: Tant que la liste est vide, le site affiche des images provisoires tirées des vidéos.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {legende}'
+        fields:
+          - name: image
+            label: Photo
+            description: JPG, 2000 px de large maximum, moins de 1 Mo idéalement.
+            type: image
+            required: true
+          - name: legende
+            label: Légende (cartel sous le cadre)
+            type: string
+          - name: format
+            label: Format du cadre
+            type: select
+            default: paysage
+            options:
+              values: [paysage, portrait, carre, large]
+          - name: cadre
+            label: Style du cadre
+            description: « auto » alterne les styles automatiquement.
+            type: select
+            default: auto
+            options:
+              values: [auto, dore, noir, bois, polaroid, argent, ovale]
+
       - name: bio
         label: Bio
         type: object
