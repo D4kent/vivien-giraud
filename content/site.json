@@ -1,7 +1,7 @@
 {
   "ordre_sections": [
-    "realisations",
     "reels",
+    "realisations",
     "photos",
     "couleurs",
     "bio"
@@ -80,31 +80,19 @@
     }
   ],
   "reels_titre": "Instagram — reels",
+  "reels_auto": true,
   "reels": [
     {
-      "video": "/uploads/reels/video-by-vivien-giraud.mp4",
-      "titre": "",
-      "lien": ""
+      "video": "/uploads/reels/video-by-vivien-giraud.mp4"
     },
     {
-      "video": "/uploads/reels/video-by-vivien-giraud-1.mp4",
-      "titre": "",
-      "lien": ""
+      "video": "/uploads/reels/video-by-vivien-giraud-1.mp4"
     },
     {
-      "video": "/uploads/reels/video-by-vivien-giraud-3.mp4",
-      "titre": "",
-      "lien": ""
+      "video": "/uploads/reels/video-by-vivien-giraud-3.mp4"
     },
     {
-      "video": "/uploads/reels/video-by-vivien-giraud-4.mp4",
-      "titre": "",
-      "lien": ""
-    },
-    {
-      "video": "",
-      "titre": "",
-      "lien": ""
+      "video": "/uploads/reels/video-by-vivien-giraud-4.mp4"
     }
   ],
   "photos_titre": "Photographie — reportages, portraits, regards",
