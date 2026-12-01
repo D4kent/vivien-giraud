@@ -146,6 +146,10 @@ const SCHEMA = [
     S("showreel_debut", "Bande démo de fond — début (secondes)", "number"),
     S("showreel_fin", "Bande démo de fond — fondu au noir à (secondes)", "number"),
   ]},
+  { name: "musique", label: "Musique de fond", type: "object", fields: [
+    S("fichier", "Fichier MP3", "audio", { help: "Une musique dont Vivien a les droits. Elle démarre au premier clic du visiteur, avec un bouton « Son » dans le menu pour la couper. Retirer le fichier = pas de musique." }),
+    S("volume", "Volume (0 à 100)", "number"),
+  ]},
   { name: "realisations_titre", label: "Titre au-dessus des vidéos", type: "string", section: "Vidéos" },
   { name: "apercus_auto", label: "Lire tous les aperçus automatiquement", type: "boolean", section: "Vidéos" },
   { name: "videos", label: "Vidéos (dans l'ordre d'affichage)", type: "list", section: "Vidéos", summary: "titre", thumb: "extrait", fields: [
@@ -318,7 +322,7 @@ function field(f, obj) {
       box.innerHTML = `<label class="check"><input type="checkbox" id="${id}" ${obj[f.name] !== false ? "checked" : ""}> ${esc(f.label)}</label>`;
       box.querySelector("input").addEventListener("change", e => set(e.target.checked)); break;
     }
-    case "image": case "video": box.appendChild(mediaInput(f, obj)); break;
+    case "image": case "video": case "audio": box.appendChild(mediaInput(f, obj)); break;
     case "stringlist": case "textlist": box.appendChild(simpleList(f, obj)); break;
     case "list": box.appendChild(objList(f, obj)); break;
     case "order": box.appendChild(orderList(f, obj)); break;
@@ -330,22 +334,22 @@ function mediaInput(f, obj) {
   const wrap = document.createElement("div"); wrap.className = "media";
   const draw = () => {
     const p = obj[f.name], url = mediaUrl(p);
-    wrap.innerHTML = `<div class="pv">${p ? (f.type === "video" ? `<video src="${esc(url)}" muted loop playsinline autoplay preload="metadata"></video>` : `<img src="${esc(url)}" alt="">`) : "Aucun fichier"}</div>
+    wrap.innerHTML = `<div class="pv">${p ? (f.type === "video" ? `<video src="${esc(url)}" muted loop playsinline autoplay preload="metadata"></video>` : f.type === "audio" ? `<audio src="${esc(url)}" controls preload="none" style="width:100%"></audio>` : `<img src="${esc(url)}" alt="">`) : "Aucun fichier"}</div>
       <div class="name">${esc(p ? p.split("/").pop() : "")}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <label class="btn"><button type="button">${p ? "Remplacer" : "Envoyer un fichier"}</button></label>
         ${p ? '<button type="button" class="ghost" data-x>Retirer</button>' : ""}
       </div>`;
-    const input = document.createElement("input"); input.type = "file"; input.accept = f.type === "video" ? "video/mp4" : "image/jpeg,image/png,image/webp"; input.hidden = true;
+    const input = document.createElement("input"); input.type = "file"; input.accept = f.type === "video" ? "video/mp4" : f.type === "audio" ? "audio/mpeg,audio/mp4,audio/aac" : "image/jpeg,image/png,image/webp"; input.hidden = true;
     wrap.appendChild(input);
     wrap.querySelector("label button").addEventListener("click", () => input.click());
     wrap.querySelector("[data-x]")?.addEventListener("click", () => { obj[f.name] = ""; touch(); draw(); });
     input.addEventListener("change", async () => {
       const file = input.files[0]; if (!file) return;
-      const max = f.type === "video" ? 60 : 8;
+      const max = f.type === "video" ? 60 : f.type === "audio" ? 15 : 8;
       if (file.size > max * 1e6) return alert(`Fichier trop lourd (${(file.size / 1e6).toFixed(1)} Mo). Maximum conseillé : ${max} Mo.`);
       wrap.querySelector(".name").textContent = `Envoi de ${file.name}…`;
-      try { obj[f.name] = await upload(file, f.folder); touch(); draw(); }
+      try { obj[f.name] = await upload(file, f.folder || (f.type === "audio" ? "son" : "")); touch(); draw(); }
       catch (err) { wrap.querySelector(".name").textContent = "Échec : " + err.message; }
     });
   };

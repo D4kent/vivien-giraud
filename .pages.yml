@@ -4,7 +4,7 @@
 media:
   input: uploads
   output: /uploads
-  categories: [image, video]
+  categories: [image, video, audio]
 
 content:
   - name: site
@@ -68,6 +68,19 @@ content:
           - name: showreel_fin
             label: 'Bande démo de fond — fondu au noir à (secondes)'
             type: number
+
+      - name: musique
+        label: 'Musique de fond'
+        description: 'MP3 dont Vivien a les droits. Elle démarre au premier clic du visiteur (les navigateurs interdisent le son avant), avec un bouton « Son » dans le menu pour la couper. Laisser vide = pas de musique.'
+        type: object
+        fields:
+          - name: fichier
+            label: 'Fichier MP3'
+            type: file
+          - name: volume
+            label: 'Volume (0 à 100)'
+            type: number
+            default: 60
 
       - name: realisations_titre
         label: 'Titre au-dessus des vidéos'

@@ -225,5 +225,9 @@
   "seo": {
     "titre": "Vivien Giraud | Réalisateur, Vidéaste & Photographe Bordeaux",
     "description": "Réalisateur, vidéaste et photographe à Bordeaux. Films documentaires, vidéos de marque, aftermovies, reportages et direction artistique. France entière."
+  },
+  "musique": {
+    "fichier": "",
+    "volume": 60
   }
 }
