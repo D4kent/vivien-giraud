@@ -95,7 +95,44 @@
       "image": "/uploads/photos/immeuble-grillage.jpg"
     },
     {
-      "image": "/uploads/photos/etoile-mercedes.jpg"
+      "image": "/uploads/photos/helicoptere.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/manif-noir-blanc.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/kills-fascism.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/colonne-silhouettes.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/foule-rouge.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/cri-negatif.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/mains-visage.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/portrait-femme.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/dj-fenetre.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/batteur-scene.jpg",
+      "legende": ""
     },
     {
       "image": "/uploads/photos/brasserie-pastis.jpg"
@@ -104,7 +141,18 @@
       "image": "/uploads/photos/enfant-rire.jpg"
     },
     {
+      "image": "/uploads/photos/main-pigment-bleu.jpg",
+      "legende": ""
+    },
+    {
+      "image": "/uploads/photos/arbitre-vestiaire.jpg",
+      "legende": ""
+    },
+    {
       "image": "/uploads/photos/triptyque-champs.jpg"
+    },
+    {
+      "image": "/uploads/photos/etoile-mercedes.jpg"
     },
     {
       "image": "/uploads/photos/rue-coucher-soleil.jpg"
