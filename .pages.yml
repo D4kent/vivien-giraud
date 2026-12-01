@@ -110,7 +110,7 @@ content:
         default: true
 
       - name: reels
-        label: 'Reels Instagram (carrousel)'
+        label: 'Reels Instagram (grille de 3 par rangée)'
         description: 'Vidéos au format 4:3 (paysage) en MP4, 1440 × 1080 px maximum, moins de 15 Mo. Une vidéo d''un autre format est recadrée au centre. La section est masquée tant que la liste est vide.'
         type: object
         list:
