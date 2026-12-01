@@ -23,7 +23,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="preload" as="image" href="https://i.ytimg.com/vi/sp44OPKsthw/maxresdefault.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* Site de Vivien Giraud — noir, sobre, cinéma.
@@ -48,9 +47,9 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c
 /* accueil */
 main{position:relative;z-index:2}
 .hero{position:relative;overflow:hidden;min-height:min(78svh,780px);display:flex}
-.screen{position:absolute;inset:0;overflow:hidden;background:url("https://i.ytimg.com/vi/sp44OPKsthw/maxresdefault.jpg") center/cover,radial-gradient(ellipse at 30% 40%,#5a2a10,transparent 60%),radial-gradient(ellipse at 75% 70%,#2c3410,#000 75%)}
-.screen iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;transform:translate(-50%,-50%);visibility:hidden}
-.screen iframe.on{visibility:visible}
+.screen{position:absolute;inset:0;overflow:hidden;background:#000}
+.screen iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.8s ease}
+.screen iframe.on{opacity:1}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0004 35%,#0006 60%,#000e)}
 .scope{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
 .band{background:#000;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 max(var(--gut),calc((100% - 1240px)/2 + var(--gut)))}
@@ -253,14 +252,13 @@ const ytFrame = (src, onState) => {
   return f;
 };
 
-/* ---------- 1. Bande démo en fond de l'accueil (à partir de 10 s) ----------
-   Son image s'affiche tout de suite ; le lecteur YouTube se charge dès que la page est prête et prend le relais quand il joue. */
+/* ---------- 1. Bande démo en fond de l'accueil ----------
+   Fond noir au départ ; la vidéo apparaît en fondu une fois lancée (le temps que le titre YouTube disparaisse). */
 const screen = $("screen");
 if (canEmbed) {
-  /* démarre à 10 s (après le titre de la bande démo, pour ne pas le superposer au nom) et reboucle à 10 s */
-  const f = ytFrame(embed(REEL, `${QUIET}&start=10`), st => {
-    if (st === 1) f.classList.add("on");
-    if (st === 0) { f.cmd("seekTo", [10, true]); f.cmd("playVideo"); }
+  let shown = false;
+  const f = ytFrame(embed(REEL, `${QUIET}&loop=1&playlist=${REEL}`), st => {
+    if (st === 1 && !shown) { shown = true; setTimeout(() => f.classList.add("on"), 900); }
   });
   screen.appendChild(f);
   /* « couverture » : remplit la bannière, agrandie pour cacher le titre et le logo YouTube */
