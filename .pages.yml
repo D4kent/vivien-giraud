@@ -91,8 +91,8 @@ content:
         type: string
 
       - name: photos
-        label: Photos (polaroids sur le mur)
-        description: Tant que la liste est vide, le site affiche des images provisoires tirées des vidéos. Les photos sont recadrées en carré, comme un polaroid.
+        label: Photos (grille)
+        description: Grille serrée façon Instagram, photos recadrées en 4:5. Glisse pour changer l'ordre.
         type: object
         list:
           collapsible:
@@ -101,19 +101,12 @@ content:
         fields:
           - name: image
             label: Photo
-            description: JPG, 1600 px maximum, moins de 1 Mo idéalement.
+            description: JPG, 1600 px de large maximum, moins de 1 Mo idéalement.
             type: image
             required: true
           - name: legende
-            label: Légende écrite à la main sous la photo
+            label: Légende (s'affiche au survol, facultatif)
             type: string
-          - name: fixation
-            label: Fixation au mur
-            description: « auto » alterne scotch et punaise.
-            type: select
-            default: auto
-            options:
-              values: [auto, scotch, punaise]
 
       - name: bio
         label: Bio
