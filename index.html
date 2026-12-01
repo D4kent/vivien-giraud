@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* Site de Vivien Giraud — noir, sobre, cinéma.
    Accueil « cinémascope » : deux bandes noires, la bande démo au milieu, le nom rempli par une vidéo. */
@@ -90,45 +90,34 @@ main{position:relative;z-index:2}
 .preview.on{opacity:1}
 .preview iframe{position:absolute;top:50%;left:50%;width:150%;height:150%;transform:translate(-50%,-50%);border:0}
 
-/* photos : un vrai mur de galerie — enduit sombre, éclairage de tableau au-dessus de chaque cadre,
-   ombres portées réalistes (lumière venant d'en haut à gauche), profondeur du cadre, passe-partout biseauté, reflet du verre */
-.photos{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(64px,9vw,120px);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .05' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),linear-gradient(#0000,#0009 85%),#26231f;background-blend-mode:soft-light,normal,normal;
-  box-shadow:inset 0 40px 60px -20px #000,inset 0 -40px 60px -20px #000}
-.photos .sec{color:#a09a90}
-.wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(34px,4.6vw,72px) clamp(26px,3.6vw,60px);margin-top:34px;font-size:clamp(7px,.95vw,14px)}
-.pf{position:relative;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r,0deg)) translateY(var(--y,0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pf button{position:relative;display:block;cursor:zoom-in;
-  filter:drop-shadow(1px 2px 1.5px #000d) drop-shadow(.6em 1.6em 1.4em #000a) drop-shadow(1.2em 3em 3em #0007)}
-.pf.paysage button{width:26em;height:19em}.pf.portrait button{width:16.5em;height:22em}.pf.carre button{width:18em;height:18em}.pf.large button{width:34em;height:24em}
-.pf:hover{transform:rotate(0deg) translateY(var(--y,0))}
-.pf .img{position:absolute;overflow:hidden;background:#1b1b1b}
-.pf img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.95) sepia(.08);transition:filter .7s ease}
-.pf:hover img,.pf button:focus-visible img{filter:none}
-/* ombre du cadre sur l'image (profondeur de la feuillure) + reflet du verre */
-.pf .img::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  box-shadow:inset .4em .55em .8em #000b,inset -.1em -.1em .2em #fff1}
-.pf .img::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(115deg,#fff0 32%,#ffffff0c 42%,#fff0 50%),linear-gradient(#fff0 55%,#0002)}
-/* passe-partout biseauté (un cadre sur deux) */
-.pf .mat{position:absolute;inset:0;box-shadow:inset .45em .6em .9em #0008;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='q'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .32  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23q)'/%3E%3C/svg%3E"),#e7e1d3}
-.pf button.rect .mat~.img{inset:11% 10%;box-shadow:0 0 0 .22em #f7f3e9,0 0 0 .3em #cfc6b2}
-/* les cadres : images de vrais cadres anciens (uploads/cadres).
-   Rectangulaires : « border-image » étire le cadre à n'importe quel format sans déformer les coins.
-   Ovales : le cadre est posé par-dessus la photo, découpée en ovale. */
-.pf button.rect{border:2.4em solid transparent;border-image:var(--cadre) 101 / 2.4em stretch}
-.pf button.rect .img{inset:0}
-.pf button.oval .img{inset:13.1% 13.3%;border-radius:50%}
-.pf button.oval .img::before{border-radius:50%}
-.pf button.oval::after{content:"";position:absolute;inset:0;z-index:3;background:var(--cadre) center/100% 100% no-repeat;pointer-events:none}
-/* éclairage sur le cadre : plus clair en haut, plus sombre en bas */
-.pf button.rect::after,.pf button.oval::before{content:"";position:absolute;inset:-2.4em;z-index:4;pointer-events:none;
-  background:linear-gradient(170deg,#fff3 0%,#fff0 35%,#0000 60%,#0006 100%);mix-blend-mode:soft-light}
-.pf button.oval::before{inset:0;border-radius:50%}
-/* touche moderne : cartel de musée sous chaque cadre */
-.cartel{display:flex;align-items:center;gap:8px;margin-top:16px;padding:5px 10px;font-size:11px;color:#3a362f;background:#ebe6da;box-shadow:1px 2px 4px #0008;max-width:100%}
-.cartel::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rec);flex:none}
-.cartel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* photos : polaroids accrochés sur un mur de béton brut (uploads/mur-beton.jpg),
+   fixés au scotch de masquage ou à la punaise rouge (rappel du point du titre) */
+.photos{position:relative;padding:clamp(56px,8vw,110px) 0 clamp(72px,10vw,130px);
+  background:linear-gradient(#000,#0000 14%,#0000 86%,#000),url("uploads/mur-beton.jpg") center/cover,#3a3936}
+.photos .sec{color:#d8d4cc;text-shadow:0 1px 2px #000}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(28px,4vw,56px) clamp(18px,3vw,44px);margin-top:56px;padding:0 clamp(0px,2vw,24px)}
+.pol{position:relative;margin:0;justify-self:center;width:100%;max-width:270px;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1),z-index 0s .45s;z-index:1}
+.pol:hover{transform:translate(var(--x,0),calc(var(--y,0px) - 6px)) rotate(0deg) scale(1.04);z-index:5;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pol button{position:relative;display:block;width:100%;padding:7% 7% 0;cursor:zoom-in;text-align:center;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='q'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .32  0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23q)'/%3E%3C/svg%3E"),linear-gradient(160deg,#f7f5ef,#ebe7dc);
+  box-shadow:0 1px 1px #0007,0 6px 10px -4px #0009,0 18px 26px -12px #000b}
+/* léger gondolage du papier : ombre plus marquée aux coins du bas */
+.pol button::after{content:"";position:absolute;left:4%;right:4%;bottom:2px;height:18px;z-index:-1;box-shadow:0 14px 14px -6px #000c;border-radius:50%}
+.pol .ph{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#1b1b1b}
+.pol img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(.82) sepia(.14) brightness(1.02);transition:filter .5s ease}
+.pol:hover img{filter:none}
+/* profondeur du tirage + brillance du papier photo */
+.pol .ph::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #0003,inset 0 0 10px #0004;
+  background:linear-gradient(125deg,#ffffff26 0%,#fff0 28%,#fff0 70%,#ffffff12 100%)}
+.pol .hand{height:2.3em;margin:.45em .3em .65em;padding:0;font:400 clamp(18px,1.8vw,22px)/1.15 Caveat,cursive;color:#2b2a28;transform:rotate(-1.2deg);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* scotch de masquage */
+.pol .tape{position:absolute;top:-14px;left:50%;width:42%;height:30px;transform:translateX(-50%) rotate(var(--t,-3deg));z-index:2;pointer-events:none;
+  background:linear-gradient(#f1e6c8cc,#e6d8b2cc);box-shadow:0 1px 2px #0004;
+  clip-path:polygon(2% 0,98% 4%,100% 30%,97% 55%,100% 100%,3% 96%,0 70%,3% 40%)}
+/* punaise rouge */
+.pol .pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#ff9a8f,#ff3b2f 38%,#a8130b 80%);box-shadow:2px 6px 5px -1px #000a,inset -1px -2px 2px #0005}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.pol .hand{font-size:16px}}
 /* visionneuse photo */
 .lightbox{position:fixed;inset:0;z-index:50;background:#000f;display:none;place-items:center;padding:var(--gut);cursor:zoom-out}
 .lightbox.open{display:grid;animation:fade .3s ease}
@@ -218,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <section class="photos" id="photos">
     <div class="wrap">
       <h2 class="sec" data-c="photos_titre">Photographie — reportages, portraits, regards</h2>
-      <div class="wall" id="wall"></div>
+      <div class="board" id="wall"></div>
     </div>
   </section>
 
@@ -500,28 +489,23 @@ list.addEventListener("click", e => {
   const p = PROJECTS[b.dataset.i]; open(label(p), p.year, p.id);
 });
 $("reelBtn").addEventListener("click", () => open("Bande démo <em>— showreel</em>", "2024", REEL));
-/* ---------- 6. Photos : mur de cadres ---------- */
+/* ---------- 6. Photos : polaroids sur le mur ---------- */
 {
-  const RECT = ["baroque-or", "noyer", "rococo-argent", "bronze", "laiton"], OVAL = ["ovale-or", "ovale-ebene", "ovale-stuc"];
-  let nr = 0, no = 0;
-  const FORMATS = ["paysage", "portrait", "carre", "paysage", "large", "portrait"];
   /* sans photos dans le fichier de contenu : images provisoires tirées des vidéos (à remplacer dans l'interface) */
-  const list = (C.photos?.length ? C.photos : PROJECTS.slice(0, 8).map((p, i) => ({ image: thumb(p.id), legende: p.title, format: FORMATS[i % FORMATS.length] })))
+  const list = (C.photos?.length ? C.photos : PROJECTS.slice(0, 8).map(p => ({ image: thumb(p.id), legende: p.title })))
     .filter(p => p.image);
   const wall = $("wall");
   wall.innerHTML = list.map((p, i) => {
-    const fm = ["paysage", "portrait", "carre", "large"].includes(p.format) ? p.format : "paysage";
-    /* « auto » : les ovales vont aux photos en portrait, les cadres rectangulaires alternent pour le reste */
-    const st = [...RECT, ...OVAL].includes(p.cadre) ? p.cadre : fm === "portrait" && i % 2 ? OVAL[no++ % OVAL.length] : RECT[nr++ % RECT.length];
-    const kind = OVAL.includes(st) ? "oval" : "rect";
-    const r = ((i * 37) % 5 - 2) * 0.35; // inclinaisons légères et différentes, toujours les mêmes
+    /* désordre naturel mais toujours le même : inclinaison, petit décalage, scotch ou punaise */
+    const r = ((i * 47) % 13 - 6) * 1.1, x = ((i * 29) % 9 - 4) * 6, y = ((i * 61) % 11 - 5) * 6;
+    const fix = ["scotch", "punaise"].includes(p.fixation) ? p.fixation : (i % 3 === 1 ? "punaise" : "scotch");
     const src = /^https?:/.test(p.image) ? p.image : media(p.image);
-    const y = ((i * 53) % 5 - 2) * 8; // décalages verticaux légers, comme accrochés à la main
-    return `<figure class="pf ${fm}" style="--r:${r}deg;--y:${y}px;margin:0">
-      <button class="${kind}" style="--cadre:url('uploads/cadres/${st}.webp')" data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
-        ${kind === "rect" && (p.passe_partout ?? i % 2 === 0) ? '<span class="mat"></span>' : ""}<span class="img"><img src="${esc(src)}" alt="${esc(p.legende || "Photographie de Vivien Giraud")}" loading="lazy" decoding="async"></span>
+    return `<figure class="pol" style="--r:${r}deg;--x:${x}px;--y:${y}px">
+      ${fix === "punaise" ? '<span class="pin"></span>' : `<span class="tape" style="--t:${((i * 13) % 7 - 3)}deg"></span>`}
+      <button data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
+        <span class="ph"><img src="${esc(src)}" alt="${esc(p.legende || "Photographie de Vivien Giraud")}" loading="lazy" decoding="async"></span>
+        <span class="hand">${esc(p.legende || "")}</span>
       </button>
-      ${p.legende ? `<figcaption class="cartel"><span>${esc(p.legende)}</span></figcaption>` : ""}
     </figure>`;
   }).join("");
   if (!list.length) $("photos").remove();

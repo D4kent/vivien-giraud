@@ -91,8 +91,8 @@ content:
         type: string
 
       - name: photos
-        label: Photos (mur de cadres)
-        description: Tant que la liste est vide, le site affiche des images provisoires tirées des vidéos.
+        label: Photos (polaroids sur le mur)
+        description: Tant que la liste est vide, le site affiche des images provisoires tirées des vidéos. Les photos sont recadrées en carré, comme un polaroid.
         type: object
         list:
           collapsible:
@@ -101,29 +101,19 @@ content:
         fields:
           - name: image
             label: Photo
-            description: JPG, 2000 px de large maximum, moins de 1 Mo idéalement.
+            description: JPG, 1600 px maximum, moins de 1 Mo idéalement.
             type: image
             required: true
           - name: legende
-            label: Légende (cartel sous le cadre)
+            label: Légende écrite à la main sous la photo
             type: string
-          - name: format
-            label: Format du cadre
-            type: select
-            default: paysage
-            options:
-              values: [paysage, portrait, carre, large]
-          - name: cadre
-            label: Style du cadre
-            description: « auto » alterne les cadres tout seul (ovales pour les photos en portrait).
+          - name: fixation
+            label: Fixation au mur
+            description: « auto » alterne scotch et punaise.
             type: select
             default: auto
             options:
-              values: [auto, baroque-or, rococo-argent, bronze, noyer, laiton, ovale-or, ovale-ebene, ovale-stuc]
-          - name: passe_partout
-            label: Passe-partout crème autour de la photo (cadres rectangulaires)
-            type: boolean
-            default: true
+              values: [auto, scotch, punaise]
 
       - name: bio
         label: Bio
