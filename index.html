@@ -44,17 +44,6 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c
 .bar nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
 .bar a{opacity:.7;transition:opacity .2s}.bar a:hover{opacity:1}
 .brand{font-weight:600;opacity:1!important}
-/* bouton son (visible seulement s'il y a une musique) */
-.sound{display:none;align-items:center;gap:6px;font:inherit;line-height:inherit;color:var(--rec);opacity:.85;padding:0;min-height:0;transition:opacity .2s}
-.sound span{max-width:min(34vw,320px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sound:focus:not(:focus-visible){outline:none}
-.sound:hover{opacity:1}
-.sound.show{display:inline-flex}
-.sound i{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.sound i b{width:2px;background:currentColor;height:30%;transition:height .3s}
-.sound.on i b{animation:eq 1s ease-in-out infinite alternate}
-.sound.on i b:nth-child(2){animation-delay:-.4s}.sound.on i b:nth-child(3){animation-delay:-.7s}
-@keyframes eq{from{height:25%}to{height:100%}}
 
 /* accueil */
 main{position:relative;z-index:2}
@@ -130,6 +119,7 @@ html.slowfade :is(header,footer,.player,.lightbox,main>section:not(.hero),.scree
 
 /* photos : grille serrée bord à bord, façon profil Instagram */
 .photos{background:#000;padding:clamp(40px,6vw,80px) 0 0}
+.photos .wrap{max-width:1480px} /* galerie photo un peu plus étroite que le reste */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px}
 /* dernière rangée incomplète : la ou les dernières photos s'élargissent pour qu'il n'y ait pas de trou */
 .grid button.span2{grid-column:span 2;aspect-ratio:8/5}
@@ -202,9 +192,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   .brand{white-space:nowrap;flex:none}
   .bar nav{flex-wrap:nowrap;gap:clamp(8px,2.6vw,14px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
   .bar nav a{flex:none}
-  /* son : petit bouton rond en bas à droite, pour ne pas surcharger le menu */
-  .sound{position:fixed;right:14px;bottom:14px;z-index:30;width:42px;height:42px;justify-content:center;border-radius:50%;background:#000c;border:1px solid #ffffff33;opacity:1}
-  .sound span{display:none}
   /* zones de toucher plus grandes (doigt) */
   .bar nav a{padding-block:14px}
   .title h1 .dot::after{content:"";position:absolute;inset:-16px;border-radius:50%}
@@ -226,7 +213,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <a href="#palettes" data-c="menu.couleurs">Couleurs</a>
     <a href="#bio" data-c="menu.bio">Bio</a>
     <a href="#contact" data-c="menu.contact">Contact</a>
-    <button class="sound" id="sound" aria-pressed="false" aria-label="Activer le son"><i aria-hidden="true"><b></b><b></b><b></b></i><span id="soundTitle">Son</span></button>
   </nav>
 </div></header>
 
@@ -559,45 +545,6 @@ if (FOND_MP4) {
   v.addEventListener("error", plain);
   setTimeout(() => { if (!v.videoWidth) plain(); }, 4000); // vidéo trop lente ou bloquée : on affiche le texte
   if (v.readyState >= 2) start(); else v.addEventListener("loadeddata", start, { once: true });
-}
-
-/* ---------- 1 bis. Musique de fond (réglée dans l'espace d'édition) ----------
-   Les navigateurs interdisent le son avant un geste du visiteur : la musique démarre au premier clic,
-   toucher ou appui sur une touche, en fondu. Le bouton « Son » du menu la coupe ou la relance ;
-   le choix du visiteur est mémorisé. */
-{
-  const M = C.musique, btn = $("sound");
-  /* sur mobile, le bouton rond sort du menu : sinon le filtre noir et blanc du menu le ramène en haut, sur « Contact » */
-  { const mq = matchMedia("(max-width:700px)"), nav = btn.parentElement;
-    const place = () => mq.matches ? document.body.append(btn) : nav.append(btn);
-    place(); mq.addEventListener("change", place); }
-  if (M?.fichier) {
-    const a = new Audio(media(M.fichier)); a.loop = true; a.preload = "auto";
-    const VOL = Math.min(Math.max((+M.volume || 60) / 100, 0), 1);
-    let wanted = true; try { wanted = localStorage.getItem("vg-son") !== "off"; } catch {}
-    btn.classList.add("show");
-    if (M.titre) { $("soundTitle").textContent = M.titre; btn.title = M.titre; }
-    const ui = () => { const on = !a.paused; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Couper le son" : "Activer le son"); };
-    const fade = (to, ms, done) => { const from = a.volume, t0 = performance.now(); const f = t => { const k = Math.min((t - t0) / ms, 1); a.volume = Math.min(1, Math.max(0, from + (to - from) * k)); k < 1 ? requestAnimationFrame(f) : done?.(); }; requestAnimationFrame(f); };
-    const play = () => { a.volume = 0; a.play().then(() => { fade(VOL, 2000); ui(); }).catch(() => {}); };
-    const stop = () => fade(0, 1500, () => { a.pause(); ui(); }); // coupure en fondu
-    const first = e => {
-      if (e.target.closest?.("#sound")) return; // le bouton gère lui-même
-      ["pointerdown", "keydown", "touchend"].forEach(ev => removeEventListener(ev, first, true));
-      if (wanted && a.paused) play();
-    };
-    ["pointerdown", "keydown", "touchend"].forEach(ev => addEventListener(ev, first, true));
-    /* on essaie aussi de lancer tout de suite : ça marche quand le navigateur l'autorise
-       (visiteur habitué du site, réglage du navigateur…) ; sinon, départ au premier geste */
-    if (wanted) addEventListener("load", () => setTimeout(() => { if (!a.paused) return; a.volume = 0; a.play().then(() => { ["pointerdown", "keydown", "touchend"].forEach(ev => removeEventListener(ev, first, true)); fade(VOL, 2000); ui(); }).catch(() => {}); }, 800), { once: true });
-    btn.addEventListener("click", () => {
-      wanted = a.paused; try { localStorage.setItem("vg-son", wanted ? "on" : "off"); } catch {}
-      wanted ? play() : stop();
-    });
-    /* la musique s'efface quand une vidéo est ouverte en grand, et revient après */
-    new MutationObserver(() => { if (!wanted) return; const open = $("player").classList.contains("open"); open ? stop() : a.paused && play(); }).observe($("player"), { attributes: true, attributeFilter: ["class"] });
-    document.addEventListener("visibilitychange", () => { if (document.hidden) a.pause(); else if (wanted && !$("player").classList.contains("open") && a.currentTime > 0) play(); });
-  }
 }
 
 /* ---------- 2 bis. Le point rouge ----------
