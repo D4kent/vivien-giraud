@@ -80,9 +80,8 @@ main{position:relative;z-index:2}
 .redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;clip-path:circle(0 at 50% 50%)}
 /* noir et blanc : appliqué à tout sauf au nom, pour que le point reste rouge (les lettres sont déjà en noir et blanc) */
 html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){filter:grayscale(1) contrast(1.55) brightness(1.05)}
-/* séquence automatique : passages en douceur vers et depuis le noir et blanc */
+/* passages en douceur vers et depuis le noir et blanc */
 html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 1.2s ease}
-html.slowfade :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){transition:filter 5s ease-in-out}
 .tag{margin:14px 0 0;font-size:clamp(15px,1.4vw,17px);color:#d6d3cd}
 .reel{display:inline-flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -555,8 +554,7 @@ if (FOND_MP4) {
    1er clic : un cercle rouge part du point et couvre l'écran (tout le site teinté de rouge).
    2e clic : le rouge se referme dans le point.
    3e clic : fondu doux vers le noir et blanc contrasté (vidéos ralenties).
-   4e clic (ou Échap) : fondu doux, retour à la normale.
-   + une séquence automatique à l'ouverture (voir plus bas). */
+   4e clic (ou Échap) : fondu doux, retour à la normale. */
 {
   const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
   let step = 0;
@@ -593,32 +591,10 @@ if (FOND_MP4) {
     else { bw(false); step = 0; }
     dot.setAttribute("aria-pressed", step === 1 || step === 3);
   };
-  /* séquence automatique, une seule fois à l'ouverture :
-     1 s → le rouge envahit l'écran ; 2 s → le rouge se rétracte dans le point et tout passe en noir et blanc (ralenti) ;
-     5 s (3 s plus tard) → retour très lent à la couleur. Un clic de l'utilisateur sur le point arrête la séquence. */
-  const timers = [];
-  const stopAuto = () => { timers.forEach(clearTimeout); timers.length = 0; };
-  if (!LIGHT) {
-    const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
-    at(1, () => { if (step === 0) next(); });
-    at(2, () => {
-      if (step !== 1) return;
-      root.classList.add("soft", "bw"); slow(true);
-      washTo(0); // le cercle se rétracte vers le point
-      step = 3; dot.setAttribute("aria-pressed", true);
-    });
-    at(5, () => {
-      if (step !== 3) return;
-      root.classList.add("slowfade"); // retour à la couleur très lent
-      root.classList.remove("bw"); slow(false); step = 0; dot.setAttribute("aria-pressed", false);
-      setTimeout(() => root.classList.remove("soft", "slowfade"), 5200);
-    });
-  }
-  dot.addEventListener("click", () => { stopAuto(); root.classList.remove("soft"); next(); });
-  dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stopAuto(); next(); } });
+  dot.addEventListener("click", next);
+  dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || !step || player.classList.contains("open")) return;
-    stopAuto();
     if (step === 1) { washTo(0); step = 0; dot.setAttribute("aria-pressed", false); }
     else if (step === 2) step = 0;
     else next();
