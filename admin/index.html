@@ -148,9 +148,9 @@ const SCHEMA = [
     S("showreel_debut", "Bande démo de fond — début (secondes)", "number"),
     S("showreel_fin", "Bande démo de fond — fondu au noir à (secondes)", "number"),
   ]},
-  { name: "realisations_titre", label: "Titre au-dessus des vidéos", type: "string", section: "Vidéos" },
-  { name: "apercus_auto", label: "Lire tous les aperçus automatiquement", type: "boolean", section: "Vidéos" },
-  { name: "videos", label: "Vidéos (dans l'ordre d'affichage)", type: "list", section: "Vidéos", summary: "titre", thumb: "extrait", fields: [
+  { name: "realisations_titre", label: "Titre au-dessus des vidéos", type: "string", section: "Réalisations (films)" },
+  { name: "apercus_auto", label: "Lire tous les aperçus automatiquement", type: "boolean", section: "Réalisations (films)" },
+  { name: "videos", label: "Vidéos (dans l'ordre d'affichage)", type: "list", section: "Réalisations (films)", summary: "titre", thumb: "extrait", fields: [
     S("titre", "Titre", "string"),
     S("artiste", "Artiste / client", "string"),
     S("annee", "Année", "string"),
@@ -168,6 +168,14 @@ const SCHEMA = [
     S("credits", "Crédits (facultatif)", "stringlist", { help: "Une ligne par personne, ex. « Son : Prénom Nom ». Uniquement des crédits vérifiés." }),
     S("duree", "Durée (facultatif)", "string", { help: "minutes:secondes, ex. 4:12." }),
     S("date_publication", "Date de mise en ligne sur YouTube (facultatif)", "string", { help: "AAAA-MM-JJ. Permet à Google d'afficher le film dans ses résultats vidéo." }),
+  ]},
+  { name: "prestations_titre", label: "Titre au-dessus des prestations", type: "string", section: "Prestations" },
+  { name: "expertises", label: "Prestations (familles)", type: "list", section: "Prestations", summary: "titre", help: "Chaque famille : titre, description, exemples (films) et bouton de contact. Section masquée si la liste est vide.", fields: [
+    S("titre", "Titre", "string"),
+    S("description", "Description", "text"),
+    S("exemples", "Exemples (films)", "stringlist", { help: "Adresse de fiche du film (ex. alexis-alary), son titre ou son artiste." }),
+    S("lien", "Lien supplémentaire (facultatif)", "string", { help: "Ex. #photos pour descendre aux photographies." }),
+    S("lien_texte", "Texte du lien supplémentaire", "string"),
   ]},
   { name: "reels_titre", label: "Titre au-dessus des formats courts", type: "string", section: "Formats courts" },
   { name: "reels_auto", label: "Lire tous les reels automatiquement", type: "boolean", section: "Formats courts" },
@@ -189,25 +197,17 @@ const SCHEMA = [
     S("image", "Image (photo + nuancier)", "image", { folder: "palettes" }),
     S("legende", "Légende (au survol, facultatif)", "string"),
   ]},
-  { name: "bio", label: "Bio", type: "object", fields: [
-    S("devise", "Phrase en grand à gauche", "text", { help: "Un retour à la ligne ici = un retour à la ligne sur le site." }),
-    S("sous_titre", "Ligne sous la phrase", "string"),
-    S("paragraphes", "Paragraphes de la bio", "textlist", { help: "Le premier est affiché plus grand." }),
-  ]},
-  { name: "prestations_titre", label: "Titre au-dessus des prestations", type: "string", section: "Prestations" },
-  { name: "expertises", label: "Prestations (familles)", type: "list", section: "Prestations", summary: "titre", help: "Chaque famille : titre, description, exemples (films) et bouton de contact. Section masquée si la liste est vide.", fields: [
-    S("titre", "Titre", "string"),
-    S("description", "Description", "text"),
-    S("exemples", "Exemples (films)", "stringlist", { help: "Adresse de fiche du film (ex. alexis-alary), son titre ou son artiste." }),
-    S("lien", "Lien supplémentaire (facultatif)", "string", { help: "Ex. #photos pour descendre aux photographies." }),
-    S("lien_texte", "Texte du lien supplémentaire", "string"),
-  ]},
   { name: "collaborations_titre", label: "Titre au-dessus des collaborations", type: "string", section: "Collaborations" },
   { name: "collaborations", label: "Collaborations", type: "list", section: "Collaborations", summary: "nom", help: "Uniquement des partenaires qui ont confirmé leur accord. Noms en texte, sans logo. Section masquée tant que vide.", fields: [
     S("nom", "Nom", "string"), S("role", "Nature de la collaboration (facultatif)", "string"), S("lien", "Site web (facultatif)", "string"),
   ]},
   { name: "temoignages", label: "Témoignages", type: "list", section: "Collaborations", summary: "auteur", help: "Uniquement des témoignages réels, avec l'accord de leur auteur.", fields: [
     S("texte", "Témoignage", "text"), S("auteur", "Auteur (nom, fonction, structure)", "string"),
+  ]},
+  { name: "bio", label: "À propos", type: "object", fields: [
+    S("devise", "Phrase en grand à gauche", "text", { help: "Un retour à la ligne ici = un retour à la ligne sur le site." }),
+    S("sous_titre", "Ligne sous la phrase", "string"),
+    S("paragraphes", "Paragraphes de la bio", "textlist", { help: "Le premier est affiché plus grand." }),
   ]},
   { name: "contact", label: "Contact", type: "object", fields: [
     S("question", "Petite phrase au-dessus de l'e-mail", "string"),
@@ -329,7 +329,11 @@ function render() {
     const sec = document.createElement("section"); sec.className = "block"; sec.id = "g" + i;
     sec.innerHTML = `<h2>${esc(g.title)}</h2>`;
     for (const f of g.fields) {
-      if (f.type === "object") { DATA[f.name] ??= {}; f.fields.forEach(sf => sec.appendChild(field(sf, DATA[f.name]))); }
+      if (f.type === "object") {
+        DATA[f.name] ??= {};
+        if (f.help) sec.insertAdjacentHTML("beforeend", `<p class="help">${esc(f.help)}</p>`);
+        f.fields.forEach(sf => sec.appendChild(field(sf, DATA[f.name])));
+      }
       else sec.appendChild(field(f, DATA));
     }
     form.appendChild(sec);
