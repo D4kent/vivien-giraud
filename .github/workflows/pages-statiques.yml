@@ -1,0 +1,28 @@
+# Régénère les fiches des films, les mentions légales, le sitemap et la liste des films de l'accueil
+# à chaque modification du contenu (depuis Pages CMS, /admin/ ou un commit), puis les enregistre dans le dépôt.
+# GitHub Pages publie ensuite le site comme d'habitude. Script : tools/build.py (Python, sans dépendance).
+name: Pages statiques
+on:
+  push:
+    branches: [main]
+    paths: ["content/site.json", "tools/build.py", "index.html"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pages-statiques
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Générer les pages
+        run: python3 tools/build.py
+      - name: Enregistrer s'il y a des changements
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à changer."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Pages statiques régénérées"
+          git pull --rebase origin main
+          git push

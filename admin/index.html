@@ -130,20 +130,21 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 
 /* ---------- Ce qui est modifiable (même structure que le CMS) ---------- */
 const S = (name, label, type, extra = {}) => ({ name, label, type, ...extra });
-const SECTIONS = { realisations: "Vidéos (réalisations)", reels: "Reels Instagram", photos: "Photos", couleurs: "Palettes de couleurs", bio: "Bio et contact" };
+const SECTIONS = { realisations: "Réalisations (films)", prestations: "Prestations", reels: "Formats courts (reels)", photos: "Photos", couleurs: "Palettes de couleurs", collaborations: "Collaborations et témoignages", bio: "À propos et contact" };
 const SCHEMA = [
   { name: "ordre_sections", label: "Ordre des sections sous la bannière", type: "order", section: "Ordre des sections", help: "Utilise ↑ ↓ pour changer l'ordre. Le menu du haut suit le même ordre." },
   { name: "accueil", label: "Accueil (bannière)", type: "object", fields: [
     S("lieu", "Bande du haut, à gauche", "string"),
     S("disciplines", "Bande du haut, à droite", "string"),
     S("nom", "Nom en grand", "string", { help: "La vidéo du titre passe dans ces lettres." }),
+    S("auteur", "Nom et métier pour Google et les lecteurs d'écran", "string", { help: "Invisible à l'écran, placé devant le nom en grand dans le titre principal (H1)." }),
     S("accroche", "Phrase sous le nom", "string"),
     S("metier", "Bande du bas, à gauche", "string"),
     S("video_titre", "Vidéo dans les lettres du nom", "video", { help: "MP4 court (10 à 30 s), sans le son, moins de 5 Mo." }),
     S("showreel", "Bande démo (lien YouTube)", "string"),
     S("bouton_showreel", "Texte du bouton de la bande démo", "string"),
     S("showreel_mp4", "Bande démo en fichier MP4 (facultatif)", "video", { help: "Remplace la version YouTube (fond de bannière et bouton). Moins de 50 Mo." }),
-    S("showreel_fond", "Bande démo légère pour le fond (facultatif)", "video", { help: "Version allégée (sans son, ~3 Mo) jouée en fond de bannière. Si vide, le MP4 ci-dessus est utilisé." }),
+    S("showreel_affiche", "Affiche de la bande démo (image fixe)", "image", { help: "Affichée tout de suite en attendant la vidéo, et seule image quand les animations sont en pause. Idéalement la première image de la bande démo, 1600 px de large." }),
     S("showreel_debut", "Bande démo de fond — début (secondes)", "number"),
     S("showreel_fin", "Bande démo de fond — fondu au noir à (secondes)", "number"),
   ]},
@@ -156,18 +157,32 @@ const SCHEMA = [
     S("lien", "Lien YouTube", "string", { help: "Partager → Copier le lien, sur YouTube." }),
     S("extrait", "Extrait pour l'aperçu", "video", { help: "MP4 de 10 à 20 s, sans le son, moins de 3 Mo." }),
     S("apercu_debut", "Aperçu YouTube — début (secondes), si pas d'extrait", "number"),
+    S("slug", "Adresse de la fiche (films/…/)", "string", { help: "En minuscules, sans accent ni espace (ex. alexis-alary). Ne plus la changer une fois en ligne. Si vide : calculée depuis le titre." }),
+    S("publie", "Publié", "boolean", { help: "Décoché : le film disparaît du site sans être supprimé ici." }),
+    S("affiche", "Affiche (facultatif)", "image", { help: "Image 16:9 (1280 × 720 px). Si vide : la miniature YouTube." }),
+    S("alt", "Description de l'affiche (facultatif)", "string", { help: "Ce qu'on voit sur l'image, en une phrase (malvoyants, Google)." }),
+    S("resume", "Résumé (facultatif)", "text", { help: "Deux ou trois phrases, affichées sous la vidéo." }),
+    S("contexte", "Contexte (facultatif)", "string", { help: "Ex. « Commande du festival » ou « Projet personnel »." }),
+    S("client", "Client (facultatif, s'il est d'accord pour être cité)", "string"),
+    S("role", "Rôle de Vivien (facultatif)", "string", { help: "Ex. « Réalisation, cadrage, montage, étalonnage »." }),
+    S("credits", "Crédits (facultatif)", "stringlist", { help: "Une ligne par personne, ex. « Son : Prénom Nom ». Uniquement des crédits vérifiés." }),
+    S("duree", "Durée (facultatif)", "string", { help: "minutes:secondes, ex. 4:12." }),
+    S("date_publication", "Date de mise en ligne sur YouTube (facultatif)", "string", { help: "AAAA-MM-JJ. Permet à Google d'afficher le film dans ses résultats vidéo." }),
   ]},
-  { name: "reels_titre", label: "Titre au-dessus des reels", type: "string", section: "Reels Instagram" },
-  { name: "reels_auto", label: "Lire tous les reels automatiquement", type: "boolean", section: "Reels Instagram" },
-  { name: "reels", label: "Reels (grille de 3 par rangée)", type: "list", section: "Reels Instagram", summary: "titre", thumb: "video", help: "Vidéos au format 4:3 (paysage) en MP4, 1440 × 1080 px maximum, moins de 15 Mo. Un autre format est recadré au centre. La section est masquée tant qu'il n'y a aucun reel.", fields: [
+  { name: "reels_titre", label: "Titre au-dessus des formats courts", type: "string", section: "Formats courts" },
+  { name: "reels_auto", label: "Lire tous les reels automatiquement", type: "boolean", section: "Formats courts" },
+  { name: "reels", label: "Reels (grille de 3 par rangée)", type: "list", section: "Formats courts", summary: "titre", thumb: "video", help: "Vidéos au format 4:3 (paysage) en MP4, 1440 × 1080 px maximum, moins de 15 Mo. Un autre format est recadré au centre. La section est masquée tant qu'il n'y a aucun reel.", fields: [
     S("video", "Vidéo (MP4 en 4:3)", "video", { folder: "reels" }),
     S("titre", "Titre (au survol, facultatif)", "string"),
     S("lien", "Lien du reel sur Instagram (facultatif)", "string"),
+    S("affiche", "Affiche (image fixe, facultatif)", "image", { folder: "reels/affiches", help: "Première image du reel (720 px de large). Elle s'affiche tout de suite ; la vidéo se charge à l'approche de l'écran." }),
   ]},
   { name: "photos_titre", label: "Titre au-dessus des photos", type: "string", section: "Photos" },
   { name: "photos", label: "Photos (grille)", type: "list", section: "Photos", summary: "legende", thumb: "image", help: "Format idéal 800 × 1000 px. Si la dernière rangée est incomplète, la dernière photo s'élargit.", fields: [
     S("image", "Photo", "image", { folder: "photos" }),
     S("legende", "Légende (au survol, facultatif)", "string"),
+    S("cadrage", "Cadrage dans la grille", "select", { options: ["centre", "haut", "bas", "gauche", "droite"], help: "La grille recadre en 4:5 : la partie à garder visible. La photo entière s'affiche au clic." }),
+    S("alt", "Description de la photo (facultatif)", "string", { help: "Ce qu'on voit sur l'image (malvoyants, Google). Si vide : la légende." }),
   ]},
   { name: "palettes_titre", label: "Titre au-dessus des palettes", type: "string", section: "Couleurs" },
   { name: "palettes", label: "Palettes de couleurs", type: "list", section: "Couleurs", summary: "legende", thumb: "image", help: "Cartes au format 488 × 777 px.", fields: [
@@ -180,21 +195,43 @@ const SCHEMA = [
     S("paragraphes", "Paragraphes de la bio", "textlist", { help: "Le premier est affiché plus grand." }),
   ]},
   { name: "prestations_titre", label: "Titre au-dessus des prestations", type: "string", section: "Prestations" },
-  { name: "prestations", label: "Prestations", type: "stringlist", section: "Prestations" },
+  { name: "expertises", label: "Prestations (familles)", type: "list", section: "Prestations", summary: "titre", help: "Chaque famille : titre, description, exemples (films) et bouton de contact. Section masquée si la liste est vide.", fields: [
+    S("titre", "Titre", "string"),
+    S("description", "Description", "text"),
+    S("exemples", "Exemples (films)", "stringlist", { help: "Adresse de fiche du film (ex. alexis-alary), son titre ou son artiste." }),
+    S("lien", "Lien supplémentaire (facultatif)", "string", { help: "Ex. #photos pour descendre aux photographies." }),
+    S("lien_texte", "Texte du lien supplémentaire", "string"),
+  ]},
+  { name: "collaborations_titre", label: "Titre au-dessus des collaborations", type: "string", section: "Collaborations" },
+  { name: "collaborations", label: "Collaborations", type: "list", section: "Collaborations", summary: "nom", help: "Uniquement des partenaires qui ont confirmé leur accord. Noms en texte, sans logo. Section masquée tant que vide.", fields: [
+    S("nom", "Nom", "string"), S("role", "Nature de la collaboration (facultatif)", "string"), S("lien", "Site web (facultatif)", "string"),
+  ]},
+  { name: "temoignages", label: "Témoignages", type: "list", section: "Collaborations", summary: "auteur", help: "Uniquement des témoignages réels, avec l'accord de leur auteur.", fields: [
+    S("texte", "Témoignage", "text"), S("auteur", "Auteur (nom, fonction, structure)", "string"),
+  ]},
   { name: "contact", label: "Contact", type: "object", fields: [
     S("question", "Petite phrase au-dessus de l'e-mail", "string"),
+    S("cta", "Texte des boutons de contact", "string", { help: "Ex. « Parlons de votre projet ». Ouvre un e-mail vers l'adresse ci-dessous." }),
     S("email", "E-mail", "string"),
     S("youtube", "Lien YouTube (vide = masqué)", "string"),
     S("instagram", "Lien Instagram (vide = masqué)", "string"),
     S("vimeo", "Lien Vimeo (vide = masqué)", "string"),
   ]},
   { name: "menu", label: "Menu du haut", type: "object", fields: [
-    S("realisations", "Lien vers les vidéos", "string"), S("photos", "Lien vers les photos", "string"),
-    S("couleurs", "Lien vers les palettes", "string"), S("bio", "Lien vers la bio", "string"), S("contact", "Lien vers le contact", "string"),
+    S("realisations", "Lien vers les réalisations", "string"), S("prestations", "Lien vers les prestations", "string"),
+    S("bio", "Lien vers « À propos »", "string"), S("contact", "Lien vers le contact", "string"),
   ]},
   { name: "pied_de_page", label: "Pied de page", type: "object", fields: [S("gauche", "Texte à gauche", "string"), S("droite", "Texte à droite", "string")] },
   { name: "seo", label: "Référencement Google", type: "object", fields: [
     S("titre", "Titre (environ 60 caractères)", "string"), S("description", "Description (environ 155 caractères)", "text"),
+    S("url", "Adresse du site", "string", { help: "Avec / à la fin. À changer seulement en cas de nouveau nom de domaine." }),
+  ]},
+  { name: "mentions", label: "Mentions légales", type: "object", help: "La page et son lien n'apparaissent qu'une fois « Publier » coché ET nom, statut, adresse, directeur de publication et hébergeur remplis. Ne rien inventer.", fields: [
+    S("publier", "Publier la page Mentions légales", "boolean", { def: false }),
+    S("nom", "Nom de l'éditeur", "string"), S("statut", "Statut", "string", { help: "Ex. « Entrepreneur individuel (micro-entreprise) »." }),
+    S("siret", "Numéro SIRET (si immatriculé)", "string"), S("adresse", "Adresse professionnelle", "string"),
+    S("telephone", "Téléphone (facultatif)", "string"), S("directeur_publication", "Directeur de la publication", "string"),
+    S("hebergeur", "Hébergeur (nom, adresse, site)", "string"),
   ]},
 ];
 
@@ -316,8 +353,13 @@ function field(f, obj) {
       t.addEventListener("input", () => set(t.value)); box.appendChild(t); break;
     }
     case "boolean": {
-      box.innerHTML = `<label class="check"><input type="checkbox" id="${id}" ${obj[f.name] !== false ? "checked" : ""}> ${esc(f.label)}</label>`;
+      box.innerHTML = `<label class="check"><input type="checkbox" id="${id}" ${(obj[f.name] ?? f.def ?? true) ? "checked" : ""}> ${esc(f.label)}</label>${f.help ? `<p class="help">${esc(f.help)}</p>` : ""}`;
       box.querySelector("input").addEventListener("change", e => set(e.target.checked)); break;
+    }
+    case "select": {
+      const sl = document.createElement("select"); sl.id = id;
+      sl.innerHTML = f.options.map(o => `<option${(obj[f.name] || f.options[0]) === o ? " selected" : ""}>${esc(o)}</option>`).join("");
+      sl.addEventListener("change", () => set(sl.value)); box.appendChild(sl); break;
     }
     case "image": case "video": case "audio": box.appendChild(mediaInput(f, obj)); break;
     case "stringlist": case "textlist": box.appendChild(simpleList(f, obj)); break;
@@ -417,7 +459,7 @@ function objList(f, obj) {
       wrap.appendChild(item);
     });
     const add = document.createElement("button"); add.type = "button"; add.className = "add"; add.textContent = "+ Ajouter";
-    add.addEventListener("click", () => { arr.push(Object.fromEntries(f.fields.map(x => [x.name, x.type === "number" ? "" : ""]))); touch(); draw(arr.length - 1); });
+    add.addEventListener("click", () => { arr.push(Object.fromEntries(f.fields.map(x => [x.name, /list$/.test(x.type) ? [] : x.type === "boolean" ? (x.def ?? true) : ""]))); touch(); draw(arr.length - 1); });
     wrap.appendChild(add);
   };
   draw(); return wrap;

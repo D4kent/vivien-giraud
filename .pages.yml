@@ -20,11 +20,13 @@ content:
         list: true
         options:
           values:
-            - { value: realisations, label: 'Vidéos (réalisations)' }
-            - { value: reels, label: 'Reels Instagram' }
+            - { value: realisations, label: 'Réalisations (films)' }
+            - { value: prestations, label: 'Prestations' }
+            - { value: reels, label: 'Formats courts (reels)' }
             - { value: photos, label: 'Photos' }
             - { value: couleurs, label: 'Palettes de couleurs' }
-            - { value: bio, label: 'Bio et contact' }
+            - { value: collaborations, label: 'Collaborations et témoignages' }
+            - { value: bio, label: 'À propos et contact' }
 
       - name: accueil
         label: 'Accueil (bannière)'
@@ -41,6 +43,10 @@ content:
             description: 'La vidéo du titre passe dans ces lettres.'
             type: string
             required: true
+          - name: auteur
+            label: 'Nom et métier pour Google et les lecteurs d''écran'
+            description: 'Invisible à l''écran : placé devant le nom en grand dans le titre principal de la page (H1). Ex. « Vivien Giraud, réalisateur, vidéaste et photographe à Bordeaux ».'
+            type: string
           - name: accroche
             label: 'Phrase sous le nom'
             type: string
@@ -62,10 +68,10 @@ content:
             label: 'Bande démo en fichier MP4 (facultatif)'
             description: 'Si un MP4 est mis ici, il remplace la bande démo YouTube : en fond de bannière (sans le son) et dans le bouton. Idéalement 1920 px de large, moins de 50 Mo.'
             type: file
-          - name: showreel_fond
-            label: 'Bande démo légère pour le fond (facultatif)'
-            description: 'Version allégée (720p, sans son, environ 3 Mo) jouée en fond de bannière pour un chargement rapide. Si vide, le MP4 ci-dessus est utilisé.'
-            type: file
+          - name: showreel_affiche
+            label: 'Affiche de la bande démo (image fixe)'
+            description: 'Image affichée tout de suite en attendant la vidéo, et seule image quand les animations sont en pause. Idéalement la première image de la bande démo (au moment du « début » ci-dessous), 1600 px de large, en WebP ou JPG.'
+            type: image
           - name: showreel_debut
             label: 'Bande démo de fond — début (secondes)'
             type: number
@@ -115,9 +121,54 @@ content:
             label: 'Extrait vidéo pour l''aperçu au survol (facultatif)'
             description: 'MP4 de 5 à 10 s, sans le son, moins de 3 Mo. S''il y en a un, il remplace l''aperçu YouTube et démarre instantanément.'
             type: file
+          - name: slug
+            label: 'Adresse de la fiche (films/…/)'
+            description: 'En minuscules, sans accent ni espace (ex. alexis-alary). Ne plus la changer une fois le site en ligne : les liens partagés et Google l''utilisent. Si vide : calculée depuis le titre.'
+            type: string
+          - name: publie
+            label: 'Publié'
+            description: 'Décoché : le film disparaît du site et sa fiche est retirée, sans être supprimé ici.'
+            type: boolean
+            default: true
+          - name: affiche
+            label: 'Affiche (facultatif)'
+            description: 'Image 16:9 (1280 × 720 px). Si vide : la miniature YouTube.'
+            type: image
+          - name: alt
+            label: 'Description de l''affiche (facultatif)'
+            description: 'Pour les malvoyants et Google : ce qu''on voit sur l''image, en une phrase.'
+            type: string
+          - name: resume
+            label: 'Résumé (facultatif)'
+            description: 'Deux ou trois phrases. Affiché sous la vidéo et utilisé par Google.'
+            type: text
+          - name: contexte
+            label: 'Contexte (facultatif)'
+            description: 'Ex. « Commande du festival » ou « Projet personnel ».'
+            type: string
+          - name: client
+            label: 'Client (facultatif, seulement s''il est d''accord pour être cité)'
+            type: string
+          - name: role
+            label: 'Rôle de Vivien (facultatif)'
+            description: 'Ex. « Réalisation, cadrage, montage, étalonnage ».'
+            type: string
+          - name: credits
+            label: 'Crédits (facultatif)'
+            description: 'Une ligne par personne, ex. « Son : Prénom Nom ». Uniquement des crédits vérifiés.'
+            type: string
+            list: true
+          - name: duree
+            label: 'Durée (facultatif)'
+            description: 'Au format minutes:secondes, ex. 4:12.'
+            type: string
+          - name: date_publication
+            label: 'Date de mise en ligne sur YouTube (facultatif)'
+            description: 'Format AAAA-MM-JJ. Permet à Google d''afficher le film dans ses résultats vidéo.'
+            type: string
 
       - name: reels_titre
-        label: 'Titre au-dessus des reels Instagram'
+        label: 'Titre au-dessus des formats courts (reels)'
         type: string
 
       - name: reels_auto
@@ -139,6 +190,10 @@ content:
             label: 'Vidéo (MP4 en 4:3)'
             type: file
             required: true
+          - name: affiche
+            label: 'Affiche (image fixe, facultatif)'
+            description: 'Première image du reel en WebP ou JPG (720 px de large). Elle s''affiche tout de suite ; la vidéo ne se charge qu''à l''approche de l''écran.'
+            type: image
           - name: titre
             label: 'Titre (au survol, facultatif)'
             type: string
@@ -166,6 +221,16 @@ content:
             required: true
           - name: legende
             label: 'Légende (s''affiche au survol, facultatif)'
+            type: string
+          - name: cadrage
+            label: 'Cadrage dans la grille'
+            description: 'La grille recadre les photos en 4:5 ; choisis la partie à garder visible. La photo entière s''affiche toujours en grand au clic.'
+            type: select
+            options:
+              values: [centre, haut, bas, gauche, droite]
+          - name: alt
+            label: 'Description de la photo (facultatif)'
+            description: 'Pour les malvoyants et Google : ce qu''on voit sur l''image. Si vide : la légende.'
             type: string
 
       - name: palettes_titre
@@ -210,10 +275,76 @@ content:
         label: 'Titre au-dessus des prestations'
         type: string
 
-      - name: prestations
-        label: 'Prestations'
+      - name: expertises
+        label: 'Prestations (familles)'
+        description: 'Chaque famille : un titre, une courte description, des exemples (les films correspondants) et un bouton de contact. La section est masquée si la liste est vide.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {titre}'
+        fields:
+          - name: titre
+            label: 'Titre'
+            type: string
+            required: true
+          - name: description
+            label: 'Description'
+            type: text
+          - name: exemples
+            label: 'Exemples (films)'
+            description: 'L''adresse de fiche du film (ex. alexis-alary), son titre ou son artiste. Un nom qui ne correspond à aucun film est ignoré.'
+            type: string
+            list: true
+          - name: lien
+            label: 'Lien supplémentaire (facultatif)'
+            description: 'Ex. #photos pour descendre aux photographies.'
+            type: string
+          - name: lien_texte
+            label: 'Texte du lien supplémentaire'
+            type: string
+
+      - name: collaborations_titre
+        label: 'Titre au-dessus des collaborations'
         type: string
-        list: true
+
+      - name: collaborations
+        label: 'Collaborations'
+        description: 'Uniquement des partenaires qui ont confirmé leur accord pour être cités. Noms en texte, sans logo. Section masquée tant que la liste (et celle des témoignages) est vide.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {nom}'
+        fields:
+          - name: nom
+            label: 'Nom'
+            type: string
+            required: true
+          - name: role
+            label: 'Nature de la collaboration (facultatif)'
+            description: 'Ex. « Aftermovie 2024 ».'
+            type: string
+          - name: lien
+            label: 'Site web (facultatif)'
+            type: string
+
+      - name: temoignages
+        label: 'Témoignages'
+        description: 'Uniquement des témoignages réels, avec l''accord de leur auteur.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {auteur}'
+        fields:
+          - name: texte
+            label: 'Témoignage'
+            type: text
+            required: true
+          - name: auteur
+            label: 'Auteur (nom, fonction, structure)'
+            type: string
 
       - name: contact
         label: 'Contact'
@@ -221,6 +352,10 @@ content:
         fields:
           - name: question
             label: 'Petite phrase au-dessus de l''e-mail'
+            type: string
+          - name: cta
+            label: 'Texte des boutons de contact'
+            description: 'Ex. « Parlons de votre projet ». Le bouton ouvre un e-mail vers l''adresse ci-dessous.'
             type: string
           - name: email
             label: 'E-mail'
@@ -240,16 +375,13 @@ content:
         type: object
         fields:
           - name: realisations
-            label: 'Lien vers les vidéos'
+            label: 'Lien vers les réalisations'
             type: string
-          - name: photos
-            label: 'Lien vers les photos'
-            type: string
-          - name: couleurs
-            label: 'Lien vers les palettes'
+          - name: prestations
+            label: 'Lien vers les prestations'
             type: string
           - name: bio
-            label: 'Lien vers la bio'
+            label: 'Lien vers « À propos »'
             type: string
           - name: contact
             label: 'Lien vers le contact'
@@ -277,3 +409,39 @@ content:
           - name: description
             label: 'Description (environ 155 caractères)'
             type: text
+          - name: url
+            label: 'Adresse du site'
+            description: 'Adresse complète avec / à la fin. À changer uniquement en cas de nouveau nom de domaine (ex. https://viviengiraud.fr/).'
+            type: string
+
+      - name: mentions
+        label: 'Mentions légales'
+        description: 'Obligatoires pour un site professionnel. La page et son lien en bas du site n''apparaissent qu''une fois « Publier » coché ET les champs nom, statut, adresse, directeur de publication et hébergeur remplis. Ne rien inventer : laisser vide ce qui n''est pas connu.'
+        type: object
+        fields:
+          - name: publier
+            label: 'Publier la page Mentions légales'
+            type: boolean
+          - name: nom
+            label: 'Nom de l''éditeur (personne ou entreprise)'
+            type: string
+          - name: statut
+            label: 'Statut'
+            description: 'Ex. « Entrepreneur individuel (micro-entreprise) ».'
+            type: string
+          - name: siret
+            label: 'Numéro SIRET (si immatriculé)'
+            type: string
+          - name: adresse
+            label: 'Adresse professionnelle'
+            description: 'Une domiciliation est possible.'
+            type: string
+          - name: telephone
+            label: 'Téléphone (facultatif)'
+            type: string
+          - name: directeur_publication
+            label: 'Directeur de la publication'
+            type: string
+          - name: hebergeur
+            label: 'Hébergeur (nom, adresse, site)'
+            type: string

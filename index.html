@@ -16,20 +16,23 @@
 <meta property="og:image" content="https://i.ytimg.com/vi/sp44OPKsthw/maxresdefault.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://d4kent.github.io/vivien-giraud/#vivien","name":"Vivien Giraud","jobTitle":"Réalisateur, vidéaste et photographe","url":"https://d4kent.github.io/vivien-giraud/","email":"mailto:viviengiraudbdx@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bordeaux","addressRegion":"Nouvelle-Aquitaine","addressCountry":"FR"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Université Bordeaux Montaigne"},{"@type":"EducationalOrganization","name":"Beaux-Arts de Bordeaux"}],"knowsAbout":["Réalisation","Film documentaire","Film d’entreprise","Aftermovie","Vidéo événementielle","Photographie","Direction artistique","Étalonnage","Montage"],"sameAs":["https://www.youtube.com/@viviengiraud","https://www.instagram.com/vivien_giraud/","https://vimeo.com/viviengiraud"]},{"@type":"ProfessionalService","name":"Vivien Giraud — Production audiovisuelle à Bordeaux","url":"https://d4kent.github.io/vivien-giraud/","email":"viviengiraudbdx@gmail.com","founder":{"@id":"https://d4kent.github.io/vivien-giraud/#vivien"},"description":"Réalisateur, vidéaste et photographe à Bordeaux. Films documentaires, vidéos de marque, aftermovies, reportages et direction artistique. France entière.","address":{"@type":"PostalAddress","addressLocality":"Bordeaux","addressRegion":"Nouvelle-Aquitaine","addressCountry":"FR"},"areaServed":["Bordeaux","Gironde","Nouvelle-Aquitaine","France"],"serviceType":["Production audiovisuelle","Film documentaire","Film d’entreprise","Vidéo de marque","Aftermovie","Captation événementielle","Reportage photo","Direction artistique"]}]}</script>
-<script>/* à l'ouverture, toujours en haut de la page (pas de retour à l'ancienne position ni d'ancre #…) */
+<script>/* à l'ouverture, toujours en haut de la page : pas de retour à l'ancienne position.
+   Exception : un lien venant du site lui-même (ex. « ← Réalisations » depuis une fiche film) garde son ancre #… */
 history.scrollRestoration = "manual";
-if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-scrollTo(0, 0);</script>
+if (location.hash && !document.referrer.startsWith(location.origin)) history.replaceState(null, "", location.pathname + location.search);
+if (!location.hash) scrollTo(0, 0);</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap"></noscript>
+<!-- polices hébergées avec le site (plus rapide, et aucune requête vers Google) -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-tight-400.woff2" crossorigin>
 <style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(fonts/anton-400.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:300;font-display:swap;src:url(fonts/inter-tight-300.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-400.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-500.woff2) format("woff2")}
 /* Site de Vivien Giraud — noir, sobre, cinéma.
    Accueil « cinémascope » : deux bandes noires, la bande démo au milieu, le nom rempli par une vidéo. */
 :root{color-scheme:dark;--bg:#000;--ink:#f2f0ec;--dim:#8a8781;--rec:#ff3b2f;--gut:max(3vw,16px);--max:1760px}
@@ -38,7 +41,9 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* texte lu par les lecteurs d'écran et Google, invisible à l'écran */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -58,6 +63,10 @@ main{position:relative;z-index:2}
 .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .screen video.on{opacity:1}
 .frame video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+/* affiche fixe (première image de la bande démo) : visible tout de suite, seule image si les animations sont en pause ;
+   elle s'efface une fois la vidéo lancée, et les boucles repassent ensuite par le noir */
+.screen::before{content:"";position:absolute;inset:0;background:#000 var(--affiche,url(uploads/bande-demo-affiche.webp)) center/cover no-repeat;transition:opacity 1.2s ease}
+.screen.started::before{opacity:0}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0004 35%,#0006 60%,#000e)}
 .scope{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
 .band{background:#000;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
@@ -87,14 +96,24 @@ html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.b
 .reel .tri{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
 .reel .tri svg{margin-left:3px} /* centrage optique : un triangle paraît décalé à gauche s'il est centré mathématiquement */
 .reel:hover .tri{background:var(--ink);color:#000}
+.actions{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+/* appel au contact : sobre, souligné en rouge, ne concurrence pas les films */
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--rec);transition:color .2s}
+.cta::after{content:"→";color:var(--rec);transition:transform .2s}
+.cta:hover::after{transform:translateX(4px)}
+/* bouton pause des animations (vidéos de fond, néon, reels) */
+.fx{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);transition:color .2s}
+.fx:hover{color:var(--ink)}
+.fx i{display:inline-block;width:9px;height:10px;border-inline:3px solid currentColor}
+html.paused .fx i{border:0;width:0;height:0;border-left:9px solid currentColor;border-block:5px solid transparent}
 
 /* réalisations */
 .sec{margin:0 0 24px;font-size:13px;font-weight:400;color:var(--dim)}
-.works .sec,.reels .sec,.photos .sec,.palettes .sec{color:var(--rec)} /* titres des trois galeries en rouge */
+.works .sec,.reels .sec,.photos .sec,.palettes .sec,.experts .sec,.collab .sec{color:var(--rec)} /* titres des sections en rouge */
 .works{position:relative;background:#000;padding:clamp(32px,4vw,56px) 0 clamp(64px,10vw,140px)}
 .works .wrap{position:relative}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
-.list button{display:block;width:100%;text-align:left;cursor:default}
+.list a{display:block;width:100%;text-align:left;cursor:pointer}
 .thumb{display:block;aspect-ratio:16/9;overflow:hidden;position:relative;background:#000}
 /* aperçu : pas de zoom ; la miniature passe au noir très vite, puis la vidéo apparaît du noir */
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent;transition:opacity .18s ease}
@@ -113,7 +132,7 @@ html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.b
 .reels{background:#000;padding:clamp(40px,6vw,80px) 0 0}
 .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px}
 .reel-card{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#111;cursor:zoom-in}
-.reel-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-card video,.reel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel-card .lg{position:absolute;inset:auto 0 0;padding:36px 12px 12px;font-size:13px;text-align:left;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
 .reel-card:hover .lg,.reel-card:focus-visible .lg{opacity:1}
 @media(max-width:600px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -128,7 +147,7 @@ html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.b
 .grid button.span2{grid-column:span 2;aspect-ratio:8/5}
 .grid button.span3{grid-column:span 3;aspect-ratio:12/5}
 .grid button{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#000;cursor:zoom-in}
-.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
+.grid img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block;transition:transform .6s ease,opacity .3s}
 .grid button:hover img,.grid button:focus-visible img{transform:scale(1.04)}
 .grid .lg{position:absolute;inset:auto 0 0;padding:28px 12px 10px;font-size:13px;text-align:left;background:linear-gradient(#0000,#000b);opacity:0;transition:opacity .3s}
 .grid button:hover .lg,.grid button:focus-visible .lg{opacity:1}
@@ -146,7 +165,26 @@ html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.b
 .lightbox.open{display:grid;animation:fade .3s ease}
 .lightbox img{max-width:100%;max-height:calc(100svh - 120px);object-fit:contain}
 .lightbox p{margin:14px 0 0;color:var(--dim);font-size:14px;text-align:center}
+.lightbox .close{z-index:1}
 @media(max-width:700px){.wall{font-size:2.8vw}}
+
+/* prestations : quatre familles, avec exemples et contact */
+.experts{background:#000;padding:clamp(48px,7vw,96px) 0 0}
+.fam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px clamp(24px,3vw,48px)}
+.fam li{border-top:1px solid #2a2a2a;padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.fam h3{margin:0;font:400 clamp(24px,2.2vw,30px)/1.05 Anton,"Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.fam p{margin:0;color:#c9c6c0;font-size:15px;line-height:1.6}
+.fam .ex{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.fam .ex a{color:var(--ink);opacity:.75;transition:opacity .2s}.fam .ex a:hover{opacity:1}
+.fam .ex span{color:var(--dim)}
+.fam .cta{align-self:flex-start;margin-top:auto}
+/* collaborations : noms en typographie, sans logos */
+.collab{background:#000;padding:clamp(48px,7vw,96px) 0 0}
+.names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 40px;font:300 clamp(22px,2.4vw,32px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.names small{display:block;font-size:13px;color:var(--dim);letter-spacing:0}
+.quotes{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.quotes blockquote{margin:0;font-size:17px;line-height:1.6;color:#d6d3cd}
+.quotes cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--dim)}
 
 /* bio + contact */
 .infos{background:#000;padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,112px)}
@@ -163,12 +201,14 @@ html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.b
 .contact h2{margin:0;font-size:14px;font-weight:400;color:var(--dim)}
 .mail{display:inline-block;margin:10px 0 18px;font:300 clamp(20px,2.2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .2s}
 .mail:hover{color:#fff}
+.contact .cta{display:flex;width:max-content;margin-bottom:18px}
 .links{display:flex;gap:28px;flex-wrap:wrap;font-size:15px}
 .links a{min-height:44px;display:inline-flex;align-items:center;color:var(--rec);transition:color .2s}
 .links a:hover{color:#fff}
 .side .links{margin-top:10px}
 footer{position:relative;z-index:2;background:#000}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px;color:var(--dim);font-size:13px}
+footer a{text-decoration:underline;text-underline-offset:3px}
 
 /* lecteur plein écran */
 .player{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column;justify-content:center;padding:var(--gut)}
@@ -180,7 +220,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .frame{position:relative;aspect-ratio:16/9;background:#0b0b0b;overflow:hidden}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .frame .poster{position:absolute;inset:0;display:grid;place-items:center;background-size:cover;background-position:center}
-.frame .poster a{display:inline-flex;gap:12px;padding:14px 22px;border:1px solid var(--ink);border-radius:40px;background:#0009}
+.frame .poster a,.frame .poster button{display:inline-flex;gap:12px;align-items:center;min-height:44px;padding:12px 22px;border:1px solid var(--ink);border-radius:40px;background:#000b;font-size:14px}
+/* consentement YouTube : la vidéo ne se charge qu'après accord */
+.consent{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:min(92%,520px);padding:22px;text-align:center;background:#000d;font-size:14px;line-height:1.5;color:#d6d3cd}
+.consent div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cap .more{flex-basis:100%;display:grid;gap:6px;color:#c9c6c0;font-size:14px;line-height:1.55;max-width:80ch}
+.cap .more[hidden]{display:none}.cap .more p{margin:0}.cap .more b{font-weight:500;color:var(--dim)}
 .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
 .cap .t{font-size:clamp(18px,2.2vw,24px)}
 .close{position:absolute;top:12px;right:var(--gut);height:44px;font-size:14px;color:var(--dim)}
@@ -212,9 +257,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <a class="brand" href="#top">Vivien Giraud</a>
   <nav aria-label="Navigation">
     <a href="#works" data-c="menu.realisations">Réalisations</a>
-    <a href="#photos" data-c="menu.photos">Photos</a>
-    <a href="#palettes" data-c="menu.couleurs">Couleurs</a>
-    <a href="#bio" data-c="menu.bio">Bio</a>
+    <a href="#prestations" data-c="menu.prestations">Prestations</a>
+    <a href="#bio" data-c="menu.bio">À propos</a>
     <a href="#contact" data-c="menu.contact">Contact</a>
   </nav>
 </div></header>
@@ -223,26 +267,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <section class="hero">
     <div class="screen" id="screen" aria-hidden="true"></div>
     <div class="scope">
-      <div class="band top"><p data-c="accueil.lieu">Bordeaux — France</p><p data-c="accueil.disciplines">Film. Photography. Visual direction.</p></div>
+      <div class="band top"><p data-c="accueil.lieu">Bordeaux — France</p><p data-c="accueil.disciplines">Film. Photography. Visual direction.</p><button class="fx" id="fx" aria-pressed="false"><i aria-hidden="true"></i><span id="fxLabel">Pause</span></button></div>
       <div class="title">
-        <h1 id="vt"><span class="txt">Vivien Giraud<span class="dot" role="button" tabindex="0" aria-label="Filtre rouge" aria-pressed="false"></span></span></h1>
+        <h1 id="vt"><span class="sr-only" id="vtAuthor">Vivien Giraud, réalisateur, vidéaste et photographe à Bordeaux — </span><span class="txt">NEGATIVE SPACE OF MIND<span class="dot" role="button" tabindex="0" aria-label="Filtre rouge" aria-pressed="false"></span></span></h1>
         <p class="tag" data-c="accueil.accroche">Des films qui racontent. Des images qui restent.</p>
-        <video id="vtv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <video id="vtv" muted loop playsinline preload="auto" aria-hidden="true"></video>
       </div>
-      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z" fill="currentColor"/></svg></span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div>
+      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><div class="actions"><a class="cta" data-mail href="mailto:viviengiraudbdx@gmail.com?subject=Projet" data-c="contact.cta">Parlons de votre projet</a><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z" fill="currentColor"/></svg></span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div></div>
     </div>
   </section>
 
   <section class="works" id="works">
     <div class="wrap">
       <h2 class="sec" data-c="realisations_titre">Réalisations — films documentaires, vidéos de marque, aftermovies</h2>
-      <ul class="list" id="list"></ul>
+      <ul class="list" id="list"><!--films:debut--><li><a href="films/alexis-alary/" data-i="0"><span class="thumb"><img src="https://i.ytimg.com/vi/zY1sAE1mE64/hqdefault.jpg" alt="Portrait d’un artiste peintre — Alexis Alary — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Portrait d’un artiste peintre <em>— Alexis Alary</em></span><span class="y">2026</span></span></a></li><li><a href="films/luxie/" data-i="1"><span class="thumb"><img src="https://i.ytimg.com/vi/7Zqw4WvOe-g/hqdefault.jpg" alt="Un château dans le ciel — Luxie — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Un château dans le ciel <em>— Luxie</em></span><span class="y"></span></span></a></li><li><a href="films/catch-en-france/" data-i="2"><span class="thumb"><img src="https://i.ytimg.com/vi/keSYsuJwR_M/hqdefault.jpg" alt="Le catch en France : immersion au cœur du ring — VINAK — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Le catch en France : immersion au cœur du ring <em>— VINAK</em></span><span class="y"></span></span></a></li><li><a href="films/fifh-pessac-2024/" data-i="3"><span class="thumb"><img src="https://i.ytimg.com/vi/qvERGFrzIGI/hqdefault.jpg" alt="L’après film — Festival du film d’histoire de Pessac — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">L’après film <em>— Festival du film d’histoire de Pessac</em></span><span class="y">2024</span></span></a></li><li><a href="films/nocturne/" data-i="4"><span class="thumb"><img src="https://i.ytimg.com/vi/w__3eZmc9zs/hqdefault.jpg" alt="Nocturne — coulisses — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Nocturne — coulisses</span><span class="y"></span></span></a></li><li><a href="films/boredom/" data-i="5"><span class="thumb"><img src="https://i.ytimg.com/vi/v3Clx44CX_c/hqdefault.jpg" alt="Boredom — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Boredom</span><span class="y"></span></span></a></li><li><a href="films/generations/" data-i="6"><span class="thumb"><img src="https://i.ytimg.com/vi/HwG_DMDkD_Y/hqdefault.jpg" alt="Générations — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Générations</span><span class="y"></span></span></a></li><li><a href="films/coupe-du-monde-2018/" data-i="7"><span class="thumb"><img src="https://i.ytimg.com/vi/Noxp0nvXIDk/hqdefault.jpg" alt="Finale de la Coupe du monde 2018 — Bordeaux — film de Vivien Giraud" loading="lazy" decoding="async"></span><span class="cap1"><span class="t">Finale de la Coupe du monde 2018 <em>— Bordeaux</em></span><span class="y">2018</span></span></a></li><!--films:fin--></ul>
+    </div>
+  </section>
+
+  <section class="experts" id="prestations">
+    <div class="wrap">
+      <h2 class="sec" data-c="prestations_titre">Prestations</h2>
+      <ul class="fam" id="fam"></ul>
     </div>
   </section>
 
   <section class="reels" id="reels">
     <div class="wrap">
-      <h2 class="sec" data-c="reels_titre">Instagram — reels</h2>
+      <h2 class="sec" data-c="reels_titre">Formats courts — social content</h2>
       <div class="track" id="track"></div>
     </div>
   </section>
@@ -258,6 +309,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="wrap">
       <h2 class="sec" data-c="palettes_titre">Couleurs — palettes et étalonnage</h2>
       <div class="pal" id="pal"></div>
+    </div>
+  </section>
+
+  <section class="collab" id="collaborations">
+    <div class="wrap">
+      <h2 class="sec" data-c="collaborations_titre">Collaborations</h2>
+      <ul class="names" id="names"></ul>
+      <ul class="quotes" id="quotes"></ul>
     </div>
   </section>
 
@@ -282,71 +341,75 @@ pour les artistes</p>
         <p>Je défends une vision de l’image qui dépasse sa seule fonction de communication : raconter, transmettre et créer une émotion durable, tout en respectant l’identité de celles et ceux avec qui je collabore.</p>
         <p>Basé à Bordeaux, je réalise des projets audiovisuels en Gironde, en Nouvelle-Aquitaine et partout en France.</p>
       </div>
-      <h2 class="sec mt" data-c="prestations_titre">Prestations</h2>
-      <ul class="services" id="services">
-        <li>Production audiovisuelle à Bordeaux</li>
-        <li>Film documentaire et portrait d’artiste</li>
-        <li>Film d’entreprise et vidéo de marque</li>
-        <li>Vidéo événementielle et aftermovie</li>
-        <li>Photographe à Bordeaux : reportage photo</li>
-        <li>Direction artistique, montage et étalonnage</li>
-      </ul>
       <div class="contact" id="contact">
         <h2 data-c="contact.question">Un projet ?</h2>
         <a class="mail" id="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
+        <a class="cta" data-mail href="mailto:viviengiraudbdx@gmail.com?subject=Projet" data-c="contact.cta">Parlons de votre projet</a>
       </div>
     </div>
   </div></section>
 </main>
 
-<footer><div class="wrap"><span data-c="pied_de_page.gauche">© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux</span><span data-c="pied_de_page.droite">Gironde · Nouvelle-Aquitaine · France entière</span></div></footer>
+<footer><div class="wrap"><span data-c="pied_de_page.gauche">© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux</span><span data-c="pied_de_page.droite">Gironde · Nouvelle-Aquitaine · France entière</span><a href="mentions-legales/" id="mentionsLink" hidden>Mentions légales</a></div></footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><figure style="margin:0"><img id="lbImg" alt=""><p id="lbCap"></p></figure></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><button class="close" id="lbClose">Fermer ✕</button><figure style="margin:0"><img id="lbImg" alt=""><p id="lbCap"></p></figure></div>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
   <button class="close" id="close">Fermer ✕</button>
   <div class="frame" id="frame"></div>
-  <div class="cap"><span class="t" id="capT"></span><span class="y" id="capY"></span></div>
+  <div class="cap"><span class="t" id="capT"></span><span class="y" id="capY"></span><div class="more" id="capMore" hidden></div></div>
 </div>
 
 <script type="module">
 {
-/* Le contenu (textes, vidéos, liens) se modifie dans l'interface d'édition (Pages CMS),
+/* Le contenu (textes, vidéos, liens) se modifie dans l'interface d'édition (Pages CMS ou /admin/),
    qui l'enregistre dans content/site.json. Ci-dessous : les valeurs de secours si ce fichier ne se charge pas. */
 const FALLBACK = {
   accueil: { nom: "Vivien Giraud", video_titre: "/uploads/Video by vivien_giraud.mp4", showreel: "sp44OPKsthw", showreel_debut: 2, showreel_fin: 55 },
   videos: [
-    {titre:"Boredom", lien:"v3Clx44CX_c"},
-    {titre:"Le catch en France : immersion au cœur du ring", artiste:"VINAK", lien:"keSYsuJwR_M"},
-    {titre:"Un château dans le ciel", artiste:"Luxie", lien:"7Zqw4WvOe-g"},
-    {titre:"Générations", lien:"HwG_DMDkD_Y"},
-    {titre:"Portrait d’un artiste peintre", artiste:"Alexis Alary", annee:"2026", lien:"zY1sAE1mE64"},
-    {titre:"Nocturne — coulisses", lien:"w__3eZmc9zs"},
-    {titre:"L’après film", artiste:"Festival du film d’histoire de Pessac", annee:"2024", lien:"qvERGFrzIGI"},
-    {titre:"Finale de la Coupe du monde 2018", artiste:"Bordeaux", annee:"2018", lien:"Noxp0nvXIDk"}
+    {titre:"Portrait d’un artiste peintre", artiste:"Alexis Alary", annee:"2026", lien:"zY1sAE1mE64", slug:"alexis-alary"},
+    {titre:"Un château dans le ciel", artiste:"Luxie", lien:"7Zqw4WvOe-g", slug:"luxie"},
+    {titre:"Le catch en France : immersion au cœur du ring", artiste:"VINAK", lien:"keSYsuJwR_M", slug:"catch-en-france"},
+    {titre:"L’après film", artiste:"Festival du film d’histoire de Pessac", annee:"2024", lien:"qvERGFrzIGI", slug:"fifh-pessac-2024"},
+    {titre:"Nocturne — coulisses", lien:"w__3eZmc9zs", slug:"nocturne"},
+    {titre:"Boredom", lien:"v3Clx44CX_c", slug:"boredom"},
+    {titre:"Générations", lien:"HwG_DMDkD_Y", slug:"generations"},
+    {titre:"Finale de la Coupe du monde 2018", artiste:"Bordeaux", annee:"2018", lien:"Noxp0nvXIDk", slug:"coupe-du-monde-2018"}
   ]
 };
 let C = FALLBACK;
 try {
-  const r = await fetch(`content/site.json?v=${Date.now()}`, { cache: "no-store" }); // jamais de version en cache : les modifications apparaissent dès que GitHub a publié
+  /* une adresse qui change chaque minute : les modifications apparaissent en une minute environ,
+     sans re-télécharger le fichier à chaque visite (le navigateur le garde en cache dans la minute) */
+  const r = await fetch(`content/site.json?v=${Math.floor(Date.now() / 60000)}`);
   if (r.ok) C = await r.json();
 } catch {}
 
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* identifiant YouTube à partir d'un lien (youtu.be, watch?v=, shorts…) ou de l'identifiant seul */
 const ytId = s => (String(s || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(s) ? s : "");
 const get = path => path.split(".").reduce((o, k) => o?.[k], C);
-/* « /uploads/Mon fichier #1.mp4 » → « uploads/Mon%20fichier%20%231.mp4 » : chemin relatif (le site est dans un sous-dossier)
-   et caractères spéciaux encodés (espaces, accents, # qui couperait l'adresse) */
-const media = p => String(p || "").replace(/^\//, "").split("/").map(encodeURIComponent).join("/");
+/* adresse de base du site, figée au chargement : les liens restent justes quand l'adresse passe sur /films/… (fiche ouverte) */
+const BASE = new URL(".", location.href);
+/* « /uploads/Mon fichier #1.mp4 » → adresse complète, caractères spéciaux encodés (espaces, accents, # qui couperait l'adresse) */
+const media = p => p ? (/^https?:/.test(p) ? p : new URL(String(p).replace(/^\//, "").split("/").map(encodeURIComponent).join("/"), BASE).href) : "";
+/* même règle que tools/build.py : « Le Catch en France » → « le-catch-en-france » */
+const slugify = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const LIGHT = navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches; // économie de données / mouvements réduits
 const A = C.accueil || FALLBACK.accueil;
 const REEL = ytId(A.showreel) || FALLBACK.accueil.showreel;
-const REEL_MP4 = A.showreel_mp4 ? media(A.showreel_mp4) : ""; // bande démo en fichier MP4 (prioritaire sur YouTube)
-const FOND_MP4 = A.showreel_fond ? media(A.showreel_fond) : REEL_MP4; // version légère pour le fond de l'accueil
-const PROJECTS = (C.videos || []).map(v => ({ title: v.titre || "", artist: v.artiste || "", year: v.annee || "", id: ytId(v.lien), start: +v.apercu_debut || 20, clip: media(v.extrait) })).filter(p => p.id);
+const REEL_MP4 = media(A.showreel_mp4); // bande démo en fichier MP4 (prioritaire sur YouTube)
+const FOND_MP4 = REEL_MP4;
+const PROJECTS = (C.videos || []).filter(v => v.publie !== false).map(v => ({
+  title: v.titre || "", artist: v.artiste || "", year: v.annee || "", id: ytId(v.lien), start: +v.apercu_debut || 20, clip: media(v.extrait),
+  slug: v.slug || slugify(v.titre || ""), poster: media(v.affiche), alt: v.alt || "",
+  more: [["Résumé", v.resume], ["Contexte", v.contexte], ["Client", v.client], ["Rôle", v.role], ["Crédits", (v.credits || []).filter(Boolean).join(" · ")], ["Durée", v.duree]].filter(([, t]) => t)
+})).filter(p => p.id);
+const MAIL = C.contact?.email || "viviengiraudbdx@gmail.com";
+const mailto = sujet => `mailto:${MAIL}?subject=${encodeURIComponent(sujet || "Projet")}`;
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* les lecteurs YouTube ne marchent que sur le vrai site (pas dans un fichier ouvert en local ni sur la page Claude) */
 const canEmbed = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
 const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
@@ -354,24 +417,56 @@ const embed = (id, opts) => `https://www.youtube-nocookie.com/embed/${id}?${opts
 const QUIET = "autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0";
 const label = p => `${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>` : ""}`;
 
+/* ---------- Accord YouTube ----------
+   Aucun lecteur YouTube n'est chargé avant que le visiteur l'accepte (YouTube peut déposer des cookies).
+   L'accord est mémorisé sur cet appareil ; il se retire depuis la page Mentions légales. */
+const YT = {
+  get ok() { try { return localStorage.getItem("vg-youtube") === "oui"; } catch { return false; } },
+  allow() { try { localStorage.setItem("vg-youtube", "oui"); } catch {} }
+};
+
+/* ---------- Pause des animations ----------
+   Bouton « Pause » en haut de l'accueil : arrête la bande démo, la vidéo du titre, le néon et les reels.
+   Mis en pause d'office si le visiteur a demandé moins d'animations (réglage du système) ou l'économie de données. */
+const motion = (() => {
+  let paused = LIGHT;
+  try { const s = localStorage.getItem("vg-pause"); if (s) paused = s === "1"; } catch {}
+  const subs = new Set(), btn = $("fx");
+  const ui = () => {
+    root.classList.toggle("paused", paused);
+    btn.setAttribute("aria-pressed", paused);
+    $("fxLabel").textContent = paused ? "Lecture" : "Pause";
+    btn.setAttribute("aria-label", paused ? "Relancer les animations" : "Mettre en pause les animations");
+  };
+  btn.addEventListener("click", () => {
+    paused = !paused; try { localStorage.setItem("vg-pause", paused ? "1" : "0"); } catch {}
+    ui(); subs.forEach(f => f(paused));
+  });
+  ui();
+  return { get paused() { return paused; }, on: f => subs.add(f) };
+})();
+
 /* ---------- 0. Textes du fichier de contenu ---------- */
 if (C !== FALLBACK) {
-  for (const el of document.querySelectorAll("[data-c]")) { const v = get(el.dataset.c); if (typeof v === "string") el.textContent = v; }
+  for (const el of document.querySelectorAll("[data-c]")) { const v = get(el.dataset.c); if (typeof v === "string" && v) el.textContent = v; }
   for (const el of document.querySelectorAll("[data-l]")) { const v = get(el.dataset.l); v ? el.href = v : el.remove(); }
   if (A.nom) $("vt").querySelector(".txt").firstChild.textContent = A.nom;
+  if (A.auteur) $("vtAuthor").textContent = A.auteur + " — ";
   const bio = C.bio?.paragraphes;
   if (bio?.length) $("bioText").innerHTML = bio.map((p, i) => `<p${i ? "" : ' class="lead"'}>${esc(p)}</p>`).join("");
-  if (C.prestations?.length) $("services").innerHTML = C.prestations.map(p => `<li>${esc(p)}</li>`).join("");
   if (C.seo?.titre) document.title = C.seo.titre;
   if (C.seo?.description) document.querySelector('meta[name="description"]').content = C.seo.description;
-  const mail = C.contact?.email;
-  if (mail) { $("mail").href = "mailto:" + mail; $("mail").textContent = mail; }
-
+  $("mail").href = "mailto:" + MAIL; $("mail").textContent = MAIL;
+  const M = C.mentions || {}; // même condition que tools/build.py : la page n'existe que si elle est complète
+  if (M.publier && ["nom", "statut", "adresse", "directeur_publication", "hebergeur"].every(k => M[k])) $("mentionsLink").hidden = false;
 }
+document.querySelectorAll("[data-mail]").forEach(a => a.href = mailto("Projet"));
+if (A.showreel_affiche) $("screen").style.setProperty("--affiche", `url("${media(A.showreel_affiche)}")`);
 
-/* ---------- 0 bis. Ordre des sections (réglable dans l'espace d'édition) ---------- */
+/* ---------- 0 bis. Ordre des sections (réglable dans l'espace d'édition) ----------
+   Ordre par défaut : réalisations → prestations → formats courts → photos → couleurs → collaborations → à propos (+ contact) */
 {
-  const IDS = { realisations: "works", reels: "reels", photos: "photos", couleurs: "palettes", bio: "bio" };
+  const IDS = { realisations: "works", prestations: "prestations", reels: "reels", photos: "photos", couleurs: "palettes", collaborations: "collaborations", bio: "bio" };
   const order = [...new Set([...(C.ordre_sections || []).filter(k => IDS[k]), ...Object.keys(IDS)])];
   const main = document.querySelector("main"), nav = document.querySelector(".bar nav"), contact = nav.querySelector('[href="#contact"]');
   order.forEach(k => {
@@ -399,90 +494,92 @@ const ytFrame = (src, onState) => {
 };
 
 /* ---------- 1. Bande démo en fond de l'accueil ----------
-   Fond noir au départ ; la vidéo apparaît en fondu une fois lancée (le temps que le titre YouTube disparaisse). */
+   L'affiche (première image) s'affiche tout de suite ; la vidéo arrive en fondu par-dessus une fois lancée.
+   En pause : on garde l'affiche, la vidéo n'est même pas téléchargée. */
 const screen = $("screen");
 const START = +A.showreel_debut || 0, END = +A.showreel_fin || Infinity;
 if (FOND_MP4) {
-  /* bande démo en MP4 : démarre tout de suite, sans aucun élément YouTube */
-  const v = document.createElement("video");
-  Object.assign(v, { muted: true, playsInline: true, autoplay: true, preload: "auto" });
-  v.src = `${FOND_MP4}#t=${START}`;
-  v.setAttribute("aria-hidden", "true");
-  screen.appendChild(v);
-  let looping = false;
-  v.addEventListener("playing", () => v.classList.add("on"), { once: true });
-  const restart = () => {
-    if (looping) return; looping = true;
-    v.classList.remove("on"); // fondu au noir
-    setTimeout(() => { v.currentTime = START; v.play().catch(() => {}); setTimeout(() => { v.classList.add("on"); looping = false; }, 300); }, 1300);
+  let v = null, seen = true, looping = false;
+  const make = () => {
+    v = document.createElement("video");
+    Object.assign(v, { muted: true, playsInline: true, preload: "auto" });
+    v.src = `${FOND_MP4}#t=${START}`;
+    v.setAttribute("aria-hidden", "true");
+    screen.appendChild(v);
+    v.addEventListener("playing", () => { v.classList.add("on"); setTimeout(() => screen.classList.add("started"), 1200); }, { once: true });
+    const restart = () => {
+      if (looping) return; looping = true;
+      v.classList.remove("on"); // fondu au noir
+      setTimeout(() => { v.currentTime = START; v.play().catch(() => {}); setTimeout(() => { v.classList.add("on"); looping = false; }, 300); }, 1300);
+    };
+    v.addEventListener("timeupdate", () => { if (v.currentTime >= END) restart(); });
+    v.addEventListener("ended", restart);
   };
-  v.addEventListener("timeupdate", () => { if (v.currentTime >= END) restart(); });
-  v.addEventListener("ended", restart);
-  let seen = true;
-  const sync = () => seen && !document.hidden ? v.play().catch(() => {}) : v.pause();
+  const sync = () => {
+    if (motion.paused) return v?.pause();
+    if (!v) make();
+    seen && !document.hidden ? v.play().catch(() => {}) : v.pause();
+  };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(screen);
   document.addEventListener("visibilitychange", sync);
-} else if (canEmbed) {
-  let shown = false;
+  motion.on(sync);
+} else if (canEmbed && YT.ok) {
+  let shown = false, looping = false, f = null, seen = true;
   /* démarre au début choisi ; à la fin choisie : fondu au noir, retour au début, fondu d'entrée — en boucle */
-  let looping = false;
   const restart = () => {
     if (looping) return; looping = true;
-    f.classList.remove("on"); // fondu au noir
-    setTimeout(() => {
-      f.cmd("seekTo", [START, true]); f.cmd("playVideo");
-      setTimeout(() => { f.classList.add("on"); looping = false; }, 700); // fondu d'entrée
-    }, 1300);
+    f.classList.remove("on");
+    setTimeout(() => { f.cmd("seekTo", [START, true]); f.cmd("playVideo"); setTimeout(() => { f.classList.add("on"); looping = false; }, 700); }, 1300);
   };
-  const f = ytFrame(embed(REEL, `${QUIET}&start=${START}`), info => {
-    if (info.playerState === 1 && !shown) { shown = true; setTimeout(() => f.classList.add("on"), 900); }
-    if (info.currentTime >= END || info.playerState === 0) restart();
-  });
-  screen.appendChild(f);
-  /* « couverture » : remplit la bannière, agrandie pour cacher le titre et le logo YouTube */
-  new ResizeObserver(() => {
-    const w = Math.max(screen.clientWidth, screen.clientHeight * 16 / 9) * 1.2;
-    f.style.width = w + "px"; f.style.height = w * 9 / 16 + "px";
-  }).observe(screen);
-  /* pause quand la bannière n'est plus visible ou que l'onglet est caché */
-  let seen = true;
-  const sync = () => f.cmd(seen && !document.hidden ? "playVideo" : "pauseVideo");
+  const make = () => {
+    f = ytFrame(embed(REEL, `${QUIET}&start=${START}`), info => {
+      if (info.playerState === 1 && !shown) { shown = true; setTimeout(() => { f.classList.add("on"); screen.classList.add("started"); }, 900); }
+      if (info.currentTime >= END || info.playerState === 0) restart();
+    });
+    screen.appendChild(f);
+    /* « couverture » : remplit la bannière, agrandie pour cacher le titre et le logo YouTube */
+    new ResizeObserver(() => {
+      const w = Math.max(screen.clientWidth, screen.clientHeight * 16 / 9) * 1.2;
+      f.style.width = w + "px"; f.style.height = w * 9 / 16 + "px";
+    }).observe(screen);
+  };
+  const sync = () => { if (motion.paused) return f?.cmd("pauseVideo"); if (!f) make(); f.cmd(seen && !document.hidden ? "playVideo" : "pauseVideo"); };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(screen);
   document.addEventListener("visibilitychange", sync);
+  motion.on(sync);
 }
 
 /* ---------- 2. Le nom rempli par la vidéo (lettres en noir et blanc, point en couleur) ---------- */
 {
   const h1 = $("vt"), span = h1.querySelector(".txt"), dot = h1.querySelector(".dot"), v = $("vtv");
   v.src = media(A.video_titre || FALLBACK.accueil.video_titre);
-  
+
   /* deux canevas : les lettres (passées en noir et blanc par un filtre CSS, calculé par la carte graphique)
      et le point (en couleur). Bien plus léger que de filtrer chaque image en JavaScript. */
   const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
   const cd = document.createElement("canvas"), dctx = cd.getContext("2d"); cd.className = "dotcv";
   const BW = "hue-rotate(60deg) grayscale(1) brightness(1.9) contrast(1.15)"; // rouge → gris clair lisible
   cv.style.filter = BW;
-  /* néon usé, façon film d'horreur : toutes les 3 à 10 s, la couleur rouge d'origine « grésille » dans les lettres.
-     Chaque épisode mélange au hasard des motifs de vieux tube : hoquets (2 à 5 éclats irréguliers),
-     bourdonnement (crépitement très rapide et faible), agonie (s'allume, tient, puis lâche en tremblant).
-     L'intensité varie aussi : certains éclats sont pâles, d'autres pleins. */
+  /* néon usé : toutes les 3 à 10 s, le rouge d'origine revient dans les lettres, par à-coups irréguliers.
+     Sécurité (WCAG 2.3.1) : jamais plus de 3 éclats par seconde — chaque éclat dure au moins 90 ms
+     et il y a toujours au moins 250 ms d'extinction entre deux. Aucun scintillement rapide. */
   let strobeUntil = 0, flashes = [];
   const R = (a, b) => a + Math.random() * (b - a);
   const strobe = () => {
+    setTimeout(strobe, R(3000, 10000));
+    if (motion.paused || !visible) return;
     let t = performance.now() + 30; flashes = [];
     const add = (on, lvl) => { flashes.push([t, t + on, lvl]); t += on; };
     const off = d => { t += d; };
     const patterns = [
-      () => { const n = 2 + Math.floor(R(0, 4)); for (let i = 0; i < n; i++) { add(R(25, 90), R(.55, 1)); off(R(35, 260)); } },
-      () => { const end = t + R(120, 380), lvl = R(.35, .8); while (t < end) { add(R(12, 28), lvl * R(.7, 1)); off(R(10, 35)); } },
-      () => { add(R(180, 520), R(.85, 1)); off(R(30, 70)); add(R(40, 120), R(.6, .9)); off(R(50, 140)); add(R(15, 40), R(.3, .6)); },
+      () => { const n = 1 + Math.floor(R(0, 3)); for (let i = 0; i < n; i++) { add(R(90, 170), R(.55, 1)); off(R(260, 480)); } }, // hoquets
+      () => { add(R(260, 620), R(.8, 1)); off(R(280, 420)); add(R(90, 150), R(.4, .7)); }, // s'allume, tient, puis lâche
+      () => { add(R(120, 220), R(.35, .6)); }, // éclat pâle
     ];
-    const n = Math.random() < .6 ? 1 : 2;
-    for (let i = 0; i < n; i++) { patterns[Math.floor(Math.random() * patterns.length)](); off(R(90, 320)); }
+    patterns[Math.floor(Math.random() * patterns.length)]();
     strobeUntil = t;
-    setTimeout(strobe, R(3000, 10000));
   };
-  if (!LIGHT) setTimeout(strobe, R(3000, 10000));
+  setTimeout(strobe, R(3000, 10000));
   let W = 0, H = 0, base = 0, D = null, font = "", ls = "0px", visible = true, started = false;
   const plain = () => { h1.classList.add("plain"); cv.remove(); cd.remove(); }; // repli : texte blanc et point rouge
   /* le nom s'ajuste à la largeur disponible, quelle que soit sa longueur (réglable dans l'espace d'édition) */
@@ -509,7 +606,7 @@ if (FOND_MP4) {
     if (!W || !v.videoWidth) return;
     const k = Math.max(W / v.videoWidth, H / v.videoHeight), vw = v.videoWidth * k, vh = v.videoHeight * k, x = (W - vw) / 2, y = (H - vh) / 2;
     ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W, H);
-    /* forme des lettres, puis la vidéo uniquement dedans, en noir et blanc */
+    /* forme des lettres, puis la vidéo uniquement dedans */
     ctx.font = font; if ("letterSpacing" in ctx) ctx.letterSpacing = ls;
     ctx.fillStyle = "#fff"; ctx.fillText(span.firstChild.textContent.toUpperCase(), 0, base);
     ctx.globalCompositeOperation = "source-in";
@@ -525,25 +622,25 @@ if (FOND_MP4) {
     dctx.save(); dctx.beginPath(); dctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); dctx.clip();
     dctx.drawImage(v, x, y, vw, vh); dctx.restore();
   };
-  /* dessin ~25 fois par seconde, seulement quand le titre est visible et que la vidéo avance
-     (plus fiable que d'attendre chaque image de la vidéo, qui se bloque parfois au moment de la boucle) */
+  /* dessin ~25 fois par seconde, seulement quand le titre est visible et que la vidéo avance */
   let last = 0, lastT = -1;
   const tick = now => {
     const strobing = now < strobeUntil;
     if (visible && (strobing ? now - last > 20 : now - last > 38 && v.currentTime !== lastT)) { last = now; lastT = v.currentTime; draw(); }
     requestAnimationFrame(tick);
   };
-  /* boucle garantie : si la vidéo s'arrête à la fin, on la relance du début */
   v.loop = true;
   v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); });
+  const sync = () => visible && !motion.paused ? v.play().catch(() => {}) : v.pause();
   const start = async () => {
     if (started) return; started = true;
     try { await document.fonts.load("400 100px Anton"); } catch {}
-    size(); span.appendChild(cv); span.appendChild(cd); draw(); // la première image est dessinée avant d'apparaître
-    try { await v.play(); } catch { return plain(); }
+    size(); span.appendChild(cv); span.appendChild(cd); draw(); // la première image est dessinée avant d'apparaître (en pause : elle reste fixe)
+    if (!motion.paused) { try { await v.play(); } catch { return plain(); } }
     requestAnimationFrame(tick);
     let rw = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== rw) { rw = w; size(); draw(); } }).observe(h1.parentElement);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? v.play().catch(() => {}) : v.pause(); }).observe(h1);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(h1);
+    motion.on(sync);
   };
   v.addEventListener("error", plain);
   setTimeout(() => { if (!v.videoWidth) plain(); }, 4000); // vidéo trop lente ou bloquée : on affiche le texte
@@ -556,7 +653,7 @@ if (FOND_MP4) {
    3e clic : fondu doux vers le noir et blanc contrasté (vidéos ralenties).
    4e clic (ou Échap) : fondu doux, retour à la normale. */
 {
-  const dot = $("vt").querySelector(".dot"), wash = $("redwash"), root = document.documentElement;
+  const dot = $("vt").querySelector(".dot"), wash = $("redwash");
   let step = 0;
   /* en noir et blanc, toutes les vidéos ralentissent de 30 % (YouTube n'accepte que des paliers de 0,25 : 0,75) */
   const RATE = 0.7;
@@ -567,7 +664,7 @@ if (FOND_MP4) {
   /* les vidéos qui démarrent pendant le mode (aperçus, lecteur…) prennent aussi la bonne vitesse */
   document.addEventListener("play", e => { if (e.target.tagName === "VIDEO") e.target.playbackRate = root.classList.contains("bw") ? RATE : 1; }, true);
   document.addEventListener("ratechange", e => { const want = root.classList.contains("bw") ? RATE : 1; if (e.target.tagName === "VIDEO" && e.target.playbackRate !== want) e.target.playbackRate = want; }, true);
-    /* cercle rouge accroché au point : son centre suit le point quand la page défile (il ne reste pas collé à l'écran) */
+  /* cercle rouge accroché au point : son centre suit le point quand la page défile */
   let p = 0, target = 0, from = 0, t0 = 0, raf = 0;
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   const paint = () => {
@@ -582,7 +679,7 @@ if (FOND_MP4) {
   const washTo = v => { from = p; target = v; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); };
   addEventListener("scroll", () => { if (p > 0 && !raf) paint(); }, { passive: true });
   addEventListener("resize", () => { if (p > 0) paint(); });
-  /* noir et blanc : fondu doux, sans parasitage */
+  /* noir et blanc : fondu doux */
   const bw = on => { root.classList.add("soft"); root.classList.toggle("bw", on); slow(on); setTimeout(() => root.classList.remove("soft"), 1300); };
   const next = () => {
     if (step === 0) { washTo(1); step = 1; }
@@ -594,47 +691,56 @@ if (FOND_MP4) {
   dot.addEventListener("click", next);
   dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
   document.addEventListener("keydown", e => {
-    if (e.key !== "Escape" || !step || player.classList.contains("open")) return;
+    if (e.key !== "Escape" || !step || $("player").classList.contains("open") || $("lightbox").classList.contains("open")) return;
     if (step === 1) { washTo(0); step = 0; dot.setAttribute("aria-pressed", false); }
     else if (step === 2) step = 0;
     else next();
   });
 }
 
-/* ---------- 3. Grille des réalisations ---------- */
+/* ---------- 3. Grille des réalisations ----------
+   Chaque vignette est un vrai lien vers la fiche du film (films/…/) : partageable, lisible par Google.
+   Sur le site, un clic ouvre le film en grand sans quitter la page (le bouton retour le referme). */
 const list = $("list");
-list.innerHTML = PROJECTS.map((p, i) => `<li><button data-i="${i}">
-  <span class="thumb"><img src="${thumb(p.id)}" alt="${esc(p.title)}${p.artist ? " — " + esc(p.artist) : ""} — vidéo de Vivien Giraud, vidéaste à Bordeaux" loading="lazy" decoding="async"></span>
-  <span class="cap1"><span class="t">${label(p)}</span><span class="y">${esc(p.year)}</span></span></button></li>`).join("");
+list.innerHTML = PROJECTS.map((p, i) => `<li><a href="${new URL(`films/${p.slug}/`, BASE).href}" data-i="${i}">
+  <span class="thumb"><img src="${esc(p.poster || thumb(p.id))}" alt="${esc(p.alt || `${p.title}${p.artist ? " — " + p.artist : ""} — film de Vivien Giraud`)}" loading="lazy" decoding="async"></span>
+  <span class="cap1"><span class="t">${label(p)}</span><span class="y">${esc(p.year)}</span></span></a></li>`).join("");
 /* miniature haute définition absente → version standard ; sinon on retire l'image */
 list.addEventListener("error", e => {
   const im = e.target; if (im.tagName !== "IMG") return;
   im.src.includes("maxresdefault") ? im.src = im.src.replace("maxresdefault", "hqdefault") : im.remove();
 }, true);
 
-/* ---------- 3 bis. Lecture automatique de tous les aperçus (option du CMS) ----------
-   Chaque vignette qui a un extrait MP4 le joue en boucle, sans le son, dès qu'elle est à l'écran ;
-   elle se met en pause quand elle sort de l'écran pour ménager l'ordinateur. */
-const AUTO = C.apercus_auto !== false && !LIGHT;
+/* ---------- 3 bis. Lecture automatique des aperçus (option du CMS) ----------
+   Une vignette ne télécharge son extrait que lorsqu'elle approche de l'écran ; pause dès qu'elle en sort. */
+const AUTO = C.apercus_auto !== false;
 if (AUTO) {
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    const v = e.target.querySelector("video.auto"); if (!v) return;
-    e.isIntersecting ? v.play().catch(() => {}) : v.pause();
-  }), { rootMargin: "100px" });
-  list.querySelectorAll("button[data-i]").forEach(b => {
+  const io = new IntersectionObserver(entries => entries.forEach(e => { e.target.seen = e.isIntersecting; e.target.sync?.(); }), { rootMargin: "100px" });
+  list.querySelectorAll("a[data-i]").forEach(b => {
     const p = PROJECTS[b.dataset.i]; if (!p.clip) return;
-    const t = b.querySelector(".thumb"), v = document.createElement("video");
-    Object.assign(v, { src: p.clip, muted: true, loop: true, playsInline: true, preload: "metadata" });
-    v.className = "auto"; v.setAttribute("aria-hidden", "true");
-    /* chaque aperçu démarre à un moment différent de sa boucle : les changements de plan ne tombent jamais ensemble */
-    v.addEventListener("loadedmetadata", () => { v.currentTime = (b.dataset.i * 3.7 + 1.3) % Math.max(v.duration - 1, 1); }, { once: true });
-    v.addEventListener("playing", () => { t.classList.add("dim"); setTimeout(() => v.classList.add("on"), 80); }, { once: true });
-    t.appendChild(v); io.observe(b);
+    const t = b.querySelector(".thumb"); let v = null;
+    b.sync = () => {
+      if (!b.seen || motion.paused) return v?.pause();
+      if (!v) {
+        v = document.createElement("video");
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto" });
+        v.className = "auto"; v.setAttribute("aria-hidden", "true");
+        /* chaque aperçu démarre à un moment différent de sa boucle : les changements de plan ne tombent jamais ensemble */
+        v.addEventListener("loadedmetadata", () => { v.currentTime = (b.dataset.i * 3.7 + 1.3) % Math.max(v.duration - 1, 1); }, { once: true });
+        v.addEventListener("playing", () => { t.classList.add("dim"); setTimeout(() => v.classList.add("on"), 80); }, { once: true });
+        v.src = p.clip; t.appendChild(v);
+      }
+      v.play().catch(() => {});
+    };
+    io.observe(b);
   });
+  motion.on(() => list.querySelectorAll("a[data-i]").forEach(b => b.sync?.()));
 }
 
-/* ---------- 4. Aperçu au survol : UN seul lecteur, déplacé de vignette en vignette ---------- */
-if (canEmbed && matchMedia("(hover: hover)").matches) {
+/* ---------- 4. Aperçu au survol (souris uniquement) ----------
+   Extraits MP4 : préparés quand la souris entre dans la grille (seulement les vignettes à l'écran), puis instantanés.
+   Sans extrait : un seul lecteur YouTube, déplacé de vignette en vignette (seulement après accord YouTube). */
+if (matchMedia("(hover: hover)").matches) {
   const box = document.createElement("div"); box.className = "preview"; box.setAttribute("aria-hidden", "true");
   list.parentElement.appendChild(box);
   let f = null, timer = 0, reveal = 0, current = null, wanted = null;
@@ -654,24 +760,28 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
     box.classList.remove("on"); cv?.classList.remove("on");
     if (t) setTimeout(() => {
       if (cv && !cv.classList.contains("on")) { cv.pause(); cv.remove(); } // extrait MP4 : mis de côté
-      if (!t.querySelector("video.on") && current?.querySelector(".thumb") !== t) t.classList.remove("dim"); // (les vignettes en lecture auto gardent leur vidéo)
+      if (!t.querySelector("video.on") && current?.querySelector(".thumb") !== t) t.classList.remove("dim");
       if (yt && !wanted) f?.cmd("pauseVideo");
     }, cv || yt ? OUT : 0);
     current = wanted = null;
   };
-  /* extrait MP4 hébergé avec le site : démarre tout de suite, sans aucun élément YouTube */
-  /* les extraits sont préchargés dès que la page est prête : au survol, ils démarrent sans attendre */
   const clips = new Map();
-  const preload = () => !AUTO && PROJECTS.forEach(p => {
-    if (!p.clip || clips.has(p.clip)) return;
+  const prep = src => {
+    if (clips.has(src)) return clips.get(src);
     const v = document.createElement("video");
-    Object.assign(v, { src: p.clip, muted: true, loop: true, playsInline: true, preload: "auto" });
-    v.load(); clips.set(p.clip, v);
+    Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: "auto" });
+    v.load(); clips.set(src, v); return v;
+  };
+  /* la souris entre dans la grille : on prépare les extraits des vignettes visibles */
+  list.addEventListener("pointerenter", () => {
+    if (AUTO) return;
+    list.querySelectorAll("a[data-i]").forEach(b => {
+      const r = b.getBoundingClientRect(), p = PROJECTS[b.dataset.i];
+      if (p.clip && r.bottom > -200 && r.top < innerHeight + 200) prep(p.clip);
+    });
   });
-  document.readyState === "complete" ? setTimeout(preload, 300) : addEventListener("load", () => setTimeout(preload, 300));
   const clip = (b, src) => {
-    if (!clips.has(src)) preload();
-    const v = clips.get(src), t = b.querySelector(".thumb");
+    const v = prep(src), t = b.querySelector(".thumb");
     v.currentTime = 0; t.appendChild(v);
     const go = () => { t.classList.add("dim"); reveal = setTimeout(() => { if (v.isConnected) v.classList.add("on"); }, 80); }; // miniature → noir → vidéo
     v.play().then(go).catch(() => {});
@@ -686,13 +796,14 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
     else { f.cmd("mute"); f.cmd("loadVideoById", [{ videoId: id, startSeconds: startAt }]); }
   };
   const over = target => {
-    const b = target?.closest?.("button[data-i]");
+    const b = target?.closest?.("a[data-i]");
     if (!b || !list.contains(b)) return hide();
     if (b === current) return;
     hide(); current = b;
     const p = PROJECTS[b.dataset.i];
     if (p.clip && AUTO) return; // déjà en lecture automatique
-    p.clip ? clip(b, p.clip) : timer = setTimeout(() => show(b, p), 250); // extrait : immédiat ; YouTube : petit délai pour les simples passages
+    if (p.clip) clip(b, p.clip);
+    else if (canEmbed && YT.ok) timer = setTimeout(() => show(b, p), 250);
   };
   list.addEventListener("mouseover", e => over(e.target));
   list.addEventListener("mouseleave", hide);
@@ -704,58 +815,135 @@ if (canEmbed && matchMedia("(hover: hover)").matches) {
 }
 
 /* ---------- 5. Lecteur plein écran ---------- */
-const player = $("player"), frame = $("frame");
+const player = $("player"), frame = $("frame"), capMore = $("capMore");
 let lastFocus = null;
-const open = (title, year, id) => {
+/* Tab reste dans la fenêtre ouverte (lecteur ou visionneuse) */
+const trap = (box, e) => {
+  if (e.key !== "Tab") return;
+  const f = [...box.querySelectorAll("button, a[href], iframe, video[controls]")].filter(el => el.getClientRects().length);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+};
+player.addEventListener("keydown", e => trap(player, e));
+const ytPlayer = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vidéo"></iframe>`;
+const showPlayer = () => { player.classList.add("open"); $("close").focus(); };
+const open = (title, year, id, more = []) => {
   lastFocus = document.activeElement;
   $("capT").innerHTML = title; $("capY").textContent = year;
-  frame.innerHTML = canEmbed
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vidéo"></iframe>`
-    : `<div class="poster" style="background-image:url('${thumb(id)}')"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Regarder sur YouTube</a></div>`;
-  player.classList.add("open"); $("close").focus();
+  capMore.hidden = !more.length;
+  capMore.innerHTML = more.map(([k, t]) => `<p><b>${esc(k)} :</b> ${esc(t)}</p>`).join("");
+  if (canEmbed && YT.ok) frame.innerHTML = ytPlayer(id);
+  else {
+    const out = `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>`;
+    frame.innerHTML = `<div class="poster" style="background-image:url('${thumb(id)}')">${canEmbed
+      ? `<div class="consent"><p>Cette vidéo est hébergée par YouTube. En la lançant ici, YouTube peut déposer des cookies sur votre appareil.</p><div><button type="button" id="ytOk"><span aria-hidden="true">▶</span> Lire la vidéo</button>${out}</div></div>`
+      : out}</div>`;
+    $("ytOk")?.addEventListener("click", () => { YT.allow(); frame.innerHTML = ytPlayer(id); $("close").focus(); });
+  }
+  showPlayer();
 };
 /* fermeture : fondu doux vers le site, puis on décharge la vidéo */
 const close = () => {
   if (!player.classList.contains("open")) return;
   player.classList.replace("open", "closing");
-  setTimeout(() => { player.classList.remove("closing"); frame.innerHTML = ""; frame.classList.remove("v"); document.querySelector(".cap").classList.remove("v"); }, 600);
+  setTimeout(() => { player.classList.remove("closing"); frame.innerHTML = ""; frame.classList.remove("v"); document.querySelector(".cap").classList.remove("v"); capMore.hidden = true; }, 600);
   lastFocus?.focus();
 };
-$("close").addEventListener("click", close);
-player.addEventListener("click", e => { if (e.target === player) close(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("open")) close(); });
+/* un film ouvert prend l'adresse de sa fiche (films/…/) : partageable, et « retour » le referme */
+const closeFilm = () => history.state?.film ? history.back() : close();
+$("close").addEventListener("click", closeFilm);
+player.addEventListener("click", e => { if (e.target === player) closeFilm(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("open")) closeFilm(); });
+addEventListener("popstate", () => { if (!history.state?.film) close(); });
 list.addEventListener("click", e => {
-  const b = e.target.closest("button[data-i]"); if (!b) return;
-  const p = PROJECTS[b.dataset.i]; open(label(p), p.year, p.id);
+  const b = e.target.closest("a[data-i]"); if (!b) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // ouverture dans un nouvel onglet : la fiche
+  e.preventDefault();
+  const p = PROJECTS[b.dataset.i];
+  history.pushState({ film: p.slug }, "", b.href);
+  open(label(p), p.year, p.id, p.more);
 });
 $("reelBtn").addEventListener("click", () => {
-  if (!REEL_MP4) return open("Bande démo <em>— showreel</em>", "2024", REEL);
+  if (!REEL_MP4) return open("Bande démo <em>— showreel</em>", "", REEL);
   lastFocus = document.activeElement;
-  $("capT").innerHTML = "Bande démo <em>— showreel</em>"; $("capY").textContent = "";
+  $("capT").innerHTML = "Bande démo <em>— showreel</em>"; $("capY").textContent = ""; capMore.hidden = true;
   frame.innerHTML = `<video src="${esc(REEL_MP4)}" controls autoplay playsinline></video>`;
-  player.classList.add("open"); $("close").focus();
+  showPlayer();
 });
-/* ---------- 5 bis. Reels Instagram : grille ---------- */
+
+/* ---------- 5 bis. Prestations : quatre familles, avec des exemples tirés des réalisations ---------- */
+{
+  const fams = (C.expertises || []).filter(f => f.titre);
+  if (!fams.length) $("prestations").remove();
+  else {
+    const find = s => { const k = slugify(s); return PROJECTS.findIndex(p => p.slug === k || slugify(p.title) === k || slugify(p.artist) === k); };
+    $("fam").innerHTML = fams.map(f => {
+      const ex = (f.exemples || []).map(find).filter(i => i >= 0);
+      const links = ex.map(i => `<a href="${new URL(`films/${PROJECTS[i].slug}/`, BASE).href}" data-film="${i}">${esc(PROJECTS[i].artist || PROJECTS[i].title)}</a>`);
+      return `<li><h3>${esc(f.titre)}</h3>${f.description ? `<p>${esc(f.description)}</p>` : ""}
+        ${links.length ? `<p class="ex"><span>Exemples :</span>${links.join("")}</p>` : ""}
+        ${f.lien && f.lien_texte ? `<p class="ex"><a href="${esc(f.lien)}">${esc(f.lien_texte)} ↓</a></p>` : ""}
+        <a class="cta" href="${esc(mailto("Projet — " + f.titre))}">${esc(C.contact?.cta || "Parlons de votre projet")}</a></li>`;
+    }).join("");
+    /* un exemple s'ouvre comme depuis la grille */
+    $("fam").addEventListener("click", e => {
+      const a = e.target.closest("a[data-film]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); const p = PROJECTS[a.dataset.film];
+      history.pushState({ film: p.slug }, "", a.href); open(label(p), p.year, p.id, p.more);
+    });
+  }
+}
+
+/* ---------- 5 ter. Collaborations et témoignages (masqués tant qu'ils sont vides) ---------- */
+{
+  const names = (C.collaborations || []).filter(c => c.nom), quotes = (C.temoignages || []).filter(q => q.texte);
+  if (!names.length && !quotes.length) $("collaborations").remove();
+  else {
+    $("names").innerHTML = names.map(c => `<li>${c.lien ? `<a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}${c.role ? `<small>${esc(c.role)}</small>` : ""}</li>`).join("");
+    $("quotes").innerHTML = quotes.map(q => `<li><blockquote>« ${esc(q.texte)} »<cite>${esc(q.auteur || "")}</cite></blockquote></li>`).join("");
+    if (!quotes.length) $("quotes").remove();
+  }
+}
+
+/* ---------- 6. Formats courts (reels) : grille ----------
+   Chaque reel affiche d'abord son affiche (image légère) ; la vidéo ne se télécharge que lorsqu'il approche de l'écran. */
 {
   const reels = (C.reels || []).filter(r => r.video), track = $("track");
   if (!reels.length) $("reels").remove();
   else {
-    track.innerHTML = reels.map((r, i) => `<button class="reel-card" data-r="${i}" aria-label="${esc(r.titre || "Reel " + (i + 1))}">
-      <video src="${esc(media(r.video))}#t=0.1" muted loop playsinline preload="metadata"></video>
+    track.innerHTML = reels.map((r, i) => `<button class="reel-card" data-r="${i}" aria-label="${esc(r.titre || "Format court " + (i + 1))} — ouvrir en grand">
+      ${r.affiche ? `<img src="${esc(media(r.affiche))}" alt="" loading="lazy" decoding="async">` : ""}
       ${r.titre ? `<span class="lg">${esc(r.titre)}</span>` : ""}</button>`).join("");
-    /* option du CMS : lecture automatique (reels visibles en boucle, sans le son) ou lecture au survol */
-    if (C.reels_auto !== false && !LIGHT) {
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        const v = e.target.querySelector("video");
-        e.isIntersecting ? v.play().catch(() => {}) : v.pause();
-      }), { threshold: 0.4 });
-      track.querySelectorAll(".reel-card").forEach(c => io.observe(c));
-    } else if (matchMedia("(hover: hover)").matches) {
-      track.addEventListener("mouseover", e => { const v = e.target.closest(".reel-card")?.querySelector("video"); if (v && v.paused) v.play().catch(() => {}); });
-      track.addEventListener("mouseout", e => {
-        const c = e.target.closest(".reel-card"); if (!c || c.contains(e.relatedTarget)) return;
-        const v = c.querySelector("video"); v.pause(); v.currentTime = 0.1;
-      });
+    const cards = [...track.querySelectorAll(".reel-card")];
+    const vid = c => {
+      let v = c.querySelector("video");
+      if (!v) {
+        const r = reels[c.dataset.r];
+        v = document.createElement("video");
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: r.affiche ? "auto" : "metadata" });
+        v.src = media(r.video) + (r.affiche ? "" : "#t=0.1");
+        c.insertBefore(v, c.querySelector(".lg"));
+      }
+      return v;
+    };
+    if (C.reels_auto !== false) {
+      const sync = c => { if (c.seen && !motion.paused) vid(c).play().catch(() => {}); else c.querySelector("video")?.pause(); };
+      const io = new IntersectionObserver(es => es.forEach(e => { e.target.seen = e.isIntersecting; sync(e.target); }), { threshold: 0.4 });
+      cards.forEach(c => io.observe(c));
+      motion.on(() => cards.forEach(sync));
+    } else {
+      /* sans affiche : première image de la vidéo, chargée à l'approche de l'écran */
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!reels[e.target.dataset.r].affiche) vid(e.target); io.unobserve(e.target); } }), { rootMargin: "200px" });
+      cards.forEach(c => io.observe(c));
+      if (matchMedia("(hover: hover)").matches) {
+        track.addEventListener("mouseover", e => { const c = e.target.closest(".reel-card"); if (c) { const v = vid(c); if (v.paused) v.play().catch(() => {}); } });
+        track.addEventListener("mouseout", e => {
+          const c = e.target.closest(".reel-card"); if (!c || c.contains(e.relatedTarget)) return;
+          const v = c.querySelector("video"); if (v) { v.pause(); v.currentTime = 0.1; }
+        });
+      }
     }
     /* clic : le reel en grand, avec le son */
     track.addEventListener("click", e => {
@@ -763,46 +951,53 @@ $("reelBtn").addEventListener("click", () => {
       const r = reels[c.dataset.r];
       lastFocus = document.activeElement;
       $("capT").innerHTML = esc(r.titre || "") + (r.lien ? ` <em>— <a href="${esc(r.lien)}" target="_blank" rel="noopener">voir sur Instagram ↗</a></em>` : "");
-      $("capY").textContent = "";
+      $("capY").textContent = ""; capMore.hidden = true;
       frame.classList.add("v"); document.querySelector(".cap").classList.add("v");
       frame.innerHTML = `<video src="${esc(media(r.video))}" controls autoplay playsinline loop></video>`;
-      player.classList.add("open"); $("close").focus();
+      showPlayer();
     });
   }
 }
 
-/* ---------- 6. Photos : grille ---------- */
+/* ---------- 7. Photos : grille ---------- */
 {
+  /* cadrage choisi dans l'édition : quelle partie de la photo reste visible dans la case */
+  const POS = { haut: "50% 12%", centre: "50% 50%", bas: "50% 88%", gauche: "15% 50%", droite: "85% 50%" };
   const list = (C.photos || []).filter(p => p.image);
   const wall = $("wall");
   const rest = list.length % 3; // photos sur la dernière rangée
   wall.innerHTML = list.map((p, i) => {
     const span = i === list.length - 1 && rest ? ` class="span${4 - rest}"` : "";
-    const src = /^https?:/.test(p.image) ? p.image : media(p.image);
-    return `<button${span} data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photo")}">
-      <img src="${esc(src)}" alt="${esc(p.legende || "Photographie de Vivien Giraud")}" loading="lazy" decoding="async">
+    const src = media(p.image), pos = POS[p.cadrage] ? ` style="--pos:${POS[p.cadrage]}"` : "";
+    return `<button${span} data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "photographie")}">
+      <img src="${esc(src)}" alt="${esc(p.alt || p.legende || "Photographie de Vivien Giraud")}"${pos} loading="lazy" decoding="async">
       ${p.legende ? `<span class="lg">${esc(p.legende)}</span>` : ""}</button>`;
   }).join("");
   if (!list.length) $("photos").remove();
   /* palettes : même principe, dans le conteneur centré */
   const pals = (C.palettes || []).filter(p => p.image), pal = $("pal");
   pal.innerHTML = pals.map(p => {
-    const src = /^https?:/.test(p.image) ? p.image : media(p.image);
+    const src = media(p.image);
     return `<button data-src="${esc(src)}" data-cap="${esc(p.legende || "")}" aria-label="Agrandir : ${esc(p.legende || "palette")}">
       <img src="${esc(src)}" alt="${esc(p.legende || "Photographie et palette de couleurs de Vivien Giraud")}" loading="lazy" decoding="async">
       ${p.legende ? `<span class="lg">${esc(p.legende)}</span>` : ""}</button>`;
   }).join("");
   if (!pals.length) $("palettes").remove();
+  /* visionneuse : photo entière (sans recadrage), bouton Fermer, Échap, Tab qui reste dedans, retour à la photo cliquée */
   const lb = $("lightbox");
+  let from = null;
   const openLb = e => {
     const b = e.target.closest("button[data-src]"); if (!b) return;
-    $("lbImg").src = b.dataset.src; $("lbImg").alt = b.dataset.cap; $("lbCap").textContent = b.dataset.cap;
-    lb.classList.add("open");
+    from = b;
+    $("lbImg").src = b.dataset.src; $("lbImg").alt = b.dataset.cap || "Photographie de Vivien Giraud"; $("lbCap").textContent = b.dataset.cap;
+    lb.classList.add("open"); $("lbClose").focus();
   };
+  const closeLb = () => { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); from?.focus(); };
   wall.addEventListener("click", openLb);
   pal.addEventListener("click", openLb);
-  lb.addEventListener("click", () => lb.classList.remove("open"));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+  lb.addEventListener("click", closeLb);
+  lb.addEventListener("keydown", e => trap(lb, e));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
 }
 }
 </script>
