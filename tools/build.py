@@ -25,7 +25,6 @@ ROOT = Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
 SITE = (C.get("seo", {}).get("url") or "https://d4kent.github.io/vivien-giraud/").rstrip("/") + "/"
 MAIL = C.get("contact", {}).get("email") or "viviengiraudbdx@gmail.com"
-CTA = C.get("contact", {}).get("cta") or "Parlons de votre projet"
 TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(str(s or ""), quote=True)
 
@@ -96,8 +95,6 @@ h1{margin:clamp(24px,5vw,64px) 0 8px;font:400 clamp(40px,7vw,96px)/1 Anton,"Inte
 /* mobile first : une colonne sur téléphone, deux à partir de 601 px */
 dl{display:grid;grid-template-columns:1fr;gap:2px;margin:clamp(28px,4vw,48px) 0 0;max-width:80ch}
 dt{color:var(--dim);font-size:14px}dd{margin:0 0 12px;color:#d6d3cd}
-.cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:clamp(32px,5vw,56px) 0 0;border-bottom:1px solid var(--rec);text-decoration:none}
-.cta::after{content:"→";color:var(--rec)}
 .more{margin:clamp(56px,8vw,96px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%%,240px),1fr));gap:8px 28px}
 .more a{display:block;padding:8px 0;text-decoration:none;opacity:.75}.more a:hover{opacity:1}
 .more em{font-style:normal;color:var(--dim)}
@@ -183,7 +180,6 @@ for f in films:
   </div></div>
 </div>
 {f'<dl>{dl}</dl>' if dl else ''}
-<a class="cta" href="mailto:{e(MAIL)}?subject={quote('Projet — ' + f['titre'])}">{e(CTA)}</a>
 {f'<h2 class="sec" style="margin-top:clamp(56px,8vw,96px)">Autres réalisations</h2><ul class="more" style="margin-top:0">{others}</ul>' if others else ''}
 <script>
 /* lecteur YouTube chargé seulement après accord (mémorisé sur cet appareil, comme sur l'accueil) */

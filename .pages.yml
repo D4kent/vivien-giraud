@@ -352,10 +352,6 @@ content:
           - name: question
             label: 'Petite phrase au-dessus de l''e-mail'
             type: string
-          - name: cta
-            label: 'Texte des boutons de contact'
-            description: 'Ex. « Parlons de votre projet ». Le bouton ouvre un e-mail vers l''adresse ci-dessous.'
-            type: string
           - name: email
             label: 'E-mail'
             type: string

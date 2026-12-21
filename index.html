@@ -103,10 +103,6 @@ html.soft :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.b
 .reel .tri svg{margin-left:3px} /* centrage optique : un triangle paraît décalé à gauche s'il est centré mathématiquement */
 .reel:hover .tri{background:var(--ink);color:#000}
 .actions{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
-/* appel au contact : sobre, souligné en rouge, ne concurrence pas les films */
-.cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--rec);transition:color .2s}
-.cta::after{content:"→";color:var(--rec);transition:transform .2s}
-.cta:hover::after{transform:translateX(4px)}
 /* bouton pause des animations (vidéos de fond, néon, reels) */
 .fx{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);transition:color .2s}
 .fx:hover{color:var(--ink)}
@@ -181,7 +177,6 @@ html.paused .fx i{border:0;width:0;height:0;border-left:9px solid currentColor;b
 .fam .ex{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
 .fam .ex a{color:var(--ink);opacity:.75;transition:opacity .2s}.fam .ex a:hover{opacity:1}
 .fam .ex span{color:var(--dim)}
-.fam .cta{align-self:flex-start;margin-top:auto}
 /* collaborations : noms en typographie, sans logos */
 .collab{background:#000;padding:clamp(48px,7vw,96px) 0 0}
 .names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 40px;font:300 clamp(22px,2.4vw,32px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.02em}
@@ -205,7 +200,6 @@ html.paused .fx i{border:0;width:0;height:0;border-left:9px solid currentColor;b
 .contact h2{margin:0;font-size:14px;font-weight:400;color:var(--dim)}
 .mail{display:inline-block;margin:10px 0 18px;font:300 clamp(20px,2.2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .2s}
 .mail:hover{color:#fff}
-.contact .cta{display:flex;width:max-content;margin-bottom:18px}
 .links{display:flex;gap:28px;flex-wrap:wrap;font-size:15px}
 .links a{min-height:44px;display:inline-flex;align-items:center;color:var(--rec);transition:color .2s}
 .links a:hover{color:#fff}
@@ -285,7 +279,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <p class="tag" data-c="accueil.accroche">Des films qui racontent. Des images qui restent.</p>
         <video id="vtv" muted loop playsinline preload="auto" aria-hidden="true"></video>
       </div>
-      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><div class="actions"><a class="cta" data-mail href="mailto:viviengiraudbdx@gmail.com?subject=Projet" data-c="contact.cta">Parlons de votre projet</a><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z" fill="currentColor"/></svg></span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div></div>
+      <div class="band bottom"><p data-c="accueil.metier">Réalisateur, vidéaste et photographe indépendant</p><div class="actions"><button class="reel" id="reelBtn"><span class="tri" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z" fill="currentColor"/></svg></span><span data-c="accueil.bouton_showreel">Voir le showreel</span></button></div></div>
     </div>
   </section>
 
@@ -356,7 +350,6 @@ pour les artistes</p>
       <div class="contact" id="contact">
         <h2 data-c="contact.question">Un projet ?</h2>
         <a class="mail" id="mail" href="mailto:viviengiraudbdx@gmail.com">viviengiraudbdx@gmail.com</a>
-        <a class="cta" data-mail href="mailto:viviengiraudbdx@gmail.com?subject=Projet" data-c="contact.cta">Parlons de votre projet</a>
       </div>
     </div>
   </div></section>
@@ -420,7 +413,6 @@ const PROJECTS = (C.videos || []).filter(v => v.publie !== false).map(v => ({
   more: [["Résumé", v.resume], ["Contexte", v.contexte], ["Client", v.client], ["Rôle", v.role], ["Crédits", (v.credits || []).filter(Boolean).join(" · ")], ["Durée", v.duree]].filter(([, t]) => t)
 })).filter(p => p.id);
 const MAIL = C.contact?.email || "viviengiraudbdx@gmail.com";
-const mailto = sujet => `mailto:${MAIL}?subject=${encodeURIComponent(sujet || "Projet")}`;
 
 /* les lecteurs YouTube ne marchent que sur le vrai site (pas dans un fichier ouvert en local ni sur la page Claude) */
 const canEmbed = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
@@ -470,7 +462,6 @@ if (C !== FALLBACK) {
   if (C.seo?.description) document.querySelector('meta[name="description"]').content = C.seo.description;
   $("mail").href = "mailto:" + MAIL; $("mail").textContent = MAIL;
 }
-document.querySelectorAll("[data-mail]").forEach(a => a.href = mailto("Projet"));
 if (A.showreel_affiche) $("screen").style.setProperty("--affiche", `url("${media(A.showreel_affiche)}")`);
 
 /* ---------- 0 bis. Ordre des sections (réglable dans l'espace d'édition) ----------
@@ -894,8 +885,7 @@ $("reelBtn").addEventListener("click", () => {
       const links = ex.map(i => `<a href="${new URL(`films/${PROJECTS[i].slug}/`, BASE).href}" data-film="${i}">${esc(PROJECTS[i].artist || PROJECTS[i].title)}</a>`);
       return `<li><h3>${esc(f.titre)}</h3>${f.description ? `<p>${esc(f.description)}</p>` : ""}
         ${links.length ? `<p class="ex"><span>Exemples :</span>${links.join("")}</p>` : ""}
-        ${f.lien && f.lien_texte ? `<p class="ex"><a href="${esc(f.lien)}">${esc(f.lien_texte)} ↓</a></p>` : ""}
-        <a class="cta" href="${esc(mailto("Projet — " + f.titre))}">${esc(C.contact?.cta || "Parlons de votre projet")}</a></li>`;
+        ${f.lien && f.lien_texte ? `<p class="ex"><a href="${esc(f.lien)}">${esc(f.lien_texte)} ↓</a></p>` : ""}</li>`;
     }).join("");
     /* un exemple s'ouvre comme depuis la grille */
     $("fam").addEventListener("click", e => {
