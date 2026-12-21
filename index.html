@@ -34,7 +34,9 @@ if (!location.hash) scrollTo(0, 0);</script>
 @font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-400.woff2) format("woff2")}
 @font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-500.woff2) format("woff2")}
 /* Site de Vivien Giraud — noir, sobre, cinéma.
-   Accueil « cinémascope » : deux bandes noires, la bande démo au milieu, le nom rempli par une vidéo. */
+   Accueil « cinémascope » : deux bandes noires, la bande démo au milieu, le nom rempli par une vidéo.
+   MOBILE FIRST : chaque règle est d'abord écrite pour le téléphone ; les blocs @media (min-width: …)
+   ajoutent ensuite ce qui change sur les écrans plus larges (601 px et plus, puis 701 px et plus). */
 :root{color-scheme:dark;--bg:#000;--ink:#f2f0ec;--dim:#8a8781;--rec:#ff3b2f;--gut:max(3vw,16px);--max:1760px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -48,11 +50,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* menu */
-header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#000c,#0000)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px;font-size:14px}
-.bar nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
+/* téléphone : tout sur une ligne, fond noir plein pour que le contenu ne passe pas derrière */
+header{position:fixed;inset:0 0 auto;z-index:20;background:#000}
+.bar{display:flex;justify-content:space-between;align-items:center;height:52px;gap:clamp(10px,3vw,16px);font-size:clamp(11px,3.15vw,13px);padding-inline:14px}
+.bar nav{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(8px,2.6vw,14px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:none;padding-block:14px} /* zones de toucher plus grandes (doigt) */
 .bar a{opacity:.7;transition:opacity .2s}.bar a:hover{opacity:1}
-.brand{font-weight:600;opacity:1!important}
+.brand{font-weight:600;opacity:1!important;white-space:nowrap;flex:none}
 
 /* accueil */
 main{position:relative;z-index:2}
@@ -69,9 +74,9 @@ main{position:relative;z-index:2}
 .screen.started::before{opacity:0}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0004 35%,#0006 60%,#000e)}
 .scope{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
-.band{background:#000;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
-.band p{margin:0;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.band.top{min-height:116px;padding-top:64px;padding-bottom:14px}
+.band{background:#000;display:flex;justify-content:center;text-align:center;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
+.band p{margin:0;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.band.top{min-height:116px;padding-top:60px;padding-bottom:14px}
 .band.bottom{min-height:88px;padding-block:14px}
 .title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px var(--gut)}
 .title h1{margin:0;font:400 clamp(52px,11vw,168px)/1 Anton,"Inter Tight",sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
@@ -86,6 +91,7 @@ main{position:relative;z-index:2}
 .title video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 /* le point rouge est cliquable : il s'agrandit jusqu'à couvrir l'écran et teinte tout le site en rouge */
 .title h1 .dot{cursor:pointer;position:relative;z-index:2}
+.title h1 .dot::after{content:"";position:absolute;inset:-16px;border-radius:50%} /* téléphone : zone de toucher agrandie autour du point */
 .redwash{position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--rec);mix-blend-mode:multiply;clip-path:circle(0 at 50% 50%)}
 /* noir et blanc : appliqué à tout sauf au nom, pour que le point reste rouge (les lettres sont déjà en noir et blanc) */
 html.bw :is(header,footer,.player,.lightbox,main>section:not(.hero),.screen,.band,.tag){filter:grayscale(1) contrast(1.55) brightness(1.05)}
@@ -130,12 +136,11 @@ html.paused .fx i{border:0;width:0;height:0;border-left:9px solid currentColor;b
 
 /* reels Instagram : grille de 3 vidéos 4:3 par rangée, collées, qui continue vers le bas */
 .reels{background:#000;padding:clamp(40px,6vw,80px) 0 0}
-.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px}
+.track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px} /* 2 par rangée sur téléphone, 3 au-delà */
 .reel-card{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#111;cursor:zoom-in}
 .reel-card video,.reel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel-card .lg{position:absolute;inset:auto 0 0;padding:36px 12px 12px;font-size:13px;text-align:left;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
 .reel-card:hover .lg,.reel-card:focus-visible .lg{opacity:1}
-@media(max-width:600px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .frame.v{aspect-ratio:4/3;width:min(100%,calc((100svh - 180px)*4/3))}
 .cap.v{width:min(100%,calc((100svh - 180px)*4/3))}
 
@@ -166,7 +171,6 @@ html.paused .fx i{border:0;width:0;height:0;border-left:9px solid currentColor;b
 .lightbox img{max-width:100%;max-height:calc(100svh - 120px);object-fit:contain}
 .lightbox p{margin:14px 0 0;color:var(--dim);font-size:14px;text-align:center}
 .lightbox .close{z-index:1}
-@media(max-width:700px){.wall{font-size:2.8vw}}
 
 /* prestations : quatre familles, avec exemples et contact */
 .experts{background:#000;padding:clamp(48px,7vw,96px) 0 0}
@@ -188,8 +192,8 @@ html.paused .fx i{border:0;width:0;height:0;border-left:9px solid currentColor;b
 
 /* bio + contact */
 .infos{background:#000;padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,112px)}
-.infos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(32px,6vw,96px);align-items:start}
-.side{position:sticky;top:96px}
+.infos .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start} /* une colonne sur téléphone, deux au-delà */
+.side{position:static;top:96px}
 .devise{white-space:pre-line;margin:0;font:300 clamp(26px,3.2vw,42px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .role{margin:16px 0 0;color:var(--dim);font-size:15px}
 .bio-text p{margin:0 0 1.1em;line-height:1.7;color:#c9c6c0;max-width:62ch}
@@ -231,19 +235,27 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .close{position:absolute;top:12px;right:var(--gut);height:44px;font-size:14px;color:var(--dim)}
 .close:hover{color:var(--ink)}
 
-@media(max-width:700px){
-  .band{justify-content:center;text-align:center}.band.top{padding-top:60px}.band p{font-size:11px}
-  .infos .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}
-  /* menu mobile : tout sur une ligne, fond noir plein pour que le contenu ne passe pas derrière */
-  header{background:#000}
-  .bar{height:52px;gap:clamp(10px,3vw,16px);font-size:clamp(11px,3.15vw,13px);padding-inline:14px}
-  .brand{white-space:nowrap;flex:none}
-  .bar nav{flex-wrap:nowrap;gap:clamp(8px,2.6vw,14px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-  .bar nav a{flex:none}
-  /* zones de toucher plus grandes (doigt) */
-  .bar nav a{padding-block:14px}
-  .title h1 .dot::after{content:"";position:absolute;inset:-16px;border-radius:50%}
-  .bar nav::-webkit-scrollbar{display:none}
+/* ---------- tablette et plus (601 px) ---------- */
+@media(min-width:601px){
+  .track{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* ---------- ordinateur (701 px et plus) ---------- */
+@media(min-width:701px){
+  /* menu : dégradé transparent, liens qui peuvent passer à la ligne */
+  header{background:linear-gradient(#000c,#0000)}
+  .bar{height:64px;gap:16px;font-size:14px;padding-inline:var(--gut)}
+  .bar nav{flex-wrap:wrap;gap:clamp(14px,3vw,32px);overflow-x:visible;white-space:normal}
+  .bar nav a{flex:0 1 auto;padding-block:0}
+  .brand{white-space:normal;flex:0 1 auto}
+  /* bandes de l'accueil : texte aux deux bords */
+  .band{justify-content:space-between;text-align:start}
+  .band p{font-size:12px}
+  .band.top{padding-top:64px}
+  /* à propos : deux colonnes, la colonne de gauche reste visible en défilant */
+  .infos .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .side{position:sticky}
+  /* à la souris, le point n'a pas besoin de zone agrandie (elle fausserait le calcul de la largeur du nom) */
+  .title h1 .dot::after{content:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
