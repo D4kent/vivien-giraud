@@ -6,7 +6,6 @@ du contenu, et à la main avec :  python3 tools/build.py
 
 Ce qu'il fabrique :
   - films/<slug>/index.html   une fiche par film publié (lisible sans JavaScript, partageable, indexable)
-  - mentions-legales/index.html   seulement si « mentions.publier » est coché ET les champs obligatoires remplis
   - sitemap.xml               la liste des pages à indexer
   - index.html                la liste des films est aussi écrite « en dur » entre <!--films:debut--> et <!--films:fin-->
                               (pour Google et les navigateurs sans JavaScript ; le script de la page la remplace ensuite)
@@ -203,33 +202,8 @@ if(ok)play();else{{b.hidden=false;b.onclick=()=>{{try{{localStorage.setItem("vg-
             ld["duration"] = iso_duration(f.get("duree"))
     write(films_dir / f["slug"] / "index.html", page(2, title, desc, url, body, poster_abs, ld))
 
-# ---------- mentions légales (seulement si complètes et validées) ----------
-M = C.get("mentions", {})
-REQUIRED = ["nom", "statut", "adresse", "directeur_publication", "hebergeur"]
-ml = ROOT / "mentions-legales" / "index.html"
-mentions_ok = bool(M.get("publier")) and all(M.get(k) for k in REQUIRED)
-if mentions_ok:
-    lines = [("Éditeur du site", " — ".join(x for x in [M.get("nom"), M.get("statut")] if x)),
-             ("Numéro SIRET", M.get("siret")), ("Adresse", M.get("adresse")), ("Téléphone", M.get("telephone")),
-             ("Contact", MAIL), ("Directeur de la publication", M.get("directeur_publication")), ("Hébergement", M.get("hebergeur"))]
-    rows = "".join(f"<p><span style='color:var(--dim)'>{k} :</span> {e(v)}</p>" for k, v in lines if v)
-    body = f"""<h1>Mentions légales<span class="dot" aria-hidden="true"></span></h1>
-<div class="text">{rows}
-<h2>Données personnelles</h2>
-<p>Ce site ne comporte ni formulaire, ni outil de mesure d'audience, ni publicité. Aucune donnée personnelle n'y est collectée.</p>
-<p>Les vidéos sont hébergées par YouTube (Google). Un lecteur YouTube n'est chargé qu'après votre accord, donné en cliquant sur « Lire la vidéo » ; YouTube peut alors déposer des cookies. Cet accord est enregistré uniquement dans votre navigateur.</p>
-<p><button type="button" id="retire" style="font:inherit;color:inherit;background:none;border:1px solid var(--ink);border-radius:40px;padding:10px 20px;cursor:pointer">Retirer mon accord YouTube</button> <span id="retireMsg" role="status"></span></p>
-<h2>Propriété intellectuelle</h2>
-<p>Les films, photographies et textes de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
-</div>
-<script>document.getElementById("retire").onclick=()=>{{try{{localStorage.removeItem("vg-youtube")}}catch{{}}document.getElementById("retireMsg").textContent="C'est fait : les vidéos ne se chargeront plus sans votre accord."}};</script>"""
-    write(ml, page(1, "Mentions légales | Vivien Giraud", "Mentions légales et données personnelles du site de Vivien Giraud.", SITE + "mentions-legales/", body))
-elif ml.exists():
-    ml.unlink()
-    print("retiré : mentions-legales/index.html (non validées ou incomplètes)")
-
 # ---------- sitemap ----------
-urls = [SITE] + [f"{SITE}films/{f['slug']}/" for f in films] + ([SITE + "mentions-legales/"] if mentions_ok else [])
+urls = [SITE] + [f"{SITE}films/{f['slug']}/" for f in films]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
 write(ROOT / "sitemap.xml", sm)

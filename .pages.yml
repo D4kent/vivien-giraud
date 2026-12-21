@@ -412,35 +412,3 @@ content:
             label: 'Adresse du site'
             description: 'Adresse complète avec / à la fin. À changer uniquement en cas de nouveau nom de domaine (ex. https://viviengiraud.fr/).'
             type: string
-
-      - name: mentions
-        label: 'Mentions légales'
-        description: 'Obligatoires pour un site professionnel. La page et son lien en bas du site n''apparaissent qu''une fois « Publier » coché ET les champs nom, statut, adresse, directeur de publication et hébergeur remplis. Ne rien inventer : laisser vide ce qui n''est pas connu.'
-        type: object
-        fields:
-          - name: publier
-            label: 'Publier la page Mentions légales'
-            type: boolean
-          - name: nom
-            label: 'Nom de l''éditeur (personne ou entreprise)'
-            type: string
-          - name: statut
-            label: 'Statut'
-            description: 'Ex. « Entrepreneur individuel (micro-entreprise) ».'
-            type: string
-          - name: siret
-            label: 'Numéro SIRET (si immatriculé)'
-            type: string
-          - name: adresse
-            label: 'Adresse professionnelle'
-            description: 'Une domiciliation est possible.'
-            type: string
-          - name: telephone
-            label: 'Téléphone (facultatif)'
-            type: string
-          - name: directeur_publication
-            label: 'Directeur de la publication'
-            type: string
-          - name: hebergeur
-            label: 'Hébergeur (nom, adresse, site)'
-            type: string

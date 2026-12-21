@@ -1,4 +1,4 @@
-# Régénère les fiches des films, les mentions légales, le sitemap et la liste des films de l'accueil
+# Régénère les fiches des films, le sitemap et la liste des films de l'accueil
 # à chaque modification du contenu (depuis Pages CMS, /admin/ ou un commit), puis les enregistre dans le dépôt.
 # GitHub Pages publie ensuite le site comme d'habitude. Script : tools/build.py (Python, sans dépendance).
 name: Pages statiques

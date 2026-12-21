@@ -362,7 +362,7 @@ pour les artistes</p>
   </div></section>
 </main>
 
-<footer><div class="wrap"><span data-c="pied_de_page.gauche">© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux</span><span data-c="pied_de_page.droite">Gironde · Nouvelle-Aquitaine · France entière</span><a href="mentions-legales/" id="mentionsLink" hidden>Mentions légales</a></div></footer>
+<footer><div class="wrap"><span data-c="pied_de_page.gauche">© 2026 Vivien Giraud — Vidéaste et réalisateur à Bordeaux</span><span data-c="pied_de_page.droite">Gironde · Nouvelle-Aquitaine · France entière</span></div></footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><button class="close" id="lbClose">Fermer ✕</button><figure style="margin:0"><img id="lbImg" alt=""><p id="lbCap"></p></figure></div>
 
@@ -431,7 +431,7 @@ const label = p => `${esc(p.title)}${p.artist ? ` <em>— ${esc(p.artist)}</em>`
 
 /* ---------- Accord YouTube ----------
    Aucun lecteur YouTube n'est chargé avant que le visiteur l'accepte (YouTube peut déposer des cookies).
-   L'accord est mémorisé sur cet appareil ; il se retire depuis la page Mentions légales. */
+   L'accord est mémorisé sur cet appareil. */
 const YT = {
   get ok() { try { return localStorage.getItem("vg-youtube") === "oui"; } catch { return false; } },
   allow() { try { localStorage.setItem("vg-youtube", "oui"); } catch {} }
@@ -469,8 +469,6 @@ if (C !== FALLBACK) {
   if (C.seo?.titre) document.title = C.seo.titre;
   if (C.seo?.description) document.querySelector('meta[name="description"]').content = C.seo.description;
   $("mail").href = "mailto:" + MAIL; $("mail").textContent = MAIL;
-  const M = C.mentions || {}; // même condition que tools/build.py : la page n'existe que si elle est complète
-  if (M.publier && ["nom", "statut", "adresse", "directeur_publication", "hebergeur"].every(k => M[k])) $("mentionsLink").hidden = false;
 }
 document.querySelectorAll("[data-mail]").forEach(a => a.href = mailto("Projet"));
 if (A.showreel_affiche) $("screen").style.setProperty("--affiche", `url("${media(A.showreel_affiche)}")`);

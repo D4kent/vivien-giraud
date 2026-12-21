@@ -226,13 +226,6 @@ const SCHEMA = [
     S("titre", "Titre (environ 60 caractères)", "string"), S("description", "Description (environ 155 caractères)", "text"),
     S("url", "Adresse du site", "string", { help: "Avec / à la fin. À changer seulement en cas de nouveau nom de domaine." }),
   ]},
-  { name: "mentions", label: "Mentions légales", type: "object", help: "La page et son lien n'apparaissent qu'une fois « Publier » coché ET nom, statut, adresse, directeur de publication et hébergeur remplis. Ne rien inventer.", fields: [
-    S("publier", "Publier la page Mentions légales", "boolean", { def: false }),
-    S("nom", "Nom de l'éditeur", "string"), S("statut", "Statut", "string", { help: "Ex. « Entrepreneur individuel (micro-entreprise) »." }),
-    S("siret", "Numéro SIRET (si immatriculé)", "string"), S("adresse", "Adresse professionnelle", "string"),
-    S("telephone", "Téléphone (facultatif)", "string"), S("directeur_publication", "Directeur de la publication", "string"),
-    S("hebergeur", "Hébergeur (nom, adresse, site)", "string"),
-  ]},
 ];
 
 /* ---------- Chiffrement du jeton avec le mot de passe ---------- */
