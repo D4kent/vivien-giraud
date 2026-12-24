@@ -219,3 +219,15 @@ if acc.get("nom"):
 if acc.get("auteur"):
     new = re.sub(r'(<span class="sr-only" id="vtAuthor">)[^<]*(</span>)', lambda m: m.group(1) + e(acc["auteur"]) + " — " + m.group(2), new, count=1)
 write(idx, new)
+
+# ---------- aperçu parallaxe (parallaxe/index.html) ----------
+# Copie de l'accueil + les effets de tools/parallaxe-extra.html. Non référencée (noindex, absente du sitemap).
+# Pour retirer l'aperçu : supprimer tools/parallaxe-extra.html et le dossier parallaxe/.
+extra = ROOT / "tools" / "parallaxe-extra.html"
+if extra.exists():
+    px = idx.read_text(encoding="utf-8")
+    px = px.replace("<head>\n", '<head>\n<base href="../">\n<meta name="robots" content="noindex, nofollow">\n', 1)
+    px = re.sub(r"<title>(.*?)</title>", r"<title>Aperçu parallaxe — \1</title>", px, count=1)
+    px = px.replace('const BASE = new URL(".", location.href);', 'const BASE = new URL(document.baseURI); // aperçu : les chemins partent de la racine du site', 1)
+    px = px.replace("</body>", extra.read_text(encoding="utf-8") + "</body>", 1)
+    write(ROOT / "parallaxe" / "index.html", px)
